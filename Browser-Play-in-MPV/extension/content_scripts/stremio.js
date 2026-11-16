@@ -77,18 +77,22 @@
     } catch (e) {}
   }
 
-  /** Helper to find option elements by text content or title. */
+  /** Helper to find option elements by text content, title, or data attributes. */
   function findOption(menu, query) {
+    if (!menu) return null;
     const q = query.toLowerCase();
     const items = menu.querySelectorAll(
-      '[class*="context-menu-option-container"], [class*="option-container"], [class*="option"]'
+      '[class*="menu-option"], [class*="context-menu-option-container"], [class*="option-container"], [class*="option"], button, [role="button"], [data-link]'
     );
     for (const item of items) {
       if (item.classList.contains(MPV_CLASS)) continue;
 
       const title = (item.getAttribute('title') || '').toLowerCase();
       const text = (item.textContent || '').toLowerCase();
-      if (title.includes(q) || text.includes(q)) {
+      const ariaLabel = (item.getAttribute('aria-label') || '').toLowerCase();
+      const dataLink = (item.getAttribute('data-link') || '').toLowerCase();
+
+      if (title.includes(q) || text.includes(q) || ariaLabel.includes(q) || dataLink.includes(q)) {
         return item;
       }
     }
@@ -201,25 +205,33 @@
     if (!menu) return;
 
     // Strict deduplication guard
-    if (menu.dataset.mpvInjected === 'true' || menu.querySelector(`.${MPV_CLASS}`)) {
+    if (menu.querySelector(`.${MPV_CLASS}`)) {
       return;
     }
 
     // Locate the "Play" or "Copy Stream Link" reference option
-    const playBtn = findOption(menu, 'play') || findOption(menu, 'ctx_play');
-    const copyStreamBtn = findOption(menu, 'copy stream link')
+    const copyStreamBtn = menu.querySelector('[data-link="streaming"]')
+                       || findOption(menu, 'copy stream link')
                        || findOption(menu, 'stream link')
-                       || findOption(menu, 'link')
+                       || menu.querySelector('[data-link="download"]')
                        || findOption(menu, 'download link')
-                       || findOption(menu, 'download video');
+                       || findOption(menu, 'download video')
+                       || menu.querySelector('[data-link="magnet"]')
+                       || findOption(menu, 'magnet link')
+                       || findOption(menu, 'link');
+
+    const playBtn = findOption(menu, 'play') || findOption(menu, 'ctx_play');
 
     const refOption = playBtn || copyStreamBtn;
     if (!refOption) return;
 
-    // Mark menu as processed immediately to prevent re-entrant injection
-    menu.dataset.mpvInjected = 'true';
+    // Target the parent element hosting the options (e.g. Stream.less .menu, OptionsMenu.less .options-menu-container)
+    const parentContainer = (playBtn && playBtn.parentElement) || (copyStreamBtn && copyStreamBtn.parentElement) || menu;
+    if (parentContainer !== menu && parentContainer.querySelector(`.${MPV_CLASS}`)) {
+      return;
+    }
 
-    // Construct clean, isolated option element
+    // Construct clean, isolated option element matching native item styling
     const mpvOption = document.createElement('div');
     mpvOption.className = refOption.className;
     mpvOption.classList.add(MPV_CLASS);
@@ -229,19 +241,31 @@
 
     // Dedicated icon container with explicit layout
     const iconWrap = document.createElement('div');
-    iconWrap.className = 'biraj-mpv-icon-wrap';
+    const refIcon = refOption.querySelector('[class*="icon"], svg');
+    if (refIcon && refIcon.className && typeof refIcon.className === 'string') {
+      iconWrap.className = refIcon.className;
+    }
+    iconWrap.classList.add('biraj-mpv-icon-wrap');
     iconWrap.innerHTML = MPV_SVG;
 
     // Clean label element copying Stremio's native typography
     const labelDiv = document.createElement('div');
     const refLabel = refOption.querySelector('[class*="label"]');
-    if (refLabel && refLabel.className) {
+    if (refLabel && refLabel.className && typeof refLabel.className === 'string') {
       labelDiv.className = refLabel.className;
     }
     labelDiv.textContent = 'Play in MPV';
 
     mpvOption.appendChild(iconWrap);
     mpvOption.appendChild(labelDiv);
+
+    // Keyboard support (Enter / Space)
+    mpvOption.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        mpvOption.click();
+      }
+    });
 
     // Single click handler
     mpvOption.addEventListener('click', (e) => {
@@ -253,11 +277,19 @@
         return;
       }
 
-      // Extract title
-      const titleEl = menu.querySelector('[class*="title"]');
+      // Extract title:
+      // 1. Menu title in stream popup (stream description e.g. "WebDL AVC 3.6 GB...")
+      // 2. Active stream description or media title
+      // 3. Document title fallback
+      const titleEl = parentContainer.querySelector('[class*="title"]') || menu.querySelector('[class*="title"]');
       let title = titleEl ? titleEl.textContent.trim() : '';
       if (!title) {
-        title = (document.title || '').replace(/\s*-\s*Stremio.*$/i, '').trim();
+        const metaTitleEl = document.querySelector('[class*="meta-details"] [class*="title"], [class*="details-meta"] [class*="title"], [class*="title-container"] [class*="name"]');
+        if (metaTitleEl && metaTitleEl.textContent.trim()) {
+          title = metaTitleEl.textContent.trim();
+        } else {
+          title = (document.title || '').replace(/\s*-\s*Stremio.*$/i, '').trim();
+        }
       }
 
       // Check current playback timestamp BEFORE pausing
@@ -271,7 +303,7 @@
         ? video.currentSrc
         : null;
 
-      // Firmly pause and mute web player
+      // Firmly pause and mute web player if active
       pauseStremioPlayback();
 
       function sendUrl(targetUrl) {
@@ -279,16 +311,19 @@
           showStremioToast('Could not retrieve stream link.', 'error');
           return;
         }
+        showStremioToast('Opening in MPV...', 'info');
         sendMessageWithRetry({ action: 'play_in_mpv', url: targetUrl, time, title });
       }
 
       function dismissMenu() {
         setTimeout(() => {
-          const activeMenu = document.querySelector('[class*="context-menu-content"], [class*="options-menu-container"]');
+          const activeMenu = document.querySelector(
+            '[class*="portal-layer"], [class*="portal-menu"], [class*="context-menu-content"], [class*="options-menu-container"]'
+          );
           if (activeMenu) {
             document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', bubbles: true }));
           }
-        }, 150);
+        }, 120);
       }
 
       if (directVideoSrc) {
@@ -297,11 +332,20 @@
         return;
       }
 
-      const targetCopyBtn = findOption(menu, 'copy stream link')
+      const targetCopyBtn = parentContainer.querySelector('[data-link="streaming"]')
+                         || menu.querySelector('[data-link="streaming"]')
+                         || findOption(parentContainer, 'copy stream link')
+                         || findOption(menu, 'copy stream link')
+                         || findOption(parentContainer, 'stream link')
                          || findOption(menu, 'stream link')
-                         || findOption(menu, 'link')
+                         || parentContainer.querySelector('[data-link="download"]')
+                         || menu.querySelector('[data-link="download"]')
+                         || findOption(parentContainer, 'download link')
                          || findOption(menu, 'download link')
-                         || findOption(menu, 'download video');
+                         || parentContainer.querySelector('[data-link="magnet"]')
+                         || menu.querySelector('[data-link="magnet"]')
+                         || findOption(parentContainer, 'magnet link')
+                         || findOption(menu, 'magnet link');
 
       if (!targetCopyBtn) {
         showStremioToast('Stream option not found.', 'warning');
@@ -316,14 +360,21 @@
             pendingResolver = null;
             resolve(null);
           }
-        }, 1200);
+        }, 1500);
       });
 
-      // Dispatch click to trigger Stremio's clipboard write
+      // Dispatch click to trigger Stremio's clipboard write cleanly
       try {
-        targetCopyBtn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-        targetCopyBtn.click();
-      } catch (err) {}
+        if (typeof targetCopyBtn.click === 'function') {
+          targetCopyBtn.click();
+        } else {
+          targetCopyBtn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+        }
+      } catch (err) {
+        try {
+          targetCopyBtn.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
+        } catch (e) {}
+      }
 
       capturePromise.then((capturedUrl) => {
         if (capturedUrl) {
@@ -351,22 +402,44 @@
     });
 
     // Placement: right after "Play", or before "Copy Stream Link"
-    if (playBtn && playBtn.parentNode === menu) {
+    if (playBtn && playBtn.parentElement === parentContainer) {
       playBtn.after(mpvOption);
-    } else if (copyStreamBtn && copyStreamBtn.parentNode === menu) {
+    } else if (copyStreamBtn && copyStreamBtn.parentElement === parentContainer) {
       copyStreamBtn.before(mpvOption);
     } else {
-      menu.appendChild(mpvOption);
+      parentContainer.appendChild(mpvOption);
     }
   }
 
   /** Scan active DOM for visible context or options menus (debounced via rAF). */
   function scanMenus() {
-    const menus = document.querySelectorAll(
-      '[class*="context-menu-content"], [class*="options-menu-container"]'
-    );
+    // 1. Known container selectors (modern Stremio Web popup/portals, in-player options, context menus)
+    const containerSelectors = [
+      '[class*="portal-menu"] [class*="menu"]',
+      '[class*="menu-container"] [class*="menu"]',
+      '[class*="portal-layer"] [class*="menu"]',
+      '[class*="portal-menu"]',
+      '[class*="options-menu-container"]',
+      '[class*="options-menu"]',
+      '[class*="context-menu"]:not([class*="context-menu-container"])',
+      '[class*="context-menu-content"]',
+      '[class*="action-menu"]'
+    ].join(', ');
+
+    const menus = document.querySelectorAll(containerSelectors);
     for (const menu of menus) {
       injectIntoMenu(menu);
+    }
+
+    // 2. Direct attribute heuristic: any element with data-link or menu-option
+    const streamButtons = document.querySelectorAll(
+      '[data-link="streaming"], [data-link="download"], [data-link="magnet"]'
+    );
+    for (const btn of streamButtons) {
+      const parentMenu = btn.closest('[class*="menu"]') || btn.parentElement;
+      if (parentMenu) {
+        injectIntoMenu(parentMenu);
+      }
     }
   }
 

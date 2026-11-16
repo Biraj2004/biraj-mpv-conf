@@ -19,26 +19,40 @@
   if (window.__PLAY_IN_MPV_BRIDGE_ACTIVE__) return;
   window.__PLAY_IN_MPV_BRIDGE_ACTIVE__ = true;
 
-  // Hook navigator.clipboard.writeText in the page's execution context
-  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-    const originalWriteText = navigator.clipboard.writeText.bind(navigator.clipboard);
+  function notifyCapturedUrl(url) {
+    if (typeof url === 'string') {
+      const trimmed = url.trim();
+      const isStreamUrl = /^(https?|http|magnet):/i.test(trimmed);
 
-    navigator.clipboard.writeText = function (text) {
-      if (typeof text === 'string') {
-        const trimmed = text.trim();
-        const isStreamUrl = /^(https?|http|magnet):/i.test(trimmed);
-
-        if (isStreamUrl) {
-          window.postMessage({
-            source: 'PLAY_IN_MPV_BRIDGE',
-            type: 'CAPTURED_STREAM_URL',
-            url: trimmed
-          }, '*');
-        }
+      if (isStreamUrl) {
+        window.postMessage({
+          source: 'PLAY_IN_MPV_BRIDGE',
+          type: 'CAPTURED_STREAM_URL',
+          url: trimmed
+        }, '*');
       }
-
-      // Always allow native clipboard write to proceed so user clipboard still works
-      return originalWriteText(text).catch(() => {});
-    };
+    }
   }
+
+  // 1. Hook Clipboard.prototype.writeText if available
+  try {
+    if (window.Clipboard && window.Clipboard.prototype && typeof window.Clipboard.prototype.writeText === 'function') {
+      const protoWriteText = window.Clipboard.prototype.writeText;
+      window.Clipboard.prototype.writeText = function (text) {
+        notifyCapturedUrl(text);
+        return protoWriteText.apply(this, arguments).catch(() => Promise.resolve());
+      };
+    }
+  } catch (e) {}
+
+  // 2. Hook navigator.clipboard.writeText in the page's execution context
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      const origWriteText = navigator.clipboard.writeText.bind(navigator.clipboard);
+      navigator.clipboard.writeText = function (text) {
+        notifyCapturedUrl(text);
+        return origWriteText(text).catch(() => Promise.resolve());
+      };
+    }
+  } catch (e) {}
 })();
