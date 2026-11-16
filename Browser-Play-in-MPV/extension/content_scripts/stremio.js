@@ -77,22 +77,81 @@
     } catch (e) {}
   }
 
-  /** Helper to find option elements by text content, title, or data attributes. */
-  function findOption(menu, query) {
+  /**
+   * Strictly finds the genuine "Play" option in a stream selection context menu or player.
+   * Completely excludes any navigation / profile / magnet shortcuts like "Play URL/Magnet link".
+   */
+  function findPlayOption(menu) {
     if (!menu) return null;
-    const q = query.toLowerCase();
     const items = menu.querySelectorAll(
-      '[class*="menu-option"], [class*="context-menu-option-container"], [class*="option-container"], [class*="option"], button, [role="button"], [data-link]'
+      '[class*="menu-option"], [class*="context-menu-option"], [class*="option-container"], button, [role="button"], a'
     );
     for (const item of items) {
       if (item.classList.contains(MPV_CLASS)) continue;
+      if (item.closest('[class*="nav-menu"]')) continue;
+
+      const title = (item.getAttribute('title') || '').trim().toLowerCase();
+      const text = (item.textContent || '').trim().toLowerCase();
+      const aria = (item.getAttribute('aria-label') || '').trim().toLowerCase();
+
+      // Must never match navigation, magnet links, or URL paste options
+      if (
+        title.includes('magnet') || text.includes('magnet') || aria.includes('magnet') ||
+        title.includes('url') || text.includes('url') || aria.includes('url') ||
+        title.includes('settings') || text.includes('settings') ||
+        title.includes('addon') || text.includes('addon')
+      ) {
+        continue;
+      }
+
+      if (
+        title === 'play' || text === 'play' || aria === 'play' ||
+        title === 'ctx_play' || text === 'ctx_play' ||
+        title === 'reproducir' || text === 'reproducir' ||
+        title === 'lire' || text === 'lire' ||
+        title === 'abspielen' || text === 'abspielen'
+      ) {
+        return item;
+      }
+    }
+    return null;
+  }
+
+  /**
+   * Strictly finds the stream URL copy button in a stream context menu or in-player options.
+   * Excludes any navigation / profile dropdown options.
+   */
+  function findStreamCopyOption(menu) {
+    if (!menu) return null;
+
+    // 1. Direct Stremio data-link attribute on stream buttons (most reliable)
+    const streamBtn = menu.querySelector('[data-link="streaming"], [data-link="download"]');
+    if (streamBtn && !streamBtn.closest('[class*="nav-menu"]')) {
+      return streamBtn;
+    }
+
+    // 2. Fallback: text or title matching in player options or context menu
+    const items = menu.querySelectorAll(
+      '[class*="menu-option"], [class*="option-container"], [class*="context-menu-option"], button, [role="button"]'
+    );
+    for (const item of items) {
+      if (item.classList.contains(MPV_CLASS)) continue;
+      if (item.closest('[class*="nav-menu"]')) continue;
 
       const title = (item.getAttribute('title') || '').toLowerCase();
       const text = (item.textContent || '').toLowerCase();
-      const ariaLabel = (item.getAttribute('aria-label') || '').toLowerCase();
       const dataLink = (item.getAttribute('data-link') || '').toLowerCase();
 
-      if (title.includes(q) || text.includes(q) || ariaLabel.includes(q) || dataLink.includes(q)) {
+      // Ignore navigation / magnet-url options
+      if (title.includes('play url') || text.includes('play url')) continue;
+
+      if (dataLink === 'streaming' || dataLink === 'download') return item;
+      if (
+        title.includes('copy stream link') || text.includes('copy stream link') ||
+        title.includes('stream link') || text.includes('stream link') ||
+        title.includes('copy video download') || text.includes('copy video download') ||
+        title.includes('download video') || text.includes('download video')
+      ) {
         return item;
       }
     }
@@ -204,30 +263,47 @@
   function injectIntoMenu(menu) {
     if (!menu) return;
 
-    // Strict deduplication guard
-    if (menu.querySelector(`.${MPV_CLASS}`)) {
+    // Immediately reject anything inside Stremio's top navigation / profile dropdown
+    if (menu.closest('[class*="nav-menu"]') || (typeof menu.className === 'string' && menu.className.includes('nav-menu'))) {
       return;
     }
 
-    // Locate the "Play" or "Copy Stream Link" reference option
-    const copyStreamBtn = menu.querySelector('[data-link="streaming"]')
-                       || findOption(menu, 'copy stream link')
-                       || findOption(menu, 'stream link')
-                       || menu.querySelector('[data-link="download"]')
-                       || findOption(menu, 'download link')
-                       || findOption(menu, 'download video')
-                       || menu.querySelector('[data-link="magnet"]')
-                       || findOption(menu, 'magnet link')
-                       || findOption(menu, 'link');
+    // Locate the reference stream options
+    const copyStreamBtn = findStreamCopyOption(menu);
+    const playBtn = findPlayOption(menu);
 
-    const playBtn = findOption(menu, 'play') || findOption(menu, 'ctx_play');
+    // Require at least one genuine stream option
+    if (!copyStreamBtn && !playBtn) {
+      return;
+    }
+
+    // If only playBtn was found, verify it's strictly in a stream menu or player context
+    if (!copyStreamBtn) {
+      const isStreamOrPlayerContext =
+        menu.querySelector('[data-link]') ||
+        menu.querySelector('[class*="menu-title"]') ||
+        menu.closest('[class*="portal-layer"]') ||
+        menu.closest('[class*="options-menu-container"]');
+      if (!isStreamOrPlayerContext) {
+        return;
+      }
+    }
 
     const refOption = playBtn || copyStreamBtn;
     if (!refOption) return;
 
     // Target the parent element hosting the options (e.g. Stream.less .menu, OptionsMenu.less .options-menu-container)
     const parentContainer = (playBtn && playBtn.parentElement) || (copyStreamBtn && copyStreamBtn.parentElement) || menu;
-    if (parentContainer !== menu && parentContainer.querySelector(`.${MPV_CLASS}`)) {
+    if (!parentContainer || parentContainer.closest('[class*="nav-menu"]')) {
+      return;
+    }
+
+    // Strict deduplication guard across the whole container hierarchy
+    if (
+      parentContainer.querySelector(`.${MPV_CLASS}`) ||
+      menu.querySelector(`.${MPV_CLASS}`) ||
+      (parentContainer.parentElement && parentContainer.parentElement.querySelector(`.${MPV_CLASS}`))
+    ) {
       return;
     }
 
@@ -332,20 +408,7 @@
         return;
       }
 
-      const targetCopyBtn = parentContainer.querySelector('[data-link="streaming"]')
-                         || menu.querySelector('[data-link="streaming"]')
-                         || findOption(parentContainer, 'copy stream link')
-                         || findOption(menu, 'copy stream link')
-                         || findOption(parentContainer, 'stream link')
-                         || findOption(menu, 'stream link')
-                         || parentContainer.querySelector('[data-link="download"]')
-                         || menu.querySelector('[data-link="download"]')
-                         || findOption(parentContainer, 'download link')
-                         || findOption(menu, 'download link')
-                         || parentContainer.querySelector('[data-link="magnet"]')
-                         || menu.querySelector('[data-link="magnet"]')
-                         || findOption(parentContainer, 'magnet link')
-                         || findOption(menu, 'magnet link');
+      const targetCopyBtn = findStreamCopyOption(parentContainer) || findStreamCopyOption(menu);
 
       if (!targetCopyBtn) {
         showStremioToast('Stream option not found.', 'warning');
@@ -413,31 +476,37 @@
 
   /** Scan active DOM for visible context or options menus (debounced via rAF). */
   function scanMenus() {
+    // 0. Auto-cleanup any stray options accidentally injected into nav-menu
+    const rogue = document.querySelectorAll('[class*="nav-menu"] .' + MPV_CLASS);
+    for (const r of rogue) {
+      r.remove();
+    }
+
     // 1. Known container selectors (modern Stremio Web popup/portals, in-player options, context menus)
     const containerSelectors = [
-      '[class*="portal-menu"] [class*="menu"]',
-      '[class*="menu-container"] [class*="menu"]',
-      '[class*="portal-layer"] [class*="menu"]',
-      '[class*="portal-menu"]',
-      '[class*="options-menu-container"]',
-      '[class*="options-menu"]',
-      '[class*="context-menu"]:not([class*="context-menu-container"])',
-      '[class*="context-menu-content"]',
-      '[class*="action-menu"]'
+      '[class*="portal-menu"] [class*="menu"]:not([class*="nav-menu"])',
+      '[class*="portal-layer"] [class*="menu"]:not([class*="nav-menu"])',
+      '[class*="options-menu-container"]:not([class*="nav-menu"])',
+      '[class*="options-menu"]:not([class*="nav-menu"])',
+      '[class*="context-menu"]:not([class*="context-menu-container"]):not([class*="nav-menu"])',
+      '[class*="context-menu-content"]:not([class*="nav-menu"])'
     ].join(', ');
 
     const menus = document.querySelectorAll(containerSelectors);
     for (const menu of menus) {
-      injectIntoMenu(menu);
+      if (!menu.closest('[class*="nav-menu"]')) {
+        injectIntoMenu(menu);
+      }
     }
 
-    // 2. Direct attribute heuristic: any element with data-link or menu-option
+    // 2. Direct attribute heuristic: any stream item with data-link="streaming" or data-link="download"
     const streamButtons = document.querySelectorAll(
-      '[data-link="streaming"], [data-link="download"], [data-link="magnet"]'
+      '[data-link="streaming"], [data-link="download"]'
     );
     for (const btn of streamButtons) {
+      if (btn.closest('[class*="nav-menu"]')) continue;
       const parentMenu = btn.closest('[class*="menu"]') || btn.parentElement;
-      if (parentMenu) {
+      if (parentMenu && !parentMenu.closest('[class*="nav-menu"]')) {
         injectIntoMenu(parentMenu);
       }
     }
