@@ -111,7 +111,7 @@ def _launch_mpv(url: str, time: int, title: str = '') -> dict:
     """
     mpv = _find_mpv()
     if not mpv:
-        _log(f'ERROR: mpv.exe not found for url: {url}')
+        _log('ERROR: mpv.exe not found')
         return {
             'success': False,
             'error':   'mpv_not_found',
@@ -141,7 +141,7 @@ def _launch_mpv(url: str, time: int, title: str = '') -> dict:
     launch_cwd = config_dir if os.path.isdir(config_dir) else os.path.dirname(mpv)
     env = os.environ.copy()
 
-    _log(f'Launching: {args} in cwd: {launch_cwd}')
+    _log('Launching mpv')
     try:
         subprocess.Popen(
             args,
@@ -155,11 +155,11 @@ def _launch_mpv(url: str, time: int, title: str = '') -> dict:
         _log('Launch successful (process spawned)')
         return {'success': True}
     except OSError as exc:
-        _log(f'ERROR: subprocess.Popen failed: {exc}')
+        _log(f'ERROR: mpv launch failed (errno={exc.errno})')
         return {
             'success': False,
             'error':   'launch_failed',
-            'detail':  str(exc),
+            'errno':   exc.errno,
         }
 
 
@@ -205,7 +205,7 @@ def main() -> None:
         _write_message({'success': False, 'error': 'empty_message'})
         return
 
-    _log(f'Received payload: {message}')
+    _log('Received launch request')
 
     # ── Validate fields ─────────────────────────────────────────────────────
     raw_url = message.get('url', '')

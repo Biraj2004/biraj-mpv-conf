@@ -31,6 +31,7 @@ Browser-Play-in-MPV provides a zero-latency bridge between Chromium browsers and
 
 - **Manifest V3 Compliant:** Purely event-driven background service worker.
 - **Chrome Native Messaging API:** Direct, local standard input/output communication with Python (`mpv_launcher.py`).
+- **Signed media links:** The context menu preserves the original link query, including escaped values and repeated parameters. Native diagnostics log launch events and error codes without recording URLs, payloads, or media titles.
 - **Zero Daemon / Zero Background Server:** No local web server running, no open network ports, no persistent background memory consumption. The process spawns on demand and exits immediately after MPV launches.
 - **Exact Title Preservation:** Passes `--force-media-title` directly from the browser DOM to MPV, avoiding raw video IDs in the window title and ensuring your preferred language is displayed instantly.
 - **Zero Tracking / Complete Privacy:** No analytics, no remote code execution, and no data transmitted off your local computer.

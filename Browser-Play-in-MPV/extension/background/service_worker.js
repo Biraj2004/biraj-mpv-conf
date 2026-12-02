@@ -52,6 +52,7 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
 
   let rawUrl = '';
   let title = '';
+  let directTarget = true;
   if (info.linkUrl) {
     rawUrl = info.linkUrl;
   } else if (info.srcUrl && !info.srcUrl.startsWith('blob:')) {
@@ -64,14 +65,16 @@ chrome.contextMenus.onClicked.addListener((info, tab) => {
       rawUrl = 'https://' + text;
     }
   } else if (info.pageUrl) {
+    directTarget = false;
     rawUrl = info.pageUrl;
     title = (tab?.title || '').trim();
   } else if (tab?.url) {
+    directTarget = false;
     rawUrl = tab.url;
     title = (tab?.title || '').trim();
   }
 
-  const url = sanitizeUrl(rawUrl);
+  const url = sanitizeUrl(rawUrl, { preserveQuery: directTarget });
   if (!url) return;
 
   sendToMpv(url, 0, title);
@@ -139,13 +142,13 @@ function sendToMpv(url, time, title = '') {
       if (msg.includes('not found') || msg.includes('Native host')) {
         notifySetupRequired();
       } else {
-        console.error('[Play in MPV] Native host error:', msg);
+        console.error('[Play in MPV] Native host communication failed.');
       }
       return;
     }
 
     if (response && !response.success) {
-      console.error('[Play in MPV] Launch failed:', response.error, response.detail ?? '');
+      console.error('[Play in MPV] Launch failed.');
       if (response.error === 'mpv_not_found') {
         notifyMpvMissing();
       }
@@ -156,7 +159,7 @@ function sendToMpv(url, time, title = '') {
 
 // ─── URL sanitisation ──────────────────────────────────────────────────────
 
-function sanitizeUrl(raw) {
+function sanitizeUrl(raw, { preserveQuery = false } = {}) {
   if (!raw || typeof raw !== 'string') return null;
 
   let parsed;
@@ -173,7 +176,16 @@ function sanitizeUrl(raw) {
   const cleanUrl = parsed.toString().trim();
   if (cleanUrl.startsWith('-')) return null;
 
-  // For non-YouTube and non-localhost links, strip tracking query params
+  // Media URLs may sign the original query, including its order and escaping.
+  if (preserveQuery && (parsed.protocol === 'http:' || parsed.protocol === 'https:')) {
+    const source = raw.trim();
+    if (!/^https?:\/\/[^/\\]/i.test(source) || /[\x00-\x20\x7f\\]/.test(source) || parsed.username || parsed.password) {
+      return null;
+    }
+    return parsed.protocol + source.slice(source.indexOf(':') + 1);
+  }
+
+  // Remove known tracking parameters from page and toolbar URLs.
   const isYouTube = parsed.hostname.endsWith('youtube.com') || parsed.hostname === 'youtu.be';
   const isLocalHost = parsed.hostname === '127.0.0.1' || parsed.hostname === 'localhost';
 
