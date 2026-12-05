@@ -4,14 +4,15 @@
 
 # Browser-Play-in-MPV
 
-**Open any link or YouTube video in your local [MPV media player](https://mpv.io/) directly from Brave, Chrome, or Edge.**
+**Open any link, YouTube video, Stremio stream, or Nuvio playback in your local [MPV media player](https://mpv.io/) directly from Brave, Chrome, or Edge.**
 
 [![Part of biraj-mpv-conf](https://img.shields.io/badge/Part%20of-biraj--mpv--conf-blue?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Biraj2004/biraj-mpv-conf)
+[![Version](https://img.shields.io/badge/Version-1.1.0-orange?style=for-the-badge)]()
 [![Browser](https://img.shields.io/badge/Browser-Chrome%20%2F%20Brave%20%2F%20Edge-informational?style=for-the-badge&logo=googlechrome&logoColor=white)]()
 [![Manifest](https://img.shields.io/badge/Manifest-V3-success?style=for-the-badge)]()
 [![License](https://img.shields.io/badge/License-Apache_2.0-blueviolet?style=for-the-badge)](../LICENSE)
 
-*Seamlessly launch MPV at the exact YouTube timestamp with one click.*
+*Seamlessly launch MPV from YouTube, Stremio Web, Nuvio Web Enhanced, or any browser link with one click.*
 
 [Official Documentation](https://biraj2004.github.io/biraj-mpv-conf/extension.html) • [Parent Suite](https://github.com/Biraj2004/biraj-mpv-conf) • [Setup Guide](https://biraj2004.github.io/biraj-mpv-conf/extension.html#setup)
 
@@ -26,12 +27,13 @@ Browser-Play-in-MPV provides a zero-latency bridge between Chromium browsers and
 1. **Right-Click Anywhere**: Right-click any link, highlighted URL, video, or audio -> **"Play in MPV"**: MPV opens and streams it.
 2. **YouTube Player Integration**: An unobtrusive **Play in MPV** button is injected into the bottom-right control bar of YouTube watch and Shorts pages. Clicking it reads the exact playback timestamp and title, handing off playback to MPV seamlessly.
 3. **Stremio Web Integration**: Adds a **Play in MPV** option directly into Stremio Web (`https://web.stremio.com/` and `https://app.strem.io/`) stream context menus and player menus. Streams launch directly in MPV without requiring manual URL copy and paste, automatically pausing the browser player.
+4. **Nuvio Web Enhanced Integration**: Connects Nuvio Web Enhanced (`https://nuvio-web-enhanced-rho.vercel.app/`) directly to your local MPV player. Selecting **mpv** in Nuvio's playback settings and clicking **Open in MPV** forwards signed `http:`/`https:` stream URLs with playback timestamp and title to MPV and reports launch status back to the page.
 
 ### Architecture Highlights
 
 - **Manifest V3 Compliant:** Purely event-driven background service worker.
 - **Chrome Native Messaging API:** Direct, local standard input/output communication with Python (`mpv_launcher.py`).
-- **Signed media links:** The context menu preserves the original link query, including escaped values and repeated parameters. Native diagnostics log launch events and error codes without recording URLs, payloads, or media titles.
+- **Signed media links:** The context menu and Nuvio bridge preserve the original link query, including escaped values and repeated parameters. Native diagnostics log launch events and error codes without recording URLs, payloads, or media titles.
 - **Zero Daemon / Zero Background Server:** No local web server running, no open network ports, no persistent background memory consumption. The process spawns on demand and exits immediately after MPV launches.
 - **Exact Title Preservation:** Passes `--force-media-title` directly from the browser DOM to MPV, avoiding raw video IDs in the window title and ensuring your preferred language is displayed instantly.
 - **Zero Tracking / Complete Privacy:** No analytics, no remote code execution, and no data transmitted off your local computer.
@@ -161,6 +163,17 @@ When browsing media on `https://web.stremio.com/` or `https://app.strem.io/`:
   <em>One-click stream handoff directly inside Stremio Web context menus, launching high-bitrate streams into MPV without copying links manually.</em>
 </p>
 
+### Nuvio Web Enhanced Integration
+
+When streaming on `https://nuvio-web-enhanced-rho.vercel.app/` on Windows:
+
+1. Open Nuvio's playback settings and select **mpv** as the external player.
+2. On the External playback card, click **Open in MPV**.
+3. The extension validates the top-level page origin and stream URL (`http:`/`https:`, preserving signed query parameters) and dispatches playback with the current timestamp and title to MPV via the native host.
+
+> [!NOTE]
+> If you are updating from an earlier version, reload the unpacked extension in `chrome://extensions` (or `brave://extensions` / `edge://extensions`) and reload the Nuvio tab to activate the updated bridge.
+
 ### Context Menu
 
 Right-click any hyperlink, video tag, audio player, or thumbnail across the web and select **"Play in MPV"**.
@@ -181,6 +194,7 @@ Right-click any hyperlink, video tag, audio player, or thumbnail across the web 
 | Notification: "MPV Not Found" | `mpv.exe` is not installed in standard paths or PATH | Install MPV into `C:\Program Files\mpv\` or run `winget install --id shinchiro.mpv`. |
 | Raw video ID shown in MPV window title | Legacy `mpv.conf` line using `${filename}` only | Ensure `title` in `%APPDATA%\mpv\mpv.conf` includes `${?media-title:...}`. |
 | Button does not appear on YouTube | YouTube player DOM delayed or altered | The content script retries automatically for 10 seconds. Refresh the page if needed. |
+| Nuvio **Open in MPV** does not launch MPV | Extension not reloaded after update, or native host missing | Reload the extension in `chrome://extensions`, refresh the Nuvio tab, and verify the native host is registered for your current Extension ID. |
 | Code edits not taking effect | Extension cached in browser memory | Navigate to `chrome://extensions` and click the reload icon on the extension card. |
 
 ---
@@ -195,6 +209,7 @@ Right-click any hyperlink, video tag, audio player, or thumbnail across the web 
 | `*://*.youtube.com/*` | Injects the player button and reads playback timestamp on user click |
 | `https://web.stremio.com/*` | Injects the "Play in MPV" button into Stremio Web stream menus |
 | `https://app.strem.io/*` | Injects the "Play in MPV" button into Stremio Web app variant |
+| `https://nuvio-web-enhanced-rho.vercel.app/*` | Bridges Nuvio's **Open in MPV** action on the top-level page to the native host (`http:`/`https:` streams only) |
 
 ---
 

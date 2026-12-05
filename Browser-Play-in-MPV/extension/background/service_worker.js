@@ -97,11 +97,13 @@ if (chrome.action?.onClicked) {
 
 // ─── Messages from content scripts ─────────────────────────────────────────
 
-chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-  if (msg?.action !== 'play_in_mpv') return false;
+chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  const fromNuvio = msg?.action === 'nuvio_play_in_mpv';
+  if (!fromNuvio && msg?.action !== 'play_in_mpv') return false;
+  if (fromNuvio && (sender.frameId !== 0 || sender.origin !== 'https://nuvio-web-enhanced-rho.vercel.app')) return false;
 
-  const url = sanitizeUrl(msg.url);
-  if (!url) {
+  const url = sanitizeUrl(msg.url, { preserveQuery: fromNuvio });
+  if (!url || (fromNuvio && !/^https?:\/\//.test(url))) {
     sendResponse({ success: false, error: 'invalid_url' });
     return false;
   }
@@ -115,6 +117,10 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
     ? msg.title.trim().slice(0, 300)
     : '';
 
+  if (fromNuvio) {
+    sendToMpv(url, time, title, (success) => sendResponse({ success }));
+    return true;
+  }
   sendToMpv(url, time, title);
   sendResponse({ success: true });
   return false;
@@ -123,10 +129,11 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 
 // ─── Core: send to native host ─────────────────────────────────────────────
 
-function sendToMpv(url, time, title = '') {
+function sendToMpv(url, time, title = '', onResult) {
   // Prevent duplicate execution if clicked twice in rapid succession (< 500ms)
   const now = Date.now();
   if (url === lastLaunchUrl && (now - lastLaunchTime) < 500) {
+    onResult?.(false);
     return;
   }
   lastLaunchTime = now;
@@ -144,6 +151,7 @@ function sendToMpv(url, time, title = '') {
       } else {
         console.error('[Play in MPV] Native host communication failed.');
       }
+      onResult?.(false);
       return;
     }
 
@@ -153,6 +161,7 @@ function sendToMpv(url, time, title = '') {
         notifyMpvMissing();
       }
     }
+    onResult?.(response?.success === true);
   });
 }
 

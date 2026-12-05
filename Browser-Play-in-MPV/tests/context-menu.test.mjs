@@ -127,6 +127,25 @@ test("duplicate-click protection debounces identical URLs for 500ms", () => {
   assert.equal(sent.length, 2);
 });
 
+test("Nuvio can open a signed stream from its top-level page and receives the native result", () => {
+  const sender = { frameId: 0, origin: "https://nuvio-web-enhanced-rho.vercel.app" };
+  const request = { action: "nuvio_play_in_mpv", url: signedUrl, time: 27.3, title: "Nuvio" };
+  const { listeners, sent } = loadWorker();
+  const responses = [];
+  const respond = (response) => responses.push(structuredClone(response));
+  listeners.message(request, { ...sender, origin: "https://other.example" }, respond);
+  listeners.message(request, { ...sender, frameId: 1 }, respond);
+  listeners.message({ ...request, url: "magnet:?xt=urn:btih:abcdef" }, sender, respond);
+  assert.equal(sent.length, 0);
+  assert.equal(listeners.message(request, sender, respond), true);
+  assert.deepEqual(sent.map(({ url, time, title }) => [url, time, title]), [[signedUrl, 27, "Nuvio"]]);
+  assert.deepEqual(responses, [{ success: false, error: "invalid_url" }, { success: true }]);
+
+  const failed = loadWorker({ nativeResponse: { success: false, error: "mpv_not_found" } });
+  failed.listeners.message(request, sender, respond);
+  assert.deepEqual(responses.at(-1), { success: false });
+});
+
 test("native errors trigger notifications without leaking sensitive details to console", () => {
   const missingHost = loadWorker({ lastError: { message: "Specified native messaging host not found." } });
   missingHost.listeners.menu({ menuItemId, linkUrl: signedUrl });

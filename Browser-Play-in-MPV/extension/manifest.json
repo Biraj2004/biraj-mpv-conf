@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Play in MPV",
-  "version": "1.0.5",
+  "version": "1.1.0",
   "description": "Open any link, YouTube video, or Stremio stream in your local MPV media player. Seamlessly hand off playback with zero manual copying.",
 
   "icons": {
@@ -27,6 +27,11 @@
   },
 
   "content_scripts": [
+    {
+      "matches": ["https://nuvio-web-enhanced-rho.vercel.app/*"],
+      "js": ["content_scripts/nuvio.js"],
+      "run_at": "document_start"
+    },
     {
       "matches": [
         "*://*.youtube.com/*"
