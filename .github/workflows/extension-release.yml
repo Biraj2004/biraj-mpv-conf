@@ -107,7 +107,7 @@ jobs:
           if [[ -n "$previous_tag" ]]; then range="$previous_tag..$GITHUB_SHA"; fi
           {
             printf '## What changed\n\n'
-            git log --format='- %s (%h)' "$range" -- ':(glob)Browser-Play-in-MPV/extension/manifest.json' ':(glob)Browser-Play-in-MPV/extension/background/**/*.js' ':(glob)Browser-Play-in-MPV/extension/content_scripts/**/*.js' ':(glob)Browser-Play-in-MPV/extension/icons/**/*.png' ':(glob)Browser-Play-in-MPV/extension/styles/**/*.css' ':(glob)Browser-Play-in-MPV/mpv_native_host/Install_Native_Host.bat' ':(glob)Browser-Play-in-MPV/mpv_native_host/mpv_launcher.py' ':(glob)Browser-Play-in-MPV/mpv_native_host/mpv_launcher_host.template.json'
+            git -C .. log --format='- %s (%h)' "$range" -- ':(glob)Browser-Play-in-MPV/extension/manifest.json' ':(glob)Browser-Play-in-MPV/extension/background/**/*.js' ':(glob)Browser-Play-in-MPV/extension/content_scripts/**/*.js' ':(glob)Browser-Play-in-MPV/extension/icons/**/*.png' ':(glob)Browser-Play-in-MPV/extension/styles/**/*.css' ':(glob)Browser-Play-in-MPV/mpv_native_host/Install_Native_Host.bat' ':(glob)Browser-Play-in-MPV/mpv_native_host/mpv_launcher.py' ':(glob)Browser-Play-in-MPV/mpv_native_host/mpv_launcher_host.template.json'
             printf '\n## Install\n\n%s [Installation guide](%s).\n' 'Extract the ZIP, load the extension folder in Chromium, and install the Windows native host. See the' "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/Browser-Play-in-MPV/README.md"
             printf '\n## Downloads and SHA-256 checksums\n\n```text\n'
             cat SHA256SUMS
