@@ -1,8 +1,10 @@
 <div align="center">
 
-<a href="https://biraj2004.github.io/biraj-mpv-conf/">
-  <img src="docs/favicon-192.png" alt="biraj-mpv-conf Logo" width="72" height="72" />
-</a>
+<p align="center">
+  <a href="https://biraj2004.github.io/biraj-mpv-conf/">
+    <img src="docs/favicon-192.png" alt="biraj-mpv-conf Logo" width="76" height="76">
+  </a>
+</p>
 
 # Contributing to biraj-mpv-conf
 

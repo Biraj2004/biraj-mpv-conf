@@ -1,8 +1,10 @@
 <div align="center">
 
-<a href="https://biraj2004.github.io/biraj-mpv-conf/">
-  <img src="../docs/favicon-192.png" alt="biraj-mpv-conf Logo" width="80" height="80">
-</a>
+<p align="center">
+  <a href="https://biraj2004.github.io/biraj-mpv-conf/">
+    <img src="../docs/favicon-192.png" alt="biraj-mpv-conf Logo" width="80" height="80">
+  </a>
+</p>
 
 # Windows File Explorer Context Menu Integration — "Play with MPV as a Playlist"
 

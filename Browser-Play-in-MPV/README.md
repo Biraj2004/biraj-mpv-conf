@@ -1,8 +1,10 @@
 <div align="center">
 
-<a href="https://biraj2004.github.io/biraj-mpv-conf/extension.html">
-  <img src="images/icon128.png" alt="Play in MPV Extension Icon" width="96" height="96">
-</a>
+<p align="center">
+  <a href="https://biraj2004.github.io/biraj-mpv-conf/extension.html">
+    <img src="images/icon128.png" alt="Play in MPV Extension Icon" width="96" height="96">
+  </a>
+</p>
 
 # Browser-Play-in-MPV
 
