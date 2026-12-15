@@ -362,8 +362,8 @@ Measured architectural budgets and verified runtime behavior across the suite:
 | **Playback Pipeline** | `0` dropped frames (`23.976 fps`) on 1080p SDR &amp; 4K HDR reference clips | [`mpv.conf`](mpv.conf) |
 | **Zero-Wear RAM Cache** | `250 MiB` local / `425 MiB` network forward buffer (`175 MiB` back-buffer), `0` SSD cache writes | [`mpv.conf`](mpv.conf) |
 | **Stream Downloader** | `0.25s` progress poll, single-stream `--no-playlist`, `unknown_video>mkv` remux, `0` orphan processes on exit | [`download_manager.lua`](scripts/download_manager.lua) |
-| **Ultra HDR Captures** | ~`95%` file-size reduction (~`1.8 MB` ISO 21496-1 JPEG vs `41 MB` PNG) with zero GPS EXIF | [`screenshot_metadata.lua`](scripts/screenshot_metadata.lua) |
-| **Browser Extension IPC** | ~`0.12s` desktop / ~`0.18s` laptop cold handoff over `stdin`/`stdout` pipes (`0 MB` idle worker RAM) | [`Browser-Play-in-MPV/`](Browser-Play-in-MPV/) |
+| **Ultra HDR Captures** | ≈95% file-size reduction (≈1.8 MB ISO 21496-1 JPEG vs 41 MB PNG) with zero GPS EXIF | [`screenshot_metadata.lua`](scripts/screenshot_metadata.lua) |
+| **Browser Extension IPC** | ≈0.12s desktop / ≈0.18s laptop cold handoff over `stdin`/`stdout` pipes (`0 MB` idle worker RAM) | [`Browser-Play-in-MPV/`](Browser-Play-in-MPV/) |
 | **Track Cycling & Enqueueing** | `30ms` audio/subtitle debounce; `81` Windows video formats registered in `HKCU` (no admin required) | [`cycle_audio.lua`](scripts/cycle_audio.lua) |
 
 ---
@@ -376,7 +376,7 @@ Capturing a frame in MPV using <kbd>s</kbd>, <kbd>S</kbd>, or <kbd>Ctrl</kbd> + 
 | :--- | :--- | :--- |
 | **Capture Source** | Desktop window framebuffer / screen surface | **Direct decoded video stream pipeline** (lossless) |
 | **Resolution** | Clamped to desktop resolution & Windows DPI scaling | **Bit-perfect native video resolution** (e.g. 4K 3840&times;2160, 8K) |
-| **Color Fidelity** | 8-bit desktop color | **Perceptually lossless high-precision JPEG** (~1.8 MB vs 41 MB PNG) |
+| **Color Fidelity** | 8-bit desktop color | **Perceptually lossless high-precision JPEG** (≈1.8 MB vs 41 MB PNG) |
 | **HDR Dynamic Range** | Tone-mapped and clipped to SDR desktop limits | **Universal ISO 21496-1 / Ultra HDR Gain Map** (Accurate SDR base + native HDR boost) |
 | **Embedded Metadata** | None (standard blank bitmap) | **Camera Make/Model (e.g. "Apple iPhone 13"), DateTime, Timecode (GPS strictly excluded)** |
 | **Cross-Platform Compatibility** | SDR only | **100% universal**: non-washed-out in Windows Photos / WhatsApp, full HDR badge & glow in Apple Photos & Google Photos |
@@ -435,7 +435,7 @@ screenshot-tag-colorspace=no
   - **`download_manager.lua` & `modernz.lua` UI Enhancements**: Decoupled single-stream `yt-dlp` download engine with live white circular progress arc UI, disk-verified reopen deduplication, persistence across minimize/file-switch, clean shutdown process-tree termination and `.part` cleanup, non-clickable OSC filename/title display, opaque tooltip pills, and `25%` fullscreen window-control hover highlights.
   - **`cycle_audio.lua`**: Anti-spam debounced audio & subtitle track cycler and intelligent display toggle with track memory, English auto-detection, and instant OSD.
   - **`sort_playlist.lua`**: Natural alphanumeric ascending playlist sorting engine with non-video clutter filtering.
-  - **`screenshot_metadata.lua` & `utils/process_capture.py`**: Automated background Ultra HDR (ISO 21496-1) & metadata injection engine. Encodes an embedded HDR Gain Map (`hdrgm:Version="1.0"`, MPF APP2) and injects camera EXIF tags (Make, Model, DateTime) into frame captures (GPS is strictly excluded to preserve privacy). Delivers 100% accurate, non-washed-out rendering on SDR screens (Windows Photos, WhatsApp), full dynamic range on HDR screens (Apple Photos, Google Photos), and ~95% smaller file sizes (~1.8 MB vs 41 MB) without dropping playback frames.
+  - **`screenshot_metadata.lua` & `utils/process_capture.py`**: Automated background Ultra HDR (ISO 21496-1) & metadata injection engine. Encodes an embedded HDR Gain Map (`hdrgm:Version="1.0"`, MPF APP2) and injects camera EXIF tags (Make, Model, DateTime) into frame captures (GPS is strictly excluded to preserve privacy). Delivers 100% accurate, non-washed-out rendering on SDR screens (Windows Photos, WhatsApp), full dynamic range on HDR screens (Apple Photos, Google Photos), and ≈95% smaller file sizes (≈1.8 MB vs 41 MB) without dropping playback frames.
   - **`hdr_badge.lua`**, **`resume_indicator.lua`**, & **`pause_notify.lua`**: Dynamic format badge overlay, on-screen resume notifications, and collision-free OSD pause alerts with native bare-metal opening speed.
   - **`auto_exit_eof.lua`**: Graceful 4s end-of-media auto-exit with 2s OSD countdown and instant seek abort.
   - **`single_instance.lua`**: Win32 FFI zero-CPU sleep implementation for multi-file enqueueing.

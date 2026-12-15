@@ -115,7 +115,7 @@ If you ever wish to remove the context menu entry:
 2. **Atomic Lock-Synchronized IPC Coordination ([`single_instance.lua`](../scripts/single_instance.lua))**:
    When Windows launches parallel processes for multi-selected files:
    - Process 1 creates the Windows Named Pipe (`\\.\pipe\mpvsocket_playlist`) and acts as the master instance.
-   - Secondary processes wait for the pipe with a 30ms retry loop, forward their file paths via JSON IPC (`loadfile <path> append-play`), and terminate in ~10ms.
+   - Secondary processes wait for the pipe with a 30ms retry loop, forward their file paths via JSON IPC (`loadfile <path> append-play`), and terminate in ≈10ms.
 
 3. **Smart In-Memory Deduplication & Natural Sorting ([`sort_playlist.lua`](../scripts/sort_playlist.lua))**:
    The master player listens for playlist events, strips any duplicate entries, and sorts items in natural alphanumeric order (`1` &rarr; `2` &rarr; `10`).
