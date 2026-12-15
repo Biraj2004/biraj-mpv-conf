@@ -31,12 +31,17 @@
 
 <div align="center">
 
-### Modern Interface & Visual Scrubbing
+### Modern Interface, Visual Scrubbing & Stream Download
 
-| ModernZ OSC & Center Pause Indicator | Thumbfast Hover Preview & Subtitles |
+| ModernZ OSC & Pause Notification | Thumbfast Hover Preview & Opaque Pills |
 | :---: | :---: |
-| [![ModernZ OSC & Center Pause Indicator](screenshots/modernz-osc-pause-indicator.jpg)](screenshots/modernz-osc-pause-indicator.jpg) | [![Thumbfast Hover Preview & Subtitles](screenshots/thumbfast-hover-preview-subtitles.jpg)](screenshots/thumbfast-hover-preview-subtitles.jpg) |
-| *ModernZ Fluent controller, chapter title, stream download button, center pause badge & format badge.* | *Instant seekbar hover thumbnail preview (`thumbfast`) with high-contrast, black-outlined subtitle rendering.* |
+| [![ModernZ OSC & Pause Notification](screenshots/modernz-osc-pause-indicator.jpg)](screenshots/modernz-osc-pause-indicator.jpg) | [![Thumbfast Hover Preview & Opaque Pills](screenshots/thumbfast-hover-preview-subtitles.jpg)](screenshots/thumbfast-hover-preview-subtitles.jpg) |
+| *ModernZ Fluent controller, non-clickable local filename title above seekbar, top-left `Paused at` notification & format badge.* | *Instant seekbar hover thumbnail preview (`thumbfast`) with non-bleeding opaque chapter & timestamp pills.* |
+
+| Live Stream Download Circular Progress Ring |
+| :---: |
+| [![Live Stream Download Circular Progress](screenshots/download-circular-progress.jpg)](screenshots/download-circular-progress.jpg) |
+| *Dedicated `download_manager.lua` driving an opaque white clockwise progress arc & live size/percentage tooltip inside the ModernZ download button.* |
 
 ### Real-Time Engine & Playback Performance
 
@@ -169,7 +174,11 @@ Win_Set_MPV_As_Default_Video_Player.bat
   mpv --profile=q-best  "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
   ```
 - **On-the-Fly Quality Switching**: Press <kbd>Ctrl</kbd> + <kbd>y</kbd> (or right-click &rarr; **Video** &rarr; **YT-Stream Quality**) to cycle resolutions (`720p` &rarr; `1080p` &rarr; `1440p` &rarr; `Best`). Resumes at the exact second.
-- **One-Click Stream Download**: Click the download button on ModernZ OSC to download media to `~/Downloads/MPV-Downloads`.
+- **One-Click Stream Download & Lifecycle Management ([`scripts/download_manager.lua`](scripts/download_manager.lua))**:
+  - Click the download button on ModernZ OSC to save the active stream to `~/Downloads/MPV-Downloads` (`--no-playlist`).
+  - **Live Circular Progress Ring**: Renders a clean dark backing disc and opaque white clockwise progress arc (0%–100% across video, audio, and merge/remux phases) with live size/percentage tooltip directly inside the button.
+  - **Duplicate & Reopen Protection**: Records completed paths in `~~cache/modernz_downloads.json` and verifies on disk (`--no-overwrites`); clicking Download again on an already-saved URL shows `Already downloaded: <path>` instead of creating duplicate files (deleting the file allows re-downloading).
+  - **Clean Cancel on Exit**: Minimizing `mpv`, pausing, seeking, or switching files does **not** stop an active download. Closing `mpv` immediately terminates the `yt-dlp`/`ffmpeg` child process tree and removes incomplete `.part`/`.ytdl` files with zero leftover background processes.
 
 ### 3. Streaming Authentication & `yt-dlp.conf`
 Advanced streaming and network options are isolated in [`yt-dlp.conf`](yt-dlp.conf):
@@ -217,9 +226,10 @@ First-party tools built to integrate MPV across your desktop workflow:
 ## Key Features
 
 ### Modern UI & On-Screen Controller
-- **[ModernZ OSC](https://github.com/Samillion/ModernZ) ([`scripts/modernz.lua`](scripts/modernz.lua))**: Responsive Fluent & Material controller with layout presets (*default, compact, mini, seekbar*), including granular playback speed controls (left-click/wheel-up increases speed gradually by +0.25× up to 5× max; right-click immediately resets to 1×).
+- **[ModernZ OSC](https://github.com/Samillion/ModernZ) ([`scripts/modernz.lua`](scripts/modernz.lua))**: Responsive Fluent & Material controller with non-clickable OSC filename/title display (`${filename/no-ext}` locally, `${media-title}` on streams), opaque hover tooltip pills, `25%` top-right fullscreen window control hover targets, granular playback speed controls (left-click/wheel-up increases by +0.25× up to 5×; right-click resets to 1×), and live circular download progress UI.
+- **Dedicated Download Manager ([`scripts/download_manager.lua`](scripts/download_manager.lua))**: Decoupled `yt-dlp` downloader sharing `user-data/download_manager/state` over native IPC with single-file enforcement, reopen disk checks, background survival across minimize/file-switch, and clean shutdown process-tree cleanup.
 - **Translucent Pillbox OSD**: Crisp Segoe UI typography with 2.5s readable durations (`osd-duration=2500`), eliminating disruptive double seekbars (`osd-bar=no`).
-- **Visual Pause & Unpause Indicator ([`pause_indicator_lite.lua`](scripts/pause_indicator_lite.lua))**: Subtle, non-distracting center canvas feedback.
+- **Mute Indicator ([`pause_indicator_lite.lua`](scripts/pause_indicator_lite.lua))**: Clean top-right mute status icon while pause state is displayed cleanly by `pause_notify.lua`.
 
 ### Next-Gen GPU Rendering & Tone-Mapping
 - **`gpu-next` Engine ([`mpv.conf`](mpv.conf))**: libplacebo-powered rendering backend for high-bitdepth pipelines, debanding, and color accuracy.
@@ -257,8 +267,9 @@ biraj-mpv-conf/
 ├── Stremio-Play-in-MPV/      # Stremio desktop player integration scripts
 ├── Windows-Context-Menu/     # Windows File Explorer context menu registry installers
 ├── fonts/                    # Fluent vector icons (modernz-icons.ttf)
-├── scripts/                  # Performance, sorting, and interface Lua scripts
+├── scripts/                  # Performance, download, sorting, and interface Lua scripts
 ├── script-opts/              # Script configuration profiles
+├── utils/                    # Ultra HDR gain-map & EXIF metadata helper (process_capture.py)
 ├── docs/                     # Interactive web portal (GitHub Pages)
 ├── biraj-mpv-key-binding.pdf # 1-page visual shortcuts cheatsheet (XeLaTeX)
 ├── biraj-mpv-guide.pdf       # Comprehensive reference guide (XeLaTeX)
@@ -353,7 +364,7 @@ graph TD
     A[Open Media in mpv] --> B{Media Type / State}
     B -->|Playing Video| C[Profile: Video<br/>Enables Windows Taskbar Progress]
     B -->|Opening Image| D[Profile: Image<br/>Cursor Zoom, Aspect Ignore, Infinite Display]
-    B -->|Window Minimized| E[Profile: Minimized<br/>Auto-Pause Video Playback]
+    B -->|Online Stream HTTP/YTDL| E[Profile: protocol.http / https / ytdl<br/>425 MiB Network Cache + 20s Readahead]
     B -->|Pinned On Top & Windowed| F[Profile: Window-PiP<br/>Borderless, 1.8x Scaled OSC, Progress Bar]
 ```
 
@@ -392,6 +403,7 @@ screenshot-tag-colorspace=no
 ### Author & Maintainer
 - **[Biraj Sarkar](https://github.com/Biraj2004)** ([@Biraj2004](https://github.com/Biraj2004)):
   - Creator and maintainer of **`biraj-mpv-conf`**.
+  - **`download_manager.lua` & `modernz.lua` UI Enhancements**: Decoupled single-stream `yt-dlp` download engine with live white circular progress arc UI, disk-verified reopen deduplication, persistence across minimize/file-switch, clean shutdown process-tree termination and `.part` cleanup, non-clickable OSC filename/title display, opaque tooltip pills, and `25%` fullscreen window-control hover highlights.
   - **`cycle_audio.lua`**: Anti-spam debounced audio & subtitle track cycler and intelligent display toggle with track memory, English auto-detection, and instant OSD.
   - **`sort_playlist.lua`**: Natural alphanumeric ascending playlist sorting engine with non-video clutter filtering.
   - **`screenshot_metadata.lua` & `utils/process_capture.py`**: Automated background Ultra HDR (ISO 21496-1) & metadata injection engine. Encodes an embedded HDR Gain Map (`hdrgm:Version="1.0"`, MPF APP2) and injects camera EXIF tags (Make, Model, DateTime) into frame captures (GPS is strictly excluded to preserve privacy). Delivers 100% accurate, non-washed-out rendering on SDR screens (Windows Photos, WhatsApp), full dynamic range on HDR screens (Apple Photos, Google Photos), and ~95% smaller file sizes (~1.8 MB vs 41 MB) without dropping playback frames.
