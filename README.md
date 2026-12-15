@@ -417,11 +417,11 @@ Change personal folders strictly inside these exact configuration keys:
 > - In **`mpv.conf` & `yt-dlp.conf`**: `mpv`'s core parser and `yt-dlp` strip surrounding double quotes (`"..."`), so wrap paths with spaces in double quotes (example: `screenshot-directory="E:/Screen Recording/MPV-Screenshots"`).
 > - In **`script-opts/*.conf`** (such as [`script-opts/modernz.conf`](script-opts/modernz.conf)): Lua's `mp.options` reader takes everything after `=` **literally** and does **not** strip quotes, even for paths with spaces. Writing `download_path="C:/Users/biraj/Desktop"` embeds literal `"` characters into the directory name and breaks downloads. Always write unquoted values with forward slashes (`/`) or native backslashes (example: `download_path=C:/Users/biraj/Desktop`).
 
-> [!WARNING]
-> **Do Not Touch Cache Settings or `~~cache/` Folders:**
-> Leave all `cache*`, `demuxer-cache-dir`, `gpu-shader-cache-dir`, `icc-cache-dir`, `watch-later-directory`, `thumbfast`, and `~~cache/` settings untouched.
+> [!NOTE]
+> **Cache Policy — Only Modify Cache Settings If You Know What You Are Doing:**
+> All `cache*`, `demuxer-cache-dir`, `gpu-shader-cache-dir`, `icc-cache-dir`, `watch-later-directory`, `thumbfast`, and `~~cache/` options are pre-tuned and self-managed. Keep them as-is unless you specifically know what you are changing (for example, adjusting RAM buffer limits in `mpv.conf` `[protocol.https]` for 24GB+ RAM machines).
 > - **How Cache Is Handled:** [`mpv.conf`](mpv.conf) streams media strictly in system RAM (`cache-on-disk=no`, `135MiB`/`45MiB` local and `400MiB`/`125MiB` network `protocol.https` buffers) so zero large media buffers hit your SSD. Meanwhile, [`scripts/cache_manager.lua`](scripts/cache_manager.lua) automatically initializes and isolates persistent helper subdirectories inside `~~cache/` (`%LOCALAPPDATA%\mpv\cache\` on Windows: `shaders/`, `icc/`, `watch_later/`, `thumbnails/`, `demuxer/`), tracks completed downloads in `~~cache/modernz_downloads.json`, and purges stale orphaned temp files older than `30` minutes (`1800s`).
-> - Changing cache paths or flags can cause SSD wear, shader/ICC cache misses, lost resume positions, broken seekbar thumbnails, or broken duplicate-download detection.
+> - Blindly altering cache paths or flags can introduce SSD wear, shader/ICC cache misses, lost resume positions, broken seekbar thumbnails, or broken duplicate-download detection.
 
 ### General Playback & Capture Tweaks
 

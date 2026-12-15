@@ -125,7 +125,7 @@
               "name": "Where do I change custom folder paths, should script-opts values be quoted, and should I modify cache settings?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Change screenshot-directory in mpv.conf (use double quotes if the path has spaces), download_path in script-opts/modernz.conf (never use double quotes because Lua mp.options reads quotes literally), and --cookies in yt-dlp.conf (wrap in double quotes). Do not modify any cache, demuxer-cache-dir, gpu-shader-cache-dir, watch-later-directory, or ~~cache settings: mpv.conf buffers playback in RAM (cache-on-disk=no) and cache_manager.lua manages isolated subfolders and automatic 30-minute stale cleanup safely."
+                "text": "Change screenshot-directory in mpv.conf (use double quotes if the path has spaces), download_path in script-opts/modernz.conf (never use double quotes because Lua mp.options reads quotes literally), and --cookies in yt-dlp.conf (wrap in double quotes). Keep cache, demuxer-cache-dir, gpu-shader-cache-dir, watch-later-directory, and ~~cache settings untouched unless you know what you are doing: mpv.conf buffers playback in RAM (cache-on-disk=no) and cache_manager.lua manages isolated subfolders and automatic 30-minute stale cleanup safely."
               }
             }
           ]
@@ -1169,10 +1169,10 @@ blend-subtitles=no
                         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-300">
                             <span>Cache Policy</span>
                             <span>&bull;</span>
-                            <span>Do Not Touch Cache</span>
+                            <span>Modify Only If Experienced</span>
                         </div>
                         <p class="mt-2 text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                            Leave all cache options and <code>~~cache/</code> folders untouched. Playback buffering stays strictly in RAM (<code>cache-on-disk=no</code>: <code>135MiB</code>/<code>45MiB</code> local, <code>400MiB</code>/<code>125MiB</code> HTTPS) while <code>cache_manager.lua</code> isolates <code>shaders/</code>, <code>icc/</code>, <code>watch_later/</code>, <code>thumbnails/</code>, and <code>demuxer/</code> under <code>%LOCALAPPDATA%\mpv\cache\</code> with automatic 30-minute cleanup and <code>modernz_downloads.json</code> tracking.
+                            Keep cache options and <code>~~cache/</code> paths as-is unless you know what you are doing. Playback buffering stays strictly in RAM (<code>cache-on-disk=no</code>: <code>135MiB</code>/<code>45MiB</code> local, <code>400MiB</code>/<code>125MiB</code> HTTPS) while <code>cache_manager.lua</code> isolates <code>shaders/</code>, <code>icc/</code>, <code>watch_later/</code>, <code>thumbnails/</code>, and <code>demuxer/</code> under <code>%LOCALAPPDATA%\mpv\cache\</code> with automatic 30-minute cleanup and <code>modernz_downloads.json</code> tracking.
                         </p>
                     </div>
                 </div>
@@ -1234,7 +1234,7 @@ blend-subtitles=no
                 <div class="py-5">
                     <dt class="text-base font-medium text-ink">Where do I change custom folder paths, should script-opts values be quoted, and should I modify cache settings?</dt>
                     <dd class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
-                        Change <code>screenshot-directory</code> in <code>mpv.conf</code> (wrap paths with spaces in <code>"..."</code>), <code>download_path</code> in <code>script-opts/modernz.conf</code> (never wrap in double quotes because Lua <code>mp.options</code> reads quotes literally into the path string), and <code>--cookies</code> in <code>yt-dlp.conf</code> (wrap in <code>"..."</code>). Do not touch any cache options or <code>~~cache/</code> paths: <code>mpv.conf</code> keeps buffering in RAM (<code>cache-on-disk=no</code>) while <a href="#paths-cache" class="text-accent hover:underline">cache_manager.lua</a> handles isolated subfolders and stale cleanup automatically.
+                        Change <code>screenshot-directory</code> in <code>mpv.conf</code> (wrap paths with spaces in <code>"..."</code>), <code>download_path</code> in <code>script-opts/modernz.conf</code> (never wrap in double quotes because Lua <code>mp.options</code> reads quotes literally into the path string), and <code>--cookies</code> in <code>yt-dlp.conf</code> (wrap in <code>"..."</code>). Keep cache options and <code>~~cache/</code> paths untouched unless you know what you are doing: <code>mpv.conf</code> keeps buffering in RAM (<code>cache-on-disk=no</code>) while <a href="#paths-cache" class="text-accent hover:underline">cache_manager.lua</a> handles isolated subfolders and stale cleanup automatically.
                     </dd>
                 </div>
             </dl>
