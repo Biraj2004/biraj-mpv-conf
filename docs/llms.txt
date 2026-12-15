@@ -10,7 +10,7 @@ License: Apache-2.0
 ## Problems Solved
 
 - **Stock mpv Defaults**: Replaces the dated software OSD and unconfigured scaling with `vo=gpu-next`, `hwdec=auto-safe`, `video-sync=audio`, and automatic colorspace/peak-luminance detection (`target-colorspace-hint=auto`, `target-contrast=auto`, `tone-mapping=auto`, `hdr-compute-peak=auto`).
-- **Stream Reliability & Caching**: Allocates `250 MiB` RAM cache for local playback and `425 MiB` RAM cache (`cache-on-disk=no`) for HTTP/HTTPS network streams without writing temporary media cache blocks to SSDs.
+- **Stream Reliability & Caching**: Allocates `135 MiB` forward / `45 MiB` back-buffer RAM cache for local playback and `400 MiB` forward / `125 MiB` back-buffer RAM cache (`cache-on-disk=no`) for HTTP/HTTPS streams (`protocol.https`) without writing temporary media buffers to SSDs.
 - **Stream Downloading**: Provides a decoupled `download_manager.lua` worker (`yt-dlp` via mpv IPC) with circular ModernZ OSC progress feedback, `.part` tracking, MPEG-TS/unknown_video `.mkv` remuxing, `#EXTINF` title fallback, duplicate detection in `~~cache/modernz_downloads.json`, and automatic process-tree cancellation when closing mpv (while continuing through minimize and playlist switching).
 - **Audio & Screenshot Friction**: Adds debounced `30ms` (`j` key) audio cycling, Night Audio normalization profile, and Ultra HDR Gain Map (`ISO 21496-1`) screenshots (`~1.8 MB` vs ~41 MB uncompressed PNG) with GPS EXIF stripping.
 - **Desktop & Browser Handoff**: Ships zero-server integrations (`Browser-Play-in-MPV` Manifest V3 extension via OS Native Messaging stdin/stdout, `Stremio-Play-in-MPV`, `Windows-Context-Menu` HKCU integration, and `Win_Set_MPV_As_Default_Video_Player.bat` registering 81 formats).
@@ -29,7 +29,7 @@ git clone https://github.com/biraj2004/biraj-mpv-conf.git ~/.config/mpv
 
 ## Core Configuration Files
 
-- [mpv.conf](https://github.com/biraj2004/biraj-mpv-conf/blob/main/mpv.conf): Core renderer (`gpu-next`), `hwdec=auto-safe`, HDR tone mapping, RAM cache (`250 MiB` / `425 MiB`), WASAPI `90ms` audio buffer, subtitle styling (`sub-font-size=50`), and conditional profiles (`Video`, `Image`, `Window-PiP`, `night-audio`, `q-*`, `protocol.*`).
+- [mpv.conf](https://github.com/biraj2004/biraj-mpv-conf/blob/main/mpv.conf): Core renderer (`gpu-next`), `hwdec=auto-safe`, HDR tone mapping, RAM cache (`135 MiB`/`45 MiB` local, `400 MiB`/`125 MiB` network), WASAPI `90ms` audio buffer, subtitle styling (`sub-font-size=50`), and conditional profiles (`Video`, `Image`, `Window-PiP`, `night-audio`, `q-*`, `protocol.*`).
 - [input.conf](https://github.com/biraj2004/biraj-mpv-conf/blob/main/input.conf): Custom keyboard and mouse bindings.
 - [yt-dlp.conf](https://github.com/biraj2004/biraj-mpv-conf/blob/main/yt-dlp.conf): Stream extraction defaults for web playback and downloads.
 
@@ -57,3 +57,11 @@ git clone https://github.com/biraj2004/biraj-mpv-conf.git ~/.config/mpv
 - [Extension Docs](https://biraj2004.github.io/biraj-mpv-conf/extension.html): Setup, IPC architecture, security model, and compatibility guide for Play in MPV.
 - [Security Policy](https://github.com/biraj2004/biraj-mpv-conf/blob/main/SECURITY.md): IPC boundaries, EXIF sanitization, and downloader scope.
 - [Contributing](https://github.com/biraj2004/biraj-mpv-conf/blob/main/CONTRIBUTING.md): PR conventions and testing requirements.
+
+## Custom Paths, Quoting Rules & Cache Policy
+
+- **Screenshots Folder** (`mpv.conf` -> `screenshot-directory`): Default `~/Pictures/MPV-Screenshots`. Wrap in double quotes (`"..."`) if the path contains spaces (example: `screenshot-directory="E:/Screen Recording/MPV-Screenshots"`).
+- **Stream Downloads Folder** (`script-opts/modernz.conf` -> `download_path`): Default `~/Downloads/MPV-Downloads`. Never wrap in double quotes, even with spaces (Lua `mp.options` keeps quotes literally in the path string; example: `download_path=C:/Users/biraj/Desktop`).
+- **YouTube Cookies File** (`yt-dlp.conf` -> `--cookies`): Default `"%APPDATA%\mpv\yt-cookies.txt"`. Wrap CLI paths in double quotes.
+- **Local Subtitles** (`mpv.conf` -> `sub-file-paths`): Semicolon-separated unquoted folder names (`sub;subs;subtitles;srt;ass;vtt;Sub;Subs;Subtitles`).
+- **Cache Policy (Do Not Modify)**: Leave `cache-on-disk=no`, RAM demuxer cache options, and all `~~cache/` paths (`demuxer`, `shaders`, `icc`, `watch_later`, `thumbnails`, `modernz_downloads.json`) untouched. `cache_manager.lua` isolates subfolders under `%LOCALAPPDATA%\mpv\cache\` and purges orphaned temp files older than `30` minutes automatically.

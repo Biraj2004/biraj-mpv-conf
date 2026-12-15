@@ -399,9 +399,33 @@ graph TD
 
 ---
 
-## Customization & Tweaks
+## Customization, Custom Paths & Cache Policy
 
-Key settings easily modified in [`mpv.conf`](mpv.conf):
+### All User-Customizable Paths in One Place
+
+Change personal folders strictly inside these exact configuration keys:
+
+| Purpose | File | Option Key | Default Value | Quote Rule |
+| :--- | :--- | :--- | :--- | :--- |
+| **Screenshots Folder** | [`mpv.conf`](mpv.conf) | `screenshot-directory` | `~/Pictures/MPV-Screenshots` | **Use `"..."`** when path contains spaces (`"E:/Screen Recording/MPV-Screenshots"`) |
+| **Stream Downloads Folder** | [`script-opts/modernz.conf`](script-opts/modernz.conf) | `download_path` | `~/Downloads/MPV-Downloads` | **Never quote** (`download_path=C:/Users/biraj/Desktop`) |
+| **YouTube Cookies File** | [`yt-dlp.conf`](yt-dlp.conf) | `--cookies` | `"%APPDATA%\mpv\yt-cookies.txt"` | **Use `"..."`** around CLI paths (`"E:\Folder\yt-cookies.txt"`) |
+| **Local Subtitle Folders** | [`mpv.conf`](mpv.conf) | `sub-file-paths` | `sub;subs;subtitles;srt;ass;vtt;Sub;Subs;Subtitles` | Semicolon-separated folder names (**no quotes**) |
+
+> [!IMPORTANT]
+> **Critical Quoting Difference (`mpv.conf` / `yt-dlp.conf` vs `script-opts/*.conf`):**
+> - In **`mpv.conf` & `yt-dlp.conf`**: `mpv`'s core parser and `yt-dlp` strip surrounding double quotes (`"..."`), so wrap paths with spaces in double quotes (example: `screenshot-directory="E:/Screen Recording/MPV-Screenshots"`).
+> - In **`script-opts/*.conf`** (such as [`script-opts/modernz.conf`](script-opts/modernz.conf)): Lua's `mp.options` reader takes everything after `=` **literally** and does **not** strip quotes, even for paths with spaces. Writing `download_path="C:/Users/biraj/Desktop"` embeds literal `"` characters into the directory name and breaks downloads. Always write unquoted values with forward slashes (`/`) or native backslashes (example: `download_path=C:/Users/biraj/Desktop`).
+
+> [!WARNING]
+> **Do Not Touch Cache Settings or `~~cache/` Folders:**
+> Leave all `cache*`, `demuxer-cache-dir`, `gpu-shader-cache-dir`, `icc-cache-dir`, `watch-later-directory`, `thumbfast`, and `~~cache/` settings untouched.
+> - **How Cache Is Handled:** [`mpv.conf`](mpv.conf) streams media strictly in system RAM (`cache-on-disk=no`, `135MiB`/`45MiB` local and `400MiB`/`125MiB` network `protocol.https` buffers) so zero large media buffers hit your SSD. Meanwhile, [`scripts/cache_manager.lua`](scripts/cache_manager.lua) automatically initializes and isolates persistent helper subdirectories inside `~~cache/` (`%LOCALAPPDATA%\mpv\cache\` on Windows: `shaders/`, `icc/`, `watch_later/`, `thumbnails/`, `demuxer/`), tracks completed downloads in `~~cache/modernz_downloads.json`, and purges stale orphaned temp files older than `30` minutes (`1800s`).
+> - Changing cache paths or flags can cause SSD wear, shader/ICC cache misses, lost resume positions, broken seekbar thumbnails, or broken duplicate-download detection.
+
+### General Playback & Capture Tweaks
+
+Other common preferences in [`mpv.conf`](mpv.conf):
 
 ```ini
 # Hardware Decoding: auto-safe (default), d3d11va, nvdec, vaapi, or videotoolbox
@@ -418,6 +442,7 @@ sub-border-size=1.8
 sub-border-color="#000000"
 
 # Frame Capture (Universal Ultra HDR JPEG with ISO 21496-1 Gain Map & EXIF)
+# Wrap screenshot-directory in double quotes ("...") if your custom path contains spaces
 screenshot-directory=~/Pictures/MPV-Screenshots
 screenshot-format=jpg
 screenshot-jpeg-quality=99
