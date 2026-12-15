@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>biraj-mpv-conf — GPU-Next &amp; HDR Media Player Configuration</title>
 
     <meta name="title" content="biraj-mpv-conf — GPU-Next &amp; HDR Media Player Configuration">
@@ -60,22 +60,27 @@
                 <a href="#credits" class="nav-link">Credits</a>
             </nav>
 
-            <div class="flex items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-2 shrink-0">
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf" target="_blank" rel="noopener"
-                   class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-ink-secondary hover:text-ink bg-surface border border-hairline hover:border-hairline-strong transition-colors"
+                   class="hidden sm:inline-flex btn-ui btn-ui-secondary btn-ui-compact text-ink-secondary hover:text-ink"
                    aria-label="GitHub Repository">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                     </svg>
                     <span>GitHub</span>
                 </a>
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip"
-                   class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium bg-accent text-canvas hover:bg-accent-hover transition-colors"
+                   class="hidden sm:inline-flex btn-ui btn-ui-primary btn-ui-compact"
                    download>
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
                     <span>Get ZIP</span>
                 </a>
                 <button id="mobileToggle" type="button"
-                        class="min-[901px]:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong"
+                        class="min-[901px]:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong active:scale-95 transition-all cursor-pointer"
                         aria-label="Toggle Navigation" aria-expanded="false" aria-controls="navLinks">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                         <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -87,122 +92,128 @@
         </div>
     </header>
 
-    <!-- Mobile Backdrop & Drawer -->
-    <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-40 bg-black/70 backdrop-blur-xs min-[901px]:hidden"></div>
-    <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 bottom-0 z-50 w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1.5 min-[901px]:hidden overflow-y-auto" aria-label="Mobile navigation">
-        <a href="#features" class="nav-link py-2.5 text-base">Architecture</a>
-        <a href="#screenshots" class="nav-link py-2.5 text-base">Visual Gallery</a>
-        <a href="#installation" class="nav-link py-2.5 text-base">Installation</a>
-        <a href="#shortcuts" class="nav-link py-2.5 text-base">Shortcuts</a>
-        <a href="#config" class="nav-link py-2.5 text-base">Configuration</a>
-        <a href="extension.html" class="nav-link py-2.5 text-base">Browser Extension</a>
-        <a href="#credits" class="nav-link py-2.5 text-base">Credits</a>
-        <div class="pt-4 mt-2 border-t border-hairline flex flex-col gap-2.5">
+    <!-- Mobile Backdrop & Drawer (uses 100dvh + safe-area padding) -->
+    <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-[55] bg-black/70 backdrop-blur-xs min-[901px]:hidden"></div>
+    <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 z-[60] w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1 min-[901px]:hidden overflow-y-auto" aria-label="Mobile navigation">
+        <a href="#features" class="nav-link min-h-[44px] flex items-center text-base">Architecture</a>
+        <a href="#screenshots" class="nav-link min-h-[44px] flex items-center text-base">Visual Gallery</a>
+        <a href="#installation" class="nav-link min-h-[44px] flex items-center text-base">Installation</a>
+        <a href="#shortcuts" class="nav-link min-h-[44px] flex items-center text-base">Shortcuts</a>
+        <a href="#config" class="nav-link min-h-[44px] flex items-center text-base">Configuration</a>
+        <a href="extension.html" class="nav-link min-h-[44px] flex items-center text-base">Browser Extension</a>
+        <a href="#credits" class="nav-link min-h-[44px] flex items-center text-base">Credits</a>
+        <div class="pt-4 mt-auto border-t border-hairline flex flex-col gap-2.5">
             <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip"
-               class="btn-mobile-dl inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-accent text-canvas" download>
+               class="btn-mobile-dl btn-ui btn-ui-primary w-full" download>
                 Download Latest ZIP
             </a>
             <a href="https://github.com/Biraj2004/biraj-mpv-conf" target="_blank" rel="noopener"
-               class="btn-mobile-dl inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-panel border border-hairline text-ink">
+               class="btn-mobile-dl btn-ui btn-ui-secondary w-full">
                 View on GitHub
             </a>
         </div>
     </nav>
 
     <!-- Main Hero: Asymmetric Product Viewport -->
-    <section class="pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-hairline">
+    <section class="pt-8 pb-14 sm:pt-14 sm:pb-20 border-b border-hairline">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div class="lg:col-span-5 flex flex-col items-start">
-                <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.05] text-ink">
+                <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink">
                     Precision playback for mpv, tuned end to end.
                 </h1>
                 <p class="mt-5 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl">
                     A cohesive configuration suite combining <code>gpu-next</code> HDR tone-mapping, zero-wear RAM caching, ModernZ OSC with circular stream download progress, and native browser and desktop integrations.
                 </p>
 
-                <div class="mt-7 flex flex-wrap items-center gap-3">
-                    <a href="#installation"
-                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-accent text-canvas hover:bg-accent-hover transition-colors">
-                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <div class="mt-7 flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                    <a href="#installation" class="btn-ui btn-ui-primary w-full sm:w-auto">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                             <polyline points="7 10 12 15 17 10"></polyline>
                             <line x1="12" y1="15" x2="12" y2="3"></line>
                         </svg>
                         <span>Install Configuration</span>
                     </a>
-                    <a href="extension.html"
-                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-surface border border-hairline text-ink hover:border-hairline-strong hover:bg-panel transition-colors">
-                        <img src="assets/extension/icon128.png" alt="" class="w-4 h-4 rounded-xs">
+                    <a href="extension.html" class="btn-ui btn-ui-secondary w-full sm:w-auto">
+                        <img src="assets/extension/icon128.png" alt="" class="w-4 h-4 rounded-xs shrink-0">
                         <span>Browser Extension Docs</span>
                     </a>
                 </div>
 
-                <dl class="mt-9 pt-6 border-t border-hairline grid grid-cols-3 gap-4 w-full text-sm">
+                <dl class="mt-8 pt-6 border-t border-hairline grid grid-cols-3 gap-4 w-full text-sm">
                     <div>
                         <dt class="text-ink-muted text-xs">Forward Cache</dt>
                         <dd class="mt-1 font-mono font-medium text-ink tabular-nums">425 MiB RAM</dd>
                     </div>
                     <div>
-                        <dt class="text-ink-muted text-xs">Video Formats</dt>
-                        <dd class="mt-1 font-mono font-medium text-ink tabular-nums">81 Registered</dd>
+                        <dt class="text-ink-muted text-xs">Associations</dt>
+                        <dd class="mt-1 font-mono font-medium text-ink tabular-nums">81 Formats</dd>
                     </div>
                     <div>
                         <dt class="text-ink-muted text-xs">Telemetry</dt>
-                        <dd class="mt-1 font-mono font-medium text-emerald tabular-nums">0 Bytes Sent</dd>
+                        <dd class="mt-1 font-mono font-medium text-emerald tabular-nums">0 Bytes</dd>
                     </div>
                 </dl>
             </div>
 
-            <!-- Real Interactive Viewport Stage (zero fake macOS dots) -->
+            <!-- Zero-CLS Interactive Player Viewport -->
             <div class="lg:col-span-7">
                 <div class="rounded-xl bg-surface border border-hairline-strong overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.55)]">
-                    <div class="px-3.5 py-2.5 bg-panel border-b border-hairline flex flex-wrap items-center justify-between gap-2">
-                        <span id="heroViewportLabel" class="font-mono text-xs text-ink-secondary truncate">
+                    <!-- Fixed single-line status header (never wraps -> 0px vertical shift) -->
+                    <div class="h-10 px-3.5 bg-panel border-b border-hairline flex items-center justify-between gap-3">
+                        <span id="heroViewportLabel" class="min-w-0 flex-1 font-mono text-xs text-ink-secondary truncate tabular-nums">
                             download-circular-progress.jpg &bull; 1920&times;1080
                         </span>
-                        <div class="flex items-center gap-1" role="tablist" aria-label="Player showcase views">
-                            <button type="button" data-hero-shot="download" role="tab" aria-selected="true"
-                                    class="hero-shot-tab px-2.5 py-1 rounded text-xs font-medium bg-raised text-ink border border-hairline-strong transition-colors">
-                                Download Ring
-                            </button>
-                            <button type="button" data-hero-shot="thumbfast" role="tab" aria-selected="false"
-                                    class="hero-shot-tab px-2.5 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink border border-transparent transition-colors">
-                                Thumbfast Scrub
-                            </button>
-                            <button type="button" data-hero-shot="osc" role="tab" aria-selected="false"
-                                    class="hero-shot-tab px-2.5 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink border border-transparent transition-colors">
-                                OSC &amp; Pause
-                            </button>
-                        </div>
+                        <span class="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] text-ink-muted shrink-0">
+                            Click frame to inspect
+                        </span>
                     </div>
 
-                    <div class="relative aspect-video bg-black">
-                        <div class="hero-shot-panel active w-full h-full" id="hero-panel-download"
+                    <!-- Fixed aspect-video canvas with layered eager panels (0px CLS crossfade) -->
+                    <div class="relative aspect-video w-full bg-black overflow-hidden">
+                        <div class="hero-shot-panel active" id="hero-panel-download"
                              data-label="download-circular-progress.jpg • 1920×1080">
                             <img src="screenshots/download-circular-progress.jpg"
+                                 width="1920" height="1080" loading="eager" decoding="sync"
                                  alt="ModernZ download button displaying a 62 percent white circular progress arc and opaque tooltip"
                                  class="hero-image w-full h-full object-cover cursor-zoom-in"
                                  data-img="screenshots/download-circular-progress.jpg"
                                  data-title="Stream Download Circular Progress Ring (download_manager.lua)">
                         </div>
-                        <div class="hero-shot-panel w-full h-full" id="hero-panel-thumbfast"
+                        <div class="hero-shot-panel" id="hero-panel-thumbfast"
                              data-label="thumbfast-hover-preview-subtitles.jpg • 1920×1080">
                             <img src="screenshots/thumbfast-hover-preview-subtitles.jpg"
+                                 width="1920" height="1080" loading="eager" decoding="sync"
                                  alt="Thumbfast hover preview thumbnail with opaque chapter and timestamp pills above ModernZ seekbar"
                                  class="hero-image w-full h-full object-cover cursor-zoom-in"
                                  data-img="screenshots/thumbfast-hover-preview-subtitles.jpg"
-                                 data-title="Thumbfast Seekbar Preview &amp; Opaque Chapter/Time Pills"
-                                 loading="lazy">
+                                 data-title="Thumbfast Seekbar Preview &amp; Opaque Chapter/Time Pills">
                         </div>
-                        <div class="hero-shot-panel w-full h-full" id="hero-panel-osc"
+                        <div class="hero-shot-panel" id="hero-panel-osc"
                              data-label="modernz-osc-pause-indicator.jpg • 1920×1080">
                             <img src="screenshots/modernz-osc-pause-indicator.jpg"
+                                 width="1920" height="1080" loading="eager" decoding="sync"
                                  alt="ModernZ Fluent OSC displaying non-clickable local filename above seekbar and top-left Paused at notification"
                                  class="hero-image w-full h-full object-cover cursor-zoom-in"
                                  data-img="screenshots/modernz-osc-pause-indicator.jpg"
-                                 data-title="ModernZ OSC, Non-Clickable Filename Title &amp; Pause Notification"
-                                 loading="lazy">
+                                 data-title="ModernZ OSC, Non-Clickable Filename Title &amp; Pause Notification">
                         </div>
+                    </div>
+
+                    <!-- Fixed equal-width 3-column tab rail (zero wrapping, zero border-width shift) -->
+                    <div class="p-2 bg-panel border-t border-hairline grid grid-cols-3 gap-1.5" role="tablist" aria-label="Player showcase views">
+                        <button type="button" data-hero-shot="download" role="tab" aria-selected="true"
+                                class="hero-shot-tab seg-tab is-active w-full">
+                            <span>Download Ring</span>
+                        </button>
+                        <button type="button" data-hero-shot="thumbfast" role="tab" aria-selected="false"
+                                class="hero-shot-tab seg-tab w-full">
+                            <span>Thumbfast Scrub</span>
+                        </button>
+                        <button type="button" data-hero-shot="osc" role="tab" aria-selected="false"
+                                class="hero-shot-tab seg-tab w-full">
+                            <span>OSC &amp; Pause</span>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -210,21 +221,21 @@
     </section>
 
     <!-- Architecture & Core Systems -->
-    <section class="py-16 sm:py-24 border-b border-hairline" id="features">
+    <section class="py-14 sm:py-24 border-b border-hairline" id="features">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
                 <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
-                    Built as modular subsystems, not one bloated script.
+                    Built as modular subsystems, not one monolithic script.
                 </h2>
                 <p class="mt-3 text-base text-ink-secondary">
-                    Each responsibility lives in its own focused Lua file or profile, keeping startup near-instant and isolating UI from network and disk I/O.
+                    Each capability lives in its own focused Lua file or profile, keeping startup immediate and isolating playback from network and disk I/O.
                 </p>
             </div>
 
             <!-- Interactive Spotlight Row 1: Stream Download Engine Showcase -->
-            <div class="mt-10 rounded-xl spotlight-surface p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-spotlight>
+            <div class="mt-10 rounded-xl spotlight-surface p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-spotlight>
                 <div class="lg:col-span-7">
-                    <div class="flex items-center gap-2.5">
+                    <div class="flex flex-wrap items-center gap-2.5">
                         <span class="font-mono text-xs px-2 py-0.5 rounded bg-accent/15 text-accent border border-accent/25">scripts/download_manager.lua</span>
                         <span class="font-mono text-xs text-ink-muted">via user-data IPC</span>
                     </div>
@@ -232,43 +243,44 @@
                         Decoupled Stream Downloader &amp; Circular Progress UI
                     </h3>
                     <p class="mt-2.5 text-sm sm:text-base text-ink-secondary leading-relaxed">
-                        Clicking Download on any stream invokes <code>download_manager.lua</code>, running <code>yt-dlp --no-playlist</code> with multi-phase progress scaled from 0% to 100% across video, audio, and container muxing. ModernZ observes <code>user-data/download_manager/state</code> and draws a crisp dark backing disc with a pure white clockwise arc.
+                        Clicking Download on any stream invokes <code>download_manager.lua</code>, running <code>yt-dlp --no-playlist</code> with phase-scaled progress (0%–100%) across video, audio, and container muxing. ModernZ observes <code>user-data/download_manager/state</code> and draws a dark backing disc with a pure white clockwise arc.
                     </p>
                     <ul class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-ink-secondary">
-                        <li class="p-3 rounded-lg bg-panel border border-hairline">
+                        <li class="p-3.5 rounded-lg bg-panel border border-hairline">
                             <strong class="block text-ink font-medium">Reopen Deduplication</strong>
-                            <span class="mt-0.5 block text-xs leading-relaxed">Checks <code>~~cache/modernz_downloads.json</code> and on-disk files; clicking Download again alerts <code>Already downloaded: &lt;path&gt;</code> with zero duplicate transfers.</span>
+                            <span class="mt-1 block text-xs leading-relaxed">Checks <code>~~cache/modernz_downloads.json</code> and on-disk files; clicking Download again alerts <code>Already downloaded: &lt;path&gt;</code> with zero duplicate transfers.</span>
                         </li>
-                        <li class="p-3 rounded-lg bg-panel border border-hairline">
+                        <li class="p-3.5 rounded-lg bg-panel border border-hairline">
                             <strong class="block text-ink font-medium">Minimize vs. Close Lifecycle</strong>
-                            <span class="mt-0.5 block text-xs leading-relaxed">Minimizing, pausing, seeking, or switching files never aborts the download. Closing <code>mpv</code> kills the child process tree cleanly and wipes partial <code>.part</code>/<code>.ytdl</code> files.</span>
+                            <span class="mt-1 block text-xs leading-relaxed">Minimizing, pausing, seeking, or switching files never aborts the download. Closing <code>mpv</code> kills the child process tree cleanly and wipes partial <code>.part</code>/<code>.ytdl</code> files.</span>
                         </li>
                     </ul>
                 </div>
 
-                <!-- Interactive Circular Ring Simulator -->
-                <div class="lg:col-span-5 rounded-xl bg-canvas border border-hairline p-5">
-                    <div class="flex items-center justify-between text-xs text-ink-muted font-mono mb-4">
-                        <span>Interactive Ring Preview</span>
-                        <span id="dlSimStatus" class="text-ink-secondary">Downloading</span>
+                <!-- Interactive Circular Ring Simulator (Fixed-height tooltip prevents vertical shifts) -->
+                <div class="lg:col-span-5 rounded-xl bg-canvas border border-hairline p-4 sm:p-5">
+                    <div class="flex items-center justify-between text-xs font-mono mb-3">
+                        <span class="text-ink-muted">Interactive Ring Preview</span>
+                        <span id="dlSimStatus" class="text-ink-secondary tabular-nums">Downloading</span>
                     </div>
 
-                    <div class="relative py-8 px-4 rounded-lg bg-[#0d0e12] border border-hairline flex flex-col items-center justify-center">
-                        <!-- Opaque Tooltip matching ModernZ \alpha&H00& -->
-                        <div id="dlSimTooltip" class="mb-4 px-3 py-1 rounded-full bg-black border border-white/15 text-xs text-white font-sans shadow-lg tabular-nums">
-                            Downloading: 62% - 11.20 MiB / 17.14 MiB
+                    <div class="relative py-6 px-4 rounded-lg bg-[#0d0e12] border border-hairline flex flex-col items-center justify-center">
+                        <!-- Fixed single-line height box so tooltip state never shifts height -->
+                        <div class="h-8 mb-3 max-w-full flex items-center justify-center">
+                            <div id="dlSimTooltip" class="max-w-full truncate px-3 py-1 rounded-full bg-black border border-white/15 text-xs text-white font-sans shadow-lg tabular-nums">
+                                Downloading: 62% - 11.20 MiB / 17.14 MiB
+                            </div>
                         </div>
 
-                        <!-- Circular Ring + Button -->
-                        <div class="flex items-center gap-5 px-5 py-2.5 rounded-lg bg-black/80 border border-white/10">
-                            <button id="dlSimBtn" type="button" aria-label="Simulate download ring"
-                                    class="relative w-12 h-12 rounded-full flex items-center justify-center cursor-pointer focus-visible:outline-accent">
+                        <div class="flex items-center gap-5 px-5 py-2 rounded-lg bg-black/80 border border-white/10">
+                            <button id="dlSimBtn" type="button" aria-label="Toggle animated download simulation"
+                                    class="relative w-12 h-12 rounded-full flex items-center justify-center cursor-pointer active:scale-95 transition-transform">
                                 <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
                                     <circle cx="24" cy="24" r="20" fill="rgba(16, 16, 20, 0.94)" stroke="rgba(255, 255, 255, 0.2)" stroke-width="3"></circle>
                                     <circle id="dlSimArc" cx="24" cy="24" r="20" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"
                                             stroke-dasharray="125.66" stroke-dashoffset="47.75"></circle>
                                 </svg>
-                                <svg id="dlSimIcon" class="w-4 h-4 text-[#f59e0b] absolute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <svg class="w-4 h-4 text-[#f59e0b] absolute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                     <polyline points="7 10 12 15 17 10"></polyline>
                                     <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -280,15 +292,28 @@
 
                     <div class="mt-4 flex items-center gap-3">
                         <input id="dlSimSlider" type="range" min="0" max="100" value="62" aria-label="Scrub simulated download percentage"
-                               class="w-full accent-amber-500 cursor-pointer">
-                        <span id="dlSimPctLabel" class="font-mono text-xs text-ink w-10 text-right tabular-nums">62%</span>
+                               class="w-full accent-amber-500 cursor-pointer h-6">
+                        <span id="dlSimPctLabel" class="font-mono text-xs text-ink w-11 text-right tabular-nums">62%</span>
+                    </div>
+
+                    <!-- Engineered state preset controls -->
+                    <div class="mt-3 grid grid-cols-3 gap-1.5">
+                        <button type="button" id="dlSimRunBtn" class="btn-ui btn-ui-secondary btn-ui-compact text-xs w-full">
+                            Run Demo
+                        </button>
+                        <button type="button" id="dlSimSavedBtn" class="btn-ui btn-ui-secondary btn-ui-compact text-xs w-full">
+                            Reopen Check
+                        </button>
+                        <button type="button" id="dlSimAbortBtn" class="btn-ui btn-ui-secondary btn-ui-compact text-xs w-full">
+                            Close mpv
+                        </button>
                     </div>
                 </div>
             </div>
 
             <!-- Asymmetric 2-Column Split: Color Pipeline vs Reference Hardware -->
             <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 rounded-xl spotlight-surface p-6 sm:p-7" data-spotlight>
+                <div class="lg:col-span-7 rounded-xl spotlight-surface p-5 sm:p-7" data-spotlight>
                     <h3 class="text-lg font-semibold text-ink">Color Pipeline, Tone-Mapping &amp; Ultra HDR Captures</h3>
                     <div class="mt-4 divide-y divide-hairline text-sm">
                         <div class="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
@@ -310,7 +335,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-5 rounded-xl bg-surface border border-hairline p-6 sm:p-7 flex flex-col justify-between">
+                <div class="lg:col-span-5 rounded-xl bg-surface border border-hairline p-5 sm:p-7 flex flex-col justify-between">
                     <div>
                         <h3 class="text-lg font-semibold text-ink">Reference Benchmark System</h3>
                         <p class="mt-1.5 text-sm text-ink-secondary">
@@ -319,11 +344,11 @@
                         <dl class="mt-5 divide-y divide-hairline text-sm">
                             <div class="py-2.5 flex justify-between gap-4">
                                 <dt class="text-ink-muted">Processor</dt>
-                                <dd class="font-mono text-xs text-ink text-right">Intel Core i5-10300H (4C/8T)</dd>
+                                <dd class="font-mono text-xs text-ink text-right tabular-nums">Intel Core i5-10300H (4C/8T)</dd>
                             </div>
                             <div class="py-2.5 flex justify-between gap-4">
                                 <dt class="text-ink-muted">Dedicated GPU</dt>
-                                <dd class="font-mono text-xs text-ink text-right">GTX 1650 Ti 4GB GDDR6</dd>
+                                <dd class="font-mono text-xs text-ink text-right tabular-nums">GTX 1650 Ti 4GB GDDR6</dd>
                             </div>
                             <div class="py-2.5 flex justify-between gap-4">
                                 <dt class="text-ink-muted">Integrated GPU</dt>
@@ -331,11 +356,11 @@
                             </div>
                             <div class="py-2.5 flex justify-between gap-4">
                                 <dt class="text-ink-muted">Memory &amp; I/O</dt>
-                                <dd class="font-mono text-xs text-ink text-right">16 GB DDR4 &bull; NVMe SSD</dd>
+                                <dd class="font-mono text-xs text-ink text-right tabular-nums">16 GB DDR4 &bull; NVMe SSD</dd>
                             </div>
                             <div class="py-2.5 flex justify-between gap-4">
                                 <dt class="text-ink-muted">Audio Engine</dt>
-                                <dd class="font-mono text-xs text-ink text-right">WASAPI (90ms) + Night Mode EQ</dd>
+                                <dd class="font-mono text-xs text-ink text-right tabular-nums">WASAPI (90ms) + Night Mode EQ</dd>
                             </div>
                         </dl>
                     </div>
@@ -344,31 +369,29 @@
 
             <!-- Lua Script & Companion Ecosystem Index -->
             <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="rounded-xl spotlight-surface p-6 sm:p-7" data-spotlight>
+                <div class="rounded-xl spotlight-surface p-5 sm:p-7" data-spotlight>
                     <h3 class="text-lg font-semibold text-ink">Lua Script Architecture</h3>
-                    <div class="mt-4 space-y-3 text-sm">
-                        <div class="flex items-start justify-between gap-3">
-                            <div>
-                                <code class="text-xs">pause_notify.lua</code> &amp; <code class="text-xs">resume_indicator.lua</code>
-                                <p class="mt-1 text-ink-secondary">Collision-avoidant top-left <code>Paused at HH:MM:SS</code> badge &amp; resume notices; hides automatically behind stats (<kbd>i</kbd>) or console (<kbd>`</kbd>).</p>
-                            </div>
+                    <div class="mt-4 divide-y divide-hairline text-sm">
+                        <div class="py-3 first:pt-0">
+                            <code class="text-xs">pause_notify.lua</code> &amp; <code class="text-xs">resume_indicator.lua</code>
+                            <p class="mt-1 text-ink-secondary">Collision-avoidant top-left <code>Paused at HH:MM:SS</code> badge &amp; resume notices; hides automatically behind stats (<kbd>i</kbd>) or console (<kbd>`</kbd>).</p>
                         </div>
-                        <div class="pt-3 border-t border-hairline">
+                        <div class="py-3">
                             <code class="text-xs">cycle_audio.lua</code> &amp; <code class="text-xs">sort_playlist.lua</code>
                             <p class="mt-1 text-ink-secondary">30ms debounced track switching, smart subtitle toggle memory (<kbd>j</kbd>), and natural ascending episode sort (<code>E1</code> &rarr; <code>E2</code> &rarr; <code>E10</code>).</p>
                         </div>
-                        <div class="pt-3 border-t border-hairline">
+                        <div class="py-3">
                             <code class="text-xs">single_instance.lua</code> &amp; <code class="text-xs">auto_exit_eof.lua</code>
                             <p class="mt-1 text-ink-secondary">Win32 FFI zero-CPU sleep enqueueing and 4s end-of-file auto-exit with 2s countdown (cancels on rewind or unpause).</p>
                         </div>
-                        <div class="pt-3 border-t border-hairline">
+                        <div class="py-3 last:pb-0">
                             <code class="text-xs">cache_manager.lua</code> &amp; <code class="text-xs">open-file.lua</code>
                             <p class="mt-1 text-ink-secondary">Isolates scratch caches in <code>%LOCALAPPDATA%\mpv\cache\</code> and provides full UTF-8 PowerShell WPF / Cocoa / Zenity pickers.</p>
                         </div>
                     </div>
                 </div>
 
-                <div class="rounded-xl spotlight-surface p-6 sm:p-7 flex flex-col justify-between" data-spotlight>
+                <div class="rounded-xl spotlight-surface p-5 sm:p-7 flex flex-col justify-between" data-spotlight>
                     <div>
                         <h3 class="text-lg font-semibold text-ink">Desktop &amp; Browser Integrations</h3>
                         <p class="mt-1.5 text-sm text-ink-secondary">
@@ -376,31 +399,31 @@
                         </p>
                         <div class="mt-4 space-y-2.5">
                             <a href="extension.html"
-                               class="block p-3.5 rounded-lg bg-panel border border-hairline hover:border-accent/50 transition-colors">
+                               class="block p-3.5 rounded-lg bg-panel border border-hairline hover:border-accent/50 active:scale-[0.99] transition-all">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="font-medium text-sm text-ink flex items-center gap-2">
-                                        <img src="assets/extension/icon128.png" alt="" class="w-4 h-4 rounded-xs">
+                                        <img src="assets/extension/icon128.png" alt="" class="w-4 h-4 rounded-xs shrink-0">
                                         Browser-Play-in-MPV (Manifest V3)
                                     </span>
-                                    <span class="font-mono text-xs text-accent">Docs &rarr;</span>
+                                    <span class="font-mono text-xs text-accent shrink-0">Docs &rarr;</span>
                                 </div>
                                 <p class="mt-1 text-xs text-ink-secondary">YouTube watch/Shorts timestamp handoff, Stremio Web, Nuvio Web Enhanced, and Chrome/Brave/Edge context menu over stdin/stdout Native Messaging.</p>
                             </a>
 
                             <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Stremio-Play-in-MPV" target="_blank" rel="noopener"
-                               class="block p-3.5 rounded-lg bg-panel border border-hairline hover:border-hairline-strong transition-colors">
+                               class="block p-3.5 rounded-lg bg-panel border border-hairline hover:border-hairline-strong active:scale-[0.99] transition-all">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="font-medium text-sm text-ink">Stremio-Play-in-MPV Desktop Hook</span>
-                                    <span class="font-mono text-xs text-ink-muted">Win / macOS &rarr;</span>
+                                    <span class="font-mono text-xs text-ink-muted shrink-0">Win / macOS &rarr;</span>
                                 </div>
                                 <p class="mt-1 text-xs text-ink-secondary">Idempotent 1-click patch with timestamped backups adding "Play in MPV" alongside VLC in Stremio Desktop.</p>
                             </a>
 
                             <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Windows-Context-Menu" target="_blank" rel="noopener"
-                               class="block p-3.5 rounded-lg bg-panel border border-hairline hover:border-hairline-strong transition-colors">
+                               class="block p-3.5 rounded-lg bg-panel border border-hairline hover:border-hairline-strong active:scale-[0.99] transition-all">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="font-medium text-sm text-ink">Windows Context Menu &amp; Default Associations</span>
-                                    <span class="font-mono text-xs text-ink-muted">HKCU (No Admin) &rarr;</span>
+                                    <span class="font-mono text-xs text-ink-muted shrink-0">HKCU &rarr;</span>
                                 </div>
                                 <p class="mt-1 text-xs text-ink-secondary">Right-click folders, drives, or multi-selected videos to enqueue an ascending playlist; optional 81-format video default player installer preserves <code>.ts</code> TypeScript files.</p>
                             </a>
@@ -412,21 +435,22 @@
     </section>
 
     <!-- Visual Showcase Gallery -->
-    <section class="py-16 sm:py-24 border-b border-hairline" id="screenshots">
+    <section class="py-14 sm:py-24 border-b border-hairline" id="screenshots">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
                     <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Interface &amp; Telemetry Gallery</h2>
                     <p class="mt-2 text-sm sm:text-base text-ink-secondary">Click any frame to inspect full-resolution captures from Windows D3D11 / gpu-next sessions.</p>
                 </div>
-                <span class="font-mono text-xs text-ink-muted">9 captures &bull; ESC / &larr; / &rarr; in lightbox</span>
+                <span class="font-mono text-xs text-ink-muted tabular-nums">9 captures &bull; ESC / &larr; / &rarr; in lightbox</span>
             </div>
 
             <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
-                         data-img="screenshots/download-circular-progress.jpg">
+                         data-img="screenshots/download-circular-progress.jpg" tabindex="0" role="button">
                     <div class="relative aspect-video bg-black overflow-hidden">
-                        <img src="screenshots/download-circular-progress.jpg" alt="ModernZ download circular progress arc at 62 percent" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <img src="screenshots/download-circular-progress.jpg" width="1920" height="1080" alt="ModernZ download circular progress arc at 62 percent" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <span class="pointer-events-none absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 border border-white/10 font-mono text-[11px] text-white opacity-0 group-hover:opacity-100 transition-opacity">Expand</span>
                     </div>
                     <div class="p-4">
                         <h3 class="gallery-title text-sm font-medium text-ink">Circular Stream Download Progress</h3>
@@ -435,9 +459,10 @@
                 </article>
 
                 <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
-                         data-img="screenshots/thumbfast-hover-preview-subtitles.jpg">
+                         data-img="screenshots/thumbfast-hover-preview-subtitles.jpg" tabindex="0" role="button">
                     <div class="relative aspect-video bg-black overflow-hidden">
-                        <img src="screenshots/thumbfast-hover-preview-subtitles.jpg" alt="Thumbfast hover preview with opaque chapter and time pills" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <img src="screenshots/thumbfast-hover-preview-subtitles.jpg" width="1920" height="1080" alt="Thumbfast hover preview with opaque chapter and time pills" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <span class="pointer-events-none absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 border border-white/10 font-mono text-[11px] text-white opacity-0 group-hover:opacity-100 transition-opacity">Expand</span>
                     </div>
                     <div class="p-4">
                         <h3 class="gallery-title text-sm font-medium text-ink">Thumbfast Preview &amp; Opaque Pills</h3>
@@ -446,9 +471,10 @@
                 </article>
 
                 <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
-                         data-img="screenshots/modernz-osc-pause-indicator.jpg">
+                         data-img="screenshots/modernz-osc-pause-indicator.jpg" tabindex="0" role="button">
                     <div class="relative aspect-video bg-black overflow-hidden">
-                        <img src="screenshots/modernz-osc-pause-indicator.jpg" alt="ModernZ OSC, filename title, SDR badge, and Paused at notification" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <img src="screenshots/modernz-osc-pause-indicator.jpg" width="1920" height="1080" alt="ModernZ OSC, filename title, SDR badge, and Paused at notification" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <span class="pointer-events-none absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 border border-white/10 font-mono text-[11px] text-white opacity-0 group-hover:opacity-100 transition-opacity">Expand</span>
                     </div>
                     <div class="p-4">
                         <h3 class="gallery-title text-sm font-medium text-ink">ModernZ OSC &amp; Pause Notification</h3>
@@ -457,9 +483,10 @@
                 </article>
 
                 <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
-                         data-img="screenshots/stats-overlay-4k-hdr10plus.jpg">
+                         data-img="screenshots/stats-overlay-4k-hdr10plus.jpg" tabindex="0" role="button">
                     <div class="relative aspect-video bg-black overflow-hidden">
-                        <img src="screenshots/stats-overlay-4k-hdr10plus.jpg" alt="4K HDR10+ stats overlay displaying gpu-next and d3d11va metrics" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <img src="screenshots/stats-overlay-4k-hdr10plus.jpg" width="1920" height="1080" alt="4K HDR10+ stats overlay displaying gpu-next and d3d11va metrics" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <span class="pointer-events-none absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 border border-white/10 font-mono text-[11px] text-white opacity-0 group-hover:opacity-100 transition-opacity">Expand</span>
                     </div>
                     <div class="p-4">
                         <h3 class="gallery-title text-sm font-medium text-ink">4K HDR10+ Performance Overlay</h3>
@@ -468,9 +495,10 @@
                 </article>
 
                 <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
-                         data-img="screenshots/stats-overlay-1080p-sdr.jpg">
+                         data-img="screenshots/stats-overlay-1080p-sdr.jpg" tabindex="0" role="button">
                     <div class="relative aspect-video bg-black overflow-hidden">
-                        <img src="screenshots/stats-overlay-1080p-sdr.jpg" alt="1080p SDR stats overlay with zero dropped frames" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <img src="screenshots/stats-overlay-1080p-sdr.jpg" width="1920" height="1080" alt="1080p SDR stats overlay with zero dropped frames" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <span class="pointer-events-none absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 border border-white/10 font-mono text-[11px] text-white opacity-0 group-hover:opacity-100 transition-opacity">Expand</span>
                     </div>
                     <div class="p-4">
                         <h3 class="gallery-title text-sm font-medium text-ink">1080p SDR Playback Telemetry</h3>
@@ -479,9 +507,10 @@
                 </article>
 
                 <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
-                         data-img="screenshots/hdr10plus-badge-overlay.jpg">
+                         data-img="screenshots/hdr10plus-badge-overlay.jpg" tabindex="0" role="button">
                     <div class="relative aspect-video bg-black overflow-hidden">
-                        <img src="screenshots/hdr10plus-badge-overlay.jpg" alt="Dynamic HDR10+ badge in top right corner" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <img src="screenshots/hdr10plus-badge-overlay.jpg" width="1920" height="1080" alt="Dynamic HDR10+ badge in top right corner" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <span class="pointer-events-none absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 border border-white/10 font-mono text-[11px] text-white opacity-0 group-hover:opacity-100 transition-opacity">Expand</span>
                     </div>
                     <div class="p-4">
                         <h3 class="gallery-title text-sm font-medium text-ink">Dynamic HDR10+ Format Badge</h3>
@@ -490,9 +519,10 @@
                 </article>
 
                 <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
-                         data-img="screenshots/playlist-menu-ascending-sort.jpg">
+                         data-img="screenshots/playlist-menu-ascending-sort.jpg" tabindex="0" role="button">
                     <div class="relative aspect-video bg-black overflow-hidden">
-                        <img src="screenshots/playlist-menu-ascending-sort.jpg" alt="Interactive playlist selection menu sorted naturally" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <img src="screenshots/playlist-menu-ascending-sort.jpg" width="1920" height="1080" alt="Interactive playlist selection menu sorted naturally" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <span class="pointer-events-none absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 border border-white/10 font-mono text-[11px] text-white opacity-0 group-hover:opacity-100 transition-opacity">Expand</span>
                     </div>
                     <div class="p-4">
                         <h3 class="gallery-title text-sm font-medium text-ink">Natural Ascending Playlist Menu</h3>
@@ -501,9 +531,10 @@
                 </article>
 
                 <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
-                         data-img="screenshots/interactive-console-stream-log.jpg">
+                         data-img="screenshots/interactive-console-stream-log.jpg" tabindex="0" role="button">
                     <div class="relative aspect-video bg-black overflow-hidden">
-                        <img src="screenshots/interactive-console-stream-log.jpg" alt="Interactive mpv console showing yt-dlp logs" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <img src="screenshots/interactive-console-stream-log.jpg" width="1920" height="1080" alt="Interactive mpv console showing yt-dlp logs" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <span class="pointer-events-none absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 border border-white/10 font-mono text-[11px] text-white opacity-0 group-hover:opacity-100 transition-opacity">Expand</span>
                     </div>
                     <div class="p-4">
                         <h3 class="gallery-title text-sm font-medium text-ink">Interactive Console &amp; yt-dlp Log</h3>
@@ -512,9 +543,10 @@
                 </article>
 
                 <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
-                         data-img="screenshots/native-file-picker-dialog.jpg">
+                         data-img="screenshots/native-file-picker-dialog.jpg" tabindex="0" role="button">
                     <div class="relative aspect-video bg-black overflow-hidden">
-                        <img src="screenshots/native-file-picker-dialog.jpg" alt="Native Windows File Picker Dialog supporting UTF-8" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <img src="screenshots/native-file-picker-dialog.jpg" width="1920" height="1080" alt="Native Windows File Picker Dialog supporting UTF-8" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                        <span class="pointer-events-none absolute top-2.5 right-2.5 px-2 py-1 rounded bg-black/75 border border-white/10 font-mono text-[11px] text-white opacity-0 group-hover:opacity-100 transition-opacity">Expand</span>
                     </div>
                     <div class="p-4">
                         <h3 class="gallery-title text-sm font-medium text-ink">Native UTF-8 Windows Picker</h3>
@@ -526,7 +558,7 @@
     </section>
 
     <!-- Installation Guide -->
-    <section class="py-16 sm:py-24 border-b border-hairline" id="installation">
+    <section class="py-14 sm:py-24 border-b border-hairline" id="installation">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
@@ -534,16 +566,16 @@
                     <p class="mt-2 text-sm sm:text-base text-ink-secondary">Pick your operating system. Config paths sync cleanly with zero external runtime servers.</p>
                 </div>
 
-                <!-- OS Selector Tabs -->
-                <div class="inline-flex p-1 rounded-lg bg-surface border border-hairline self-start" role="tablist" aria-label="Operating System">
-                    <button type="button" class="os-tab-btn active px-3.5 py-1.5 rounded-md text-sm font-medium bg-raised text-ink transition-colors" data-os="windows">Windows</button>
-                    <button type="button" class="os-tab-btn px-3.5 py-1.5 rounded-md text-sm font-medium text-ink-secondary hover:text-ink transition-colors" data-os="linux">Linux</button>
-                    <button type="button" class="os-tab-btn px-3.5 py-1.5 rounded-md text-sm font-medium text-ink-secondary hover:text-ink transition-colors" data-os="macos">macOS</button>
+                <!-- Segmented OS Tabs (equal-height fixed border, 0px layout jitter) -->
+                <div class="grid grid-cols-3 gap-1 p-1 rounded-lg bg-surface border border-hairline self-start w-full sm:w-auto" role="tablist" aria-label="Operating System">
+                    <button type="button" class="os-tab-btn seg-tab is-active" data-os="windows" role="tab" aria-selected="true">Windows</button>
+                    <button type="button" class="os-tab-btn seg-tab" data-os="linux" role="tab" aria-selected="false">Linux</button>
+                    <button type="button" class="os-tab-btn seg-tab" data-os="macos" role="tab" aria-selected="false">macOS</button>
                 </div>
             </div>
 
             <!-- Windows Steps -->
-            <div class="os-content active mt-8 space-y-4" id="content-windows">
+            <div class="os-content active mt-8 space-y-4" id="content-windows" role="tabpanel">
                 <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
                     <div class="flex items-center justify-between gap-4">
                         <h3 class="text-base font-semibold text-ink">1. Install mpv &amp; yt-dlp</h3>
@@ -553,16 +585,16 @@
                         Install via <code>winget</code> or extract <a href="https://github.com/zhongfly/mpv-winbuild/releases" target="_blank" rel="noopener" class="text-accent hover:underline">zhongfly mpv-winbuild</a> (recommended <code>x86_64-v3</code> with <code>gpu-next</code> and <code>libplacebo</code>) into <code>C:\Program Files\mpv\</code>:
                     </p>
                     <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
+                        <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
                             <code id="wingetMpv" class="truncate text-ink">winget install --id shinchiro.mpv</code>
-                            <button type="button" class="btn-copy p-1.5 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('wingetMpv', this)" aria-label="Copy winget mpv command">
+                            <button type="button" class="btn-copy" onclick="copyCode('wingetMpv', this)" aria-label="Copy winget mpv command">
                                 <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                                 <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                             </button>
                         </div>
-                        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
+                        <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
                             <code id="wingetYtdlp" class="truncate text-ink">winget install --id yt-dlp.yt-dlp</code>
-                            <button type="button" class="btn-copy p-1.5 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('wingetYtdlp', this)" aria-label="Copy winget yt-dlp command">
+                            <button type="button" class="btn-copy" onclick="copyCode('wingetYtdlp', this)" aria-label="Copy winget yt-dlp command">
                                 <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                                 <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                             </button>
@@ -575,15 +607,15 @@
                     <p class="mt-2 text-sm text-ink-secondary">
                         Download the <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip" class="text-accent hover:underline" download>latest ZIP</a> (or clone the repo) and run <code>Fetch_And_Update_Biraj_MPV_Config_From_Latest_GitHub_Commit.bat</code> for automatic backup + sync, or copy into:
                     </p>
-                    <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm max-w-md">
+                    <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm max-w-md">
                         <code id="winPath" class="text-ink">%APPDATA%\mpv</code>
-                        <button type="button" class="btn-copy p-1.5 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('winPath', this)" aria-label="Copy AppData path">
+                        <button type="button" class="btn-copy" onclick="copyCode('winPath', this)" aria-label="Copy AppData path">
                             <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                         </button>
                     </div>
                     <details class="mt-4 group">
-                        <summary class="text-xs font-mono text-ink-secondary hover:text-ink cursor-pointer select-none">Inspect complete %APPDATA%\mpv directory structure</summary>
+                        <summary class="text-xs font-mono text-ink-secondary hover:text-ink cursor-pointer select-none py-1">Inspect complete %APPDATA%\mpv directory structure</summary>
                         <pre class="mt-3 p-4 rounded-lg bg-canvas border border-hairline font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed">%APPDATA%\mpv\
 ├── mpv.conf
 ├── input.conf
@@ -629,43 +661,63 @@
             </div>
 
             <!-- Linux Steps -->
-            <div class="os-content mt-8 space-y-4" id="content-linux">
+            <div class="os-content mt-8 space-y-4" id="content-linux" role="tabpanel">
                 <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
-                    <h3 class="text-base font-semibold text-ink">Clone directly to ~/.config/mpv</h3>
-                    <p class="mt-2 text-sm text-ink-secondary">
-                        Includes native PipeWire/PulseAudio output (<code>ao=pipewire,pulse</code>), Zenity/KDialog file pickers (<kbd>Ctrl</kbd>+<kbd>o</kbd>), VAAPI/NVDEC decode, and POSIX Unix sockets for <code>thumbfast</code> and <code>download_manager</code>.
-                    </p>
-                    <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
+                    <h3 class="text-base font-semibold text-ink">1. Install Prerequisites</h3>
+                    <p class="mt-2 text-sm text-ink-secondary">Ensure <code>mpv</code> (&ge; 0.38 with libplacebo), <code>yt-dlp</code>, and <code>ffmpeg</code> are installed via your distribution package manager.</p>
+                </div>
+                <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
+                    <h3 class="text-base font-semibold text-ink">2. Clone directly to ~/.config/mpv</h3>
+                    <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
                         <code id="linuxCmd" class="overflow-x-auto text-ink">git clone https://github.com/Biraj2004/biraj-mpv-conf.git ~/.config/mpv</code>
-                        <button type="button" class="btn-copy p-1.5 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('linuxCmd', this)" aria-label="Copy Linux git clone command">
+                        <button type="button" class="btn-copy" onclick="copyCode('linuxCmd', this)" aria-label="Copy Linux git clone command">
                             <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                         </button>
                     </div>
                 </div>
+                <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
+                    <h3 class="text-base font-semibold text-ink">3. Native Linux Integration</h3>
+                    <p class="mt-2 text-sm text-ink-secondary">
+                        Configured with PipeWire &amp; PulseAudio output (<code>ao=pipewire,pulse</code>), Zenity/KDialog pickers (<kbd>Ctrl</kbd>+<kbd>o</kbd>), VAAPI/NVDEC decode, and POSIX sockets for <code>thumbfast</code> and <code>download_manager</code>.
+                    </p>
+                </div>
             </div>
 
             <!-- macOS Steps -->
-            <div class="os-content mt-8 space-y-4" id="content-macos">
+            <div class="os-content mt-8 space-y-4" id="content-macos" role="tabpanel">
                 <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
-                    <h3 class="text-base font-semibold text-ink">Clone directly to ~/.config/mpv</h3>
-                    <p class="mt-2 text-sm text-ink-secondary">
-                        Configured with Apple CoreAudio (<code>ao=coreaudio</code>), Cocoa file pickers via AppleScript (<kbd>Ctrl</kbd>+<kbd>o</kbd>), VideoToolbox hardware decode, and POSIX Unix sockets.
-                    </p>
-                    <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
-                        <code id="macCmd" class="overflow-x-auto text-ink">git clone https://github.com/Biraj2004/biraj-mpv-conf.git ~/.config/mpv</code>
-                        <button type="button" class="btn-copy p-1.5 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('macCmd', this)" aria-label="Copy macOS git clone command">
+                    <h3 class="text-base font-semibold text-ink">1. Install mpv &amp; yt-dlp via Homebrew</h3>
+                    <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm max-w-md">
+                        <code id="macBrew" class="text-ink">brew install --cask mpv &amp;&amp; brew install yt-dlp</code>
+                        <button type="button" class="btn-copy" onclick="copyCode('macBrew', this)" aria-label="Copy Homebrew command">
                             <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                         </button>
                     </div>
+                </div>
+                <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
+                    <h3 class="text-base font-semibold text-ink">2. Clone directly to ~/.config/mpv</h3>
+                    <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
+                        <code id="macCmd" class="overflow-x-auto text-ink">git clone https://github.com/Biraj2004/biraj-mpv-conf.git ~/.config/mpv</code>
+                        <button type="button" class="btn-copy" onclick="copyCode('macCmd', this)" aria-label="Copy macOS git clone command">
+                            <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
+                    <h3 class="text-base font-semibold text-ink">3. Native macOS Integration</h3>
+                    <p class="mt-2 text-sm text-ink-secondary">
+                        Configured with Apple CoreAudio (<code>ao=coreaudio</code>), Cocoa pickers via AppleScript (<kbd>Ctrl</kbd>+<kbd>o</kbd>), VideoToolbox hardware decode, and POSIX domain sockets.
+                    </p>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Interactive Shortcuts Explorer -->
-    <section class="py-16 sm:py-24 border-b border-hairline" id="shortcuts">
+    <section class="py-14 sm:py-24 border-b border-hairline" id="shortcuts">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
                 <div>
@@ -676,149 +728,154 @@
                 </div>
                 <div class="flex flex-wrap gap-2">
                     <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/biraj-mpv-key-binding.pdf" target="_blank" rel="noopener"
-                       class="px-3 py-1.5 rounded-lg bg-surface border border-hairline hover:border-hairline-strong text-xs font-medium text-ink">
+                       class="btn-ui btn-ui-secondary btn-ui-compact text-xs">
                         1-Page Cheatsheet PDF &nearr;
                     </a>
                     <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/biraj-mpv-guide.pdf" target="_blank" rel="noopener"
-                       class="px-3 py-1.5 rounded-lg bg-surface border border-hairline hover:border-hairline-strong text-xs font-medium text-ink">
+                       class="btn-ui btn-ui-secondary btn-ui-compact text-xs">
                         Complete Manual PDF &nearr;
                     </a>
                 </div>
             </div>
 
-            <!-- Search & Category Filters -->
-            <div class="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div class="relative w-full md:max-w-sm">
+            <!-- Search & Zero-Shift Category Filter Chips -->
+            <div class="mt-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div class="relative w-full lg:max-w-sm">
                     <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
-                    <input type="text" id="shortcutSearch" placeholder="Search shortcuts (e.g. subtitle, download, stats)"
-                           aria-label="Search shortcuts"
-                           class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface border border-hairline text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-accent">
+                    <input type="text" id="shortcutSearch" placeholder="Filter shortcuts (e.g. subtitle, download, stats)"
+                           aria-label="Filter shortcuts"
+                           class="w-full min-h-[40px] pl-10 pr-4 py-2 rounded-lg bg-surface border border-hairline text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-accent">
                 </div>
 
                 <div class="flex flex-wrap items-center gap-1.5" id="shortcutFilterPills">
-                    <button type="button" class="filter-pill active px-3 py-1.5 rounded-md text-xs font-medium bg-accent text-canvas transition-colors" data-category="all">All</button>
-                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="playback">Playback</button>
-                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="playlist">Playlist</button>
-                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="audio">Audio</button>
-                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="subtitles">Subtitles</button>
-                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="video">Video &amp; Stream</button>
-                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="window">Window &amp; UI</button>
+                    <button type="button" class="filter-pill filter-chip is-active" data-category="all">All</button>
+                    <button type="button" class="filter-pill filter-chip" data-category="playback">Playback</button>
+                    <button type="button" class="filter-pill filter-chip" data-category="playlist">Playlist</button>
+                    <button type="button" class="filter-pill filter-chip" data-category="audio">Audio</button>
+                    <button type="button" class="filter-pill filter-chip" data-category="subtitles">Subtitles</button>
+                    <button type="button" class="filter-pill filter-chip" data-category="video">Video &amp; Stream</button>
+                    <button type="button" class="filter-pill filter-chip" data-category="window">Window &amp; UI</button>
                 </div>
             </div>
 
-            <div class="mt-5 rounded-xl bg-surface border border-hairline overflow-hidden">
+            <div class="mt-3 flex items-center justify-between text-xs font-mono text-ink-muted tabular-nums">
+                <span id="shortcutsCount">Showing 20 of 20 shortcuts</span>
+                <button type="button" id="shortcutsResetBtn" class="hidden text-accent hover:underline cursor-pointer">Clear filter</button>
+            </div>
+
+            <div class="mt-2.5 rounded-xl bg-surface border border-hairline overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-sm" id="shortcutsTable">
                         <thead>
                             <tr class="bg-panel border-b border-hairline text-xs font-medium text-ink-secondary">
                                 <th class="py-3 px-4 w-56">Shortcut</th>
-                                <th class="py-3 px-4">Action</th>
-                                <th class="py-3 px-4 w-36 text-right">Group</th>
+                                <th class="py-3 px-4 min-w-[260px]">Action</th>
+                                <th class="py-3 px-4 w-32 text-right">Group</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-hairline">
                             <tr data-cat="playback" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>Space</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>Space</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Toggle Play / Pause</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Playback</td>
                             </tr>
                             <tr data-cat="playback" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>Left Click</kbd> / <kbd>Right Click</kbd> <span class="text-xs text-ink-muted">(Speed)</span></td>
+                                <td class="py-3 px-4 align-top"><kbd>Left Click</kbd> / <kbd>Right Click</kbd> <span class="text-xs text-ink-muted">(Speed)</span></td>
                                 <td class="py-3 px-4 text-ink-secondary">Increase speed +0.25&times; up to 5.0&times; on left-click / wheel up; instant 1.0&times; reset on right-click</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Playback</td>
                             </tr>
                             <tr data-cat="playback" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>&rarr;</kbd> / <kbd>&larr;</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>&rarr;</kbd> / <kbd>&larr;</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Seek forward / backward 6 seconds (exact, aligned with OSC skip buttons)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Playback</td>
                             </tr>
                             <tr data-cat="playback" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>Media Fwd</kbd> / <kbd>Rew</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>Media Fwd</kbd> / <kbd>Rew</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Seek forward / backward 15 seconds (exact)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Playback</td>
                             </tr>
                             <tr data-cat="playback" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>Home</kbd> &bull; <kbd>.</kbd> / <kbd>,</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>Home</kbd> &bull; <kbd>.</kbd> / <kbd>,</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Jump to 0:00 (<kbd>Home</kbd>), or single frame-step forward / backward (<kbd>.</kbd> / <kbd>,</kbd>)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Playback</td>
                             </tr>
                             <tr data-cat="playback" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>q</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>q</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Quit <code>mpv</code> (saves watch history; cleanly cancels active downloads)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Playback</td>
                             </tr>
                             <tr data-cat="playlist" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>k</kbd> / <kbd>Shift</kbd>+<kbd>k</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>k</kbd> / <kbd>Shift</kbd>+<kbd>k</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Open interactive playlist menu (<kbd>k</kbd>); sort active playlist naturally (<kbd>K</kbd>)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playlist</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Playlist</td>
                             </tr>
                             <tr data-cat="playlist" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>n</kbd> / <kbd>p</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>n</kbd> / <kbd>p</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Next / Previous playlist item</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playlist</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Playlist</td>
                             </tr>
                             <tr data-cat="audio" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>b</kbd> / <kbd>Shift</kbd>+<kbd>b</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>b</kbd> / <kbd>Shift</kbd>+<kbd>b</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Cycle audio tracks forward / backward (30ms anti-spam debounced)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Audio</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Audio</td>
                             </tr>
                             <tr data-cat="audio" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>y</kbd> / <kbd>Shift</kbd>+<kbd>n</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>y</kbd> / <kbd>Shift</kbd>+<kbd>n</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Toggle Night Mode Audio Clarity (<code>highpass</code> + vocal EQ + <code>dynaudnorm</code>)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Audio</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Audio</td>
                             </tr>
                             <tr data-cat="audio" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> &bull; <kbd>m</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> &bull; <kbd>m</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Volume &plusmn;5% (<kbd>&uarr;</kbd>/<kbd>&darr;</kbd> or mouse wheel) and Mute (<kbd>m</kbd>)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Audio</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Audio</td>
                             </tr>
                             <tr data-cat="audio" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>Ctrl</kbd>+<kbd>[</kbd> / <kbd>]</kbd> &bull; <kbd>Ctrl</kbd>+<kbd>a</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>Ctrl</kbd>+<kbd>[</kbd> / <kbd>]</kbd> &bull; <kbd>Ctrl</kbd>+<kbd>a</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Audio delay &plusmn;100ms; attach external audio track via native dialog (<kbd>Ctrl</kbd>+<kbd>a</kbd>)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Audio</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Audio</td>
                             </tr>
                             <tr data-cat="subtitles" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>j</kbd> / <kbd>v</kbd> / <kbd>Shift</kbd>+<kbd>v</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>j</kbd> / <kbd>v</kbd> / <kbd>Shift</kbd>+<kbd>v</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Smart subtitle toggle (<kbd>j</kbd>) with English fallback, or cycle tracks (<kbd>v</kbd>/<kbd>V</kbd>)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Subtitles</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Subtitles</td>
                             </tr>
                             <tr data-cat="subtitles" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>z</kbd> / <kbd>Z</kbd> &bull; <kbd>r</kbd> / <kbd>t</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>z</kbd> / <kbd>Z</kbd> &bull; <kbd>r</kbd> / <kbd>t</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Subtitle delay &plusmn;100ms (<kbd>z</kbd>/<kbd>Z</kbd>); shift vertical position (<kbd>r</kbd>/<kbd>t</kbd>)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Subtitles</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Subtitles</td>
                             </tr>
                             <tr data-cat="subtitles" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>Alt</kbd>+<kbd>s</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>Alt</kbd>+<kbd>s</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Open native file dialog to attach external subtitle file</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Subtitles</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Subtitles</td>
                             </tr>
                             <tr data-cat="video" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>Ctrl</kbd>+<kbd>y</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>Ctrl</kbd>+<kbd>y</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Cycle online stream quality (720p &rarr; 1080p &rarr; 1440p &rarr; Best) resuming at exact second</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Video</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Video</td>
                             </tr>
                             <tr data-cat="video" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>s</kbd> / <kbd>Shift</kbd>+<kbd>s</kbd> / <kbd>Ctrl</kbd>+<kbd>s</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>s</kbd> / <kbd>Shift</kbd>+<kbd>s</kbd> / <kbd>Ctrl</kbd>+<kbd>s</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Direct Ultra HDR JPEG capture: with subs (<kbd>s</kbd>), clean frame (<kbd>S</kbd>), or full UI (<kbd>Ctrl</kbd>+<kbd>s</kbd>)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Video</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Video</td>
                             </tr>
                             <tr data-cat="video" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>i</kbd> &bull; <kbd>l</kbd> &bull; <kbd>g</kbd> &bull; <kbd>A</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>i</kbd> &bull; <kbd>l</kbd> &bull; <kbd>g</kbd> &bull; <kbd>A</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Playback stats (<kbd>i</kbd>), HDR badge (<kbd>l</kbd>), deband (<kbd>g</kbd>), cycle aspect ratio (<kbd>Shift</kbd>+<kbd>a</kbd>)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Video</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Video</td>
                             </tr>
                             <tr data-cat="window" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>f</kbd> / <kbd>Double Click</kbd> &bull; <kbd>Esc</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>f</kbd> / <kbd>Double Click</kbd> &bull; <kbd>Esc</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Toggle Fullscreen (<kbd>f</kbd> / double-click); exit fullscreen (<kbd>Esc</kbd>)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Window</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Window</td>
                             </tr>
                             <tr data-cat="window" class="hover:bg-panel/60">
-                                <td class="py-3 px-4"><kbd>Tab</kbd> &bull; <kbd>Right Click</kbd> &bull; <kbd>Ctrl</kbd>+<kbd>o</kbd></td>
+                                <td class="py-3 px-4 align-top"><kbd>Tab</kbd> &bull; <kbd>Right Click</kbd> &bull; <kbd>Ctrl</kbd>+<kbd>o</kbd></td>
                                 <td class="py-3 px-4 text-ink-secondary">Toggle OSC (<kbd>Tab</kbd>), context menu (<kbd>Right Click</kbd>), or UTF-8 media picker (<kbd>Ctrl</kbd>+<kbd>o</kbd>)</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Window</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted align-top">Window</td>
                             </tr>
                         </tbody>
                     </table>
@@ -830,8 +887,8 @@
         </div>
     </section>
 
-    <!-- Core Config Highlights & Attributions -->
-    <section class="py-16 sm:py-24 border-b border-hairline" id="config">
+    <!-- Core Config Highlights -->
+    <section class="py-14 sm:py-24 border-b border-hairline" id="config">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
@@ -843,12 +900,15 @@
             </div>
 
             <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-5">
-                <div class="rounded-xl bg-surface border border-hairline overflow-hidden">
-                    <div class="px-4 py-2.5 bg-panel border-b border-hairline flex items-center justify-between text-xs font-mono">
-                        <span class="text-ink">Video &amp; HDR Tone-Mapping</span>
-                        <span class="text-ink-muted">mpv.conf</span>
+                <div class="rounded-xl bg-surface border border-hairline overflow-hidden flex flex-col">
+                    <div class="px-4 py-2 bg-panel border-b border-hairline flex items-center justify-between gap-2 text-xs font-mono">
+                        <span class="text-ink truncate">Video &amp; HDR Tone-Mapping</span>
+                        <button type="button" class="btn-copy" onclick="copyCode('cfgVideo', this)" aria-label="Copy Video and HDR snippet">
+                            <svg class="copy-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="check-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
                     </div>
-                    <pre class="p-4 font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed"><code>vo=gpu-next
+                    <pre class="p-4 font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed"><code id="cfgVideo">vo=gpu-next
 gpu-context=auto
 hwdec=auto-safe
 video-sync=audio
@@ -863,12 +923,15 @@ hdr-compute-peak=auto
 gamut-mapping-mode=auto</code></pre>
                 </div>
 
-                <div class="rounded-xl bg-surface border border-hairline overflow-hidden">
-                    <div class="px-4 py-2.5 bg-panel border-b border-hairline flex items-center justify-between text-xs font-mono">
-                        <span class="text-ink">Zero-Wear RAM Cache &amp; Audio</span>
-                        <span class="text-ink-muted">mpv.conf</span>
+                <div class="rounded-xl bg-surface border border-hairline overflow-hidden flex flex-col">
+                    <div class="px-4 py-2 bg-panel border-b border-hairline flex items-center justify-between gap-2 text-xs font-mono">
+                        <span class="text-ink truncate">Zero-Wear RAM Cache &amp; Audio</span>
+                        <button type="button" class="btn-copy" onclick="copyCode('cfgAudio', this)" aria-label="Copy Cache and Audio snippet">
+                            <svg class="copy-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="check-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
                     </div>
-                    <pre class="p-4 font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed"><code>ao=wasapi,coreaudio,pipewire,pulse,
+                    <pre class="p-4 font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed"><code id="cfgAudio">ao=wasapi,coreaudio,pipewire,pulse,
 audio-buffer=0.09
 audio-stream-silence=yes
 audio-pitch-correction=yes
@@ -881,12 +944,15 @@ demuxer-seekable-cache=yes
 save-position-on-quit=yes</code></pre>
                 </div>
 
-                <div class="rounded-xl bg-surface border border-hairline overflow-hidden">
-                    <div class="px-4 py-2.5 bg-panel border-b border-hairline flex items-center justify-between text-xs font-mono">
-                        <span class="text-ink">Subtitles &amp; Stream Extraction</span>
-                        <span class="text-ink-muted">mpv / yt-dlp.conf</span>
+                <div class="rounded-xl bg-surface border border-hairline overflow-hidden flex flex-col">
+                    <div class="px-4 py-2 bg-panel border-b border-hairline flex items-center justify-between gap-2 text-xs font-mono">
+                        <span class="text-ink truncate">Subtitles &amp; Stream Extraction</span>
+                        <button type="button" class="btn-copy" onclick="copyCode('cfgSubs', this)" aria-label="Copy Subtitles and Streaming snippet">
+                            <svg class="copy-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="check-icon w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
                     </div>
-                    <pre class="p-4 font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed"><code>sub-font="Segoe UI"
+                    <pre class="p-4 font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed"><code id="cfgSubs">sub-font="Segoe UI"
 sub-font-size=50
 sub-border-size=1.8
 sub-auto=fuzzy
@@ -904,7 +970,7 @@ blend-subtitles=no
     </section>
 
     <!-- Credits & Privacy -->
-    <section class="py-16 sm:py-24" id="credits">
+    <section class="py-14 sm:py-24" id="credits">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div class="lg:col-span-6 rounded-xl bg-surface border border-hairline p-6 sm:p-7">
                 <div class="flex items-center gap-3.5">
@@ -939,7 +1005,7 @@ blend-subtitles=no
     </section>
 
     <!-- Footer -->
-    <footer class="border-t border-hairline bg-surface/50 py-10">
+    <footer class="border-t border-hairline bg-surface/50 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm text-ink-secondary">
             <div>
                 <div class="font-medium text-ink">biraj-mpv-conf</div>
@@ -956,29 +1022,32 @@ blend-subtitles=no
 
     <!-- Scroll To Top Button -->
     <button type="button" id="scrollTopBtn" aria-label="Scroll to top" title="Scroll to top"
-            class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-surface border border-hairline-strong text-ink flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all hover:border-accent hover:text-accent shadow-lg">
+            class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-surface border border-hairline-strong text-ink flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all hover:border-accent hover:text-accent active:scale-95 shadow-lg cursor-pointer">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
     </button>
 
-    <!-- Fullscreen Lightbox Modal with Prev/Next navigation -->
+    <!-- Fullscreen Lightbox Modal (with dynamic dvh bounds + counter telemetry) -->
     <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Screenshot preview">
         <div id="lightboxBackdrop" class="fixed inset-0 bg-black/90 backdrop-blur-sm"></div>
         <div class="relative z-10 max-w-6xl w-full flex flex-col items-center">
-            <button type="button" id="lightboxClose" aria-label="Close preview"
-                    class="self-end mb-3 w-10 h-10 rounded-lg bg-surface border border-hairline-strong text-ink hover:text-accent flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-            <img id="lightboxImg" src="" alt="Full resolution preview" class="max-h-[78vh] w-auto rounded-lg border border-hairline-strong object-contain bg-black">
-            <div class="mt-3 w-full flex items-center justify-between gap-4 px-1">
+            <div class="w-full flex items-center justify-between gap-4 mb-3">
+                <span id="lightboxCounter" class="font-mono text-xs text-ink-secondary tabular-nums">1 / 9</span>
+                <button type="button" id="lightboxClose" aria-label="Close preview"
+                        class="w-10 h-10 rounded-lg bg-surface border border-hairline-strong text-ink hover:text-accent active:scale-95 flex items-center justify-center cursor-pointer transition-all">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <img id="lightboxImg" src="" alt="Full resolution preview" class="max-h-[72dvh] w-auto max-w-full rounded-lg border border-hairline-strong object-contain bg-black">
+            <div class="mt-3 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
                 <div id="lightboxCaption" class="text-sm text-ink-secondary"></div>
                 <div class="flex items-center gap-2 shrink-0">
-                    <button type="button" id="lightboxPrev" aria-label="Previous image" class="px-3 py-1.5 rounded bg-surface border border-hairline text-xs text-ink hover:border-hairline-strong">&larr; Prev</button>
-                    <button type="button" id="lightboxNext" aria-label="Next image" class="px-3 py-1.5 rounded bg-surface border border-hairline text-xs text-ink hover:border-hairline-strong">Next &rarr;</button>
+                    <button type="button" id="lightboxPrev" aria-label="Previous image" class="btn-ui btn-ui-secondary btn-ui-compact">&larr; Prev</button>
+                    <button type="button" id="lightboxNext" aria-label="Next image" class="btn-ui btn-ui-secondary btn-ui-compact">Next &rarr;</button>
                 </div>
             </div>
         </div>

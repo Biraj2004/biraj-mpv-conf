@@ -75,11 +75,7 @@ function initHeroViewportTabs() {
             tabs.forEach((t) => {
                 const active = t === tab;
                 t.setAttribute('aria-selected', active ? 'true' : 'false');
-                t.classList.toggle('bg-raised', active);
-                t.classList.toggle('text-ink', active);
-                t.classList.toggle('border-hairline-strong', active);
-                t.classList.toggle('text-ink-secondary', !active);
-                t.classList.toggle('border-transparent', !active);
+                t.classList.toggle('is-active', active);
             });
 
             panels.forEach((panel) => {
@@ -112,12 +108,23 @@ function initDownloadRingSimulator() {
     const pctLabel = document.getElementById('dlSimPctLabel');
     const statusEl = document.getElementById('dlSimStatus');
     const btn = document.getElementById('dlSimBtn');
+    const runBtn = document.getElementById('dlSimRunBtn');
+    const savedBtn = document.getElementById('dlSimSavedBtn');
+    const abortBtn = document.getElementById('dlSimAbortBtn');
 
     if (!slider || !arc || !tooltip || !pctLabel || !statusEl || !btn) return;
 
     const circumference = 125.66;
     const totalMiB = 17.14;
     let timer = null;
+
+    const stopTimer = () => {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+        if (runBtn) runBtn.textContent = 'Run Demo';
+    };
 
     const render = (pct) => {
         const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
@@ -128,47 +135,65 @@ function initDownloadRingSimulator() {
 
         if (clamped >= 100) {
             statusEl.textContent = 'Already Downloaded';
-            statusEl.className = 'text-emerald';
-            tooltip.textContent = 'Already downloaded: ~/Downloads/MPV-Downloads/Episode.mkv';
+            statusEl.className = 'text-emerald tabular-nums';
+            tooltip.textContent = 'Already downloaded: MPV-Downloads/Episode.mkv';
         } else if (clamped >= 96) {
             statusEl.textContent = 'Post-processing';
-            statusEl.className = 'text-accent';
+            statusEl.className = 'text-accent tabular-nums';
             tooltip.textContent = `Muxing metadata & chapters (${clamped}%)`;
         } else {
             const doneMiB = ((clamped / 100) * totalMiB).toFixed(2);
             statusEl.textContent = 'Downloading';
-            statusEl.className = 'text-ink-secondary';
+            statusEl.className = 'text-ink-secondary tabular-nums';
             tooltip.textContent = `Downloading: ${clamped}% - ${doneMiB} MiB / ${totalMiB.toFixed(2)} MiB`;
         }
     };
 
-    slider.addEventListener('input', (e) => {
+    const toggleDemo = () => {
         if (timer) {
-            clearInterval(timer);
-            timer = null;
-        }
-        render(e.target.value);
-    });
-
-    btn.addEventListener('click', () => {
-        if (timer) {
-            clearInterval(timer);
-            timer = null;
+            stopTimer();
             return;
         }
         let val = Number(slider.value) >= 100 ? 0 : Number(slider.value);
         render(val);
+        if (runBtn) runBtn.textContent = 'Pause Demo';
         timer = setInterval(() => {
             val += 4;
             if (val >= 100) {
                 render(100);
-                clearInterval(timer);
-                timer = null;
+                stopTimer();
                 return;
             }
             render(val);
         }, 70);
+    };
+
+    slider.addEventListener('input', (e) => {
+        stopTimer();
+        render(e.target.value);
     });
+
+    btn.addEventListener('click', toggleDemo);
+    if (runBtn) runBtn.addEventListener('click', toggleDemo);
+
+    if (savedBtn) {
+        savedBtn.addEventListener('click', () => {
+            stopTimer();
+            render(100);
+        });
+    }
+
+    if (abortBtn) {
+        abortBtn.addEventListener('click', () => {
+            stopTimer();
+            arc.style.strokeDashoffset = circumference.toFixed(2);
+            pctLabel.textContent = '0%';
+            slider.value = '0';
+            statusEl.textContent = 'Exited Cleanly';
+            statusEl.className = 'text-ink-muted tabular-nums';
+            tooltip.textContent = 'mpv closed: child procs killed & .part wiped';
+        });
+    }
 }
 
 function initOsTabs() {
@@ -183,10 +208,8 @@ function initOsTabs() {
 
             osTabButtons.forEach((b) => {
                 const active = b === btn;
-                b.classList.toggle('active', active);
-                b.classList.toggle('bg-raised', active);
-                b.classList.toggle('text-ink', active);
-                b.classList.toggle('text-ink-secondary', !active);
+                b.setAttribute('aria-selected', active ? 'true' : 'false');
+                b.classList.toggle('is-active', active);
             });
 
             osContents.forEach((panel) => {
@@ -201,10 +224,13 @@ function initShortcutsFiltering() {
     const table = document.getElementById('shortcutsTable');
     const filterPills = document.querySelectorAll('.filter-pill');
     const emptyState = document.getElementById('shortcutsEmptyState');
+    const countEl = document.getElementById('shortcutsCount');
+    const resetBtn = document.getElementById('shortcutsResetBtn');
 
     if (!table) return;
 
-    const rows = table.querySelectorAll('tbody tr');
+    const rows = Array.from(table.querySelectorAll('tbody tr'));
+    const totalCount = rows.length;
     let activeCategory = 'all';
     let searchQuery = '';
 
@@ -219,6 +245,12 @@ function initShortcutsFiltering() {
             if (show) visibleCount += 1;
         });
 
+        if (countEl) {
+            countEl.textContent = `Showing ${visibleCount} of ${totalCount} shortcuts`;
+        }
+        if (resetBtn) {
+            resetBtn.classList.toggle('hidden', activeCategory === 'all' && !searchQuery);
+        }
         if (emptyState) {
             emptyState.classList.toggle('hidden', visibleCount > 0);
         }
@@ -233,26 +265,28 @@ function initShortcutsFiltering() {
 
     filterPills.forEach((pill) => {
         pill.addEventListener('click', () => {
-            filterPills.forEach((p) => {
-                const active = p === pill;
-                p.classList.toggle('active', active);
-                p.classList.toggle('bg-accent', active);
-                p.classList.toggle('text-canvas', active);
-                p.classList.toggle('bg-surface', !active);
-                p.classList.toggle('border', !active);
-                p.classList.toggle('border-hairline', !active);
-                p.classList.toggle('text-ink-secondary', !active);
-            });
+            filterPills.forEach((p) => p.classList.toggle('is-active', p === pill));
             activeCategory = pill.getAttribute('data-category') || 'all';
             applyFilters();
         });
     });
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            activeCategory = 'all';
+            searchQuery = '';
+            if (searchInput) searchInput.value = '';
+            filterPills.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-category') === 'all'));
+            applyFilters();
+        });
+    }
 }
 
 function initLightboxModal() {
     const modal = document.getElementById('lightboxModal');
     const img = document.getElementById('lightboxImg');
     const caption = document.getElementById('lightboxCaption');
+    const counter = document.getElementById('lightboxCounter');
     const closeBtn = document.getElementById('lightboxClose');
     const backdrop = document.getElementById('lightboxBackdrop');
     const prevBtn = document.getElementById('lightboxPrev');
@@ -267,6 +301,11 @@ function initLightboxModal() {
         currentIdx = idx;
         img.src = src;
         if (caption) caption.textContent = titleText || '';
+        if (counter) {
+            counter.textContent = idx >= 0 && triggers.length
+                ? `${idx + 1} / ${triggers.length}`
+                : 'Preview';
+        }
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
@@ -288,19 +327,25 @@ function initLightboxModal() {
     };
 
     triggers.forEach((card, idx) => {
-        card.addEventListener('click', () => {
+        const triggerOpen = () => {
             const src = card.getAttribute('data-img') || card.querySelector('img')?.src || '';
             const title = card.querySelector('.gallery-title')?.textContent?.trim() || '';
             openModal(src, title, idx);
+        };
+        card.addEventListener('click', triggerOpen);
+        card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                triggerOpen();
+            }
         });
     });
 
     document.querySelectorAll('.hero-image').forEach((heroImg) => {
         heroImg.addEventListener('click', () => {
-            openModal(
-                heroImg.getAttribute('data-img') || heroImg.src,
-                heroImg.getAttribute('data-title') || heroImg.alt || ''
-            );
+            const src = heroImg.getAttribute('data-img') || heroImg.src;
+            const matchIdx = triggers.findIndex((t) => t.getAttribute('data-img') === src);
+            openModal(src, heroImg.getAttribute('data-title') || heroImg.alt || '', matchIdx);
         });
     });
 

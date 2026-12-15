@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Play in MPV — Browser Extension Guide &amp; Documentation</title>
 
     <meta name="title" content="Play in MPV — Browser Extension Guide &amp; Documentation">
@@ -42,17 +42,16 @@
                 <a href="#faq" class="nav-link">FAQ</a>
             </nav>
 
-            <div class="flex items-center gap-2.5 shrink-0">
+            <div class="flex items-center gap-2 shrink-0">
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener"
-                   class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-ink-secondary hover:text-ink bg-surface border border-hairline hover:border-hairline-strong transition-colors">
+                   class="hidden sm:inline-flex btn-ui btn-ui-secondary btn-ui-compact text-ink-secondary hover:text-ink">
                     <span>Source</span>
                 </a>
-                <a href="#setup"
-                   class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium bg-accent text-canvas hover:bg-accent-hover transition-colors">
+                <a href="#setup" class="hidden sm:inline-flex btn-ui btn-ui-primary btn-ui-compact">
                     <span>Setup Guide</span>
                 </a>
                 <button id="mobileToggle" type="button"
-                        class="min-[901px]:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong"
+                        class="min-[901px]:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong active:scale-95 transition-all cursor-pointer"
                         aria-label="Toggle Navigation" aria-expanded="false" aria-controls="navLinks">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                         <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -65,19 +64,19 @@
     </header>
 
     <!-- Mobile Backdrop & Drawer -->
-    <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-40 bg-black/70 backdrop-blur-xs min-[901px]:hidden"></div>
-    <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 bottom-0 z-50 w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1.5 min-[901px]:hidden overflow-y-auto" aria-label="Mobile navigation">
-        <a href="index.html" class="nav-link py-2.5 text-base">&larr; Main Suite Docs</a>
-        <a href="#overview" class="nav-link py-2.5 text-base">Overview</a>
-        <a href="#setup" class="nav-link py-2.5 text-base">Setup Guide</a>
-        <a href="#screenshots" class="nav-link py-2.5 text-base">Screenshots</a>
-        <a href="#security" class="nav-link py-2.5 text-base">Security</a>
-        <a href="#compatibility" class="nav-link py-2.5 text-base">Compatibility</a>
-        <a href="#faq" class="nav-link py-2.5 text-base">FAQ</a>
+    <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-[55] bg-black/70 backdrop-blur-xs min-[901px]:hidden"></div>
+    <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 z-[60] w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1 min-[901px]:hidden overflow-y-auto" aria-label="Mobile navigation">
+        <a href="index.html" class="nav-link min-h-[44px] flex items-center text-base">&larr; Main Suite Docs</a>
+        <a href="#overview" class="nav-link min-h-[44px] flex items-center text-base">Overview</a>
+        <a href="#setup" class="nav-link min-h-[44px] flex items-center text-base">Setup Guide</a>
+        <a href="#screenshots" class="nav-link min-h-[44px] flex items-center text-base">Screenshots</a>
+        <a href="#security" class="nav-link min-h-[44px] flex items-center text-base">Security</a>
+        <a href="#compatibility" class="nav-link min-h-[44px] flex items-center text-base">Compatibility</a>
+        <a href="#faq" class="nav-link min-h-[44px] flex items-center text-base">FAQ</a>
     </nav>
 
     <!-- Hero -->
-    <section class="pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-hairline">
+    <section class="pt-8 pb-12 sm:pt-14 sm:pb-16 border-b border-hairline">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div class="max-w-2xl">
                 <div class="flex items-center gap-3">
@@ -91,10 +90,10 @@
                     Chromium companion for Chrome, Brave, Edge, and Opera. Hand off YouTube timestamps, Stremio Web streams, Nuvio Web Enhanced links, or any context-menu video with zero local background servers.
                 </p>
                 <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="#setup" class="px-4 py-2.5 rounded-lg text-sm font-medium bg-accent text-canvas hover:bg-accent-hover transition-colors">
+                    <a href="#setup" class="btn-ui btn-ui-primary w-full sm:w-auto">
                         Install &amp; Register Host
                     </a>
-                    <a href="index.html" class="px-4 py-2.5 rounded-lg text-sm font-medium bg-surface border border-hairline text-ink hover:border-hairline-strong transition-colors">
+                    <a href="index.html" class="btn-ui btn-ui-secondary w-full sm:w-auto">
                         Main mpv Config Docs
                     </a>
                 </div>
@@ -103,7 +102,7 @@
             <dl class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-1 gap-4 shrink-0 border-t md:border-t-0 md:border-l border-hairline pt-5 md:pt-0 md:pl-8 w-full md:w-auto text-sm">
                 <div>
                     <dt class="text-xs text-ink-muted">Idle Footprint</dt>
-                    <dd class="font-mono font-medium text-ink">0 MB Service Worker</dd>
+                    <dd class="font-mono font-medium text-ink tabular-nums">0 MB Service Worker</dd>
                 </div>
                 <div>
                     <dt class="text-xs text-ink-muted">Transport</dt>
@@ -111,15 +110,15 @@
                 </div>
                 <div>
                     <dt class="text-xs text-ink-muted">Telemetry</dt>
-                    <dd class="font-mono font-medium text-emerald">0 Bytes Remotely</dd>
+                    <dd class="font-mono font-medium text-emerald tabular-nums">0 Bytes Remotely</dd>
                 </div>
             </dl>
         </div>
     </section>
 
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
         <!-- Overview -->
-        <section id="overview" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+        <section id="overview" class="rounded-xl bg-surface border border-hairline p-5 sm:p-8">
             <h2 class="text-xl font-semibold text-ink">Supported Integrations</h2>
             <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                 <div class="p-4 rounded-lg bg-panel border border-hairline">
@@ -142,22 +141,22 @@
         </section>
 
         <!-- Setup Guide -->
-        <section id="setup" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+        <section id="setup" class="rounded-xl bg-surface border border-hairline p-5 sm:p-8">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <h2 class="text-xl font-semibold text-ink">Installation &amp; Native Host Setup</h2>
-                <div class="inline-flex p-1 rounded-lg bg-panel border border-hairline self-start" role="tablist">
-                    <button type="button" class="os-tab-btn active px-3 py-1 rounded text-xs font-medium bg-raised text-ink" data-os="windows">Windows</button>
-                    <button type="button" class="os-tab-btn px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink" data-os="crossplatform">Linux / macOS</button>
+                <div class="grid grid-cols-2 gap-1 p-1 rounded-lg bg-panel border border-hairline self-start w-full sm:w-auto" role="tablist" aria-label="Operating System">
+                    <button type="button" class="os-tab-btn seg-tab is-active" data-os="windows" role="tab" aria-selected="true">Windows</button>
+                    <button type="button" class="os-tab-btn seg-tab" data-os="crossplatform" role="tab" aria-selected="false">Linux / macOS</button>
                 </div>
             </div>
 
-            <div class="os-content active mt-6 space-y-5" id="content-windows">
+            <div class="os-content active mt-6 space-y-4" id="content-windows" role="tabpanel">
                 <div class="p-4 rounded-lg bg-panel border border-hairline">
                     <div class="font-medium text-sm text-ink">Step 1: Load Unpacked Extension</div>
                     <p class="mt-1 text-sm text-ink-secondary">Enable Developer mode in <code>chrome://extensions</code> (or Brave / Edge / Opera), choose Load unpacked, and copy the 32-character Extension ID:</p>
                     <div class="mt-3 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs">
-                        <code id="cmdUnpackedWin">Browser-Play-in-MPV\extension</code>
-                        <button type="button" class="btn-copy p-1 rounded hover:bg-panel text-ink-secondary" onclick="copyCode('cmdUnpackedWin', this)" aria-label="Copy extension folder">
+                        <code id="cmdUnpackedWin" class="truncate text-ink">Browser-Play-in-MPV\extension</code>
+                        <button type="button" class="btn-copy" onclick="copyCode('cmdUnpackedWin', this)" aria-label="Copy extension folder">
                             <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                         </button>
@@ -168,8 +167,8 @@
                     <div class="font-medium text-sm text-ink">Step 2: Register Native Messaging Host (HKCU, No Admin)</div>
                     <p class="mt-1 text-sm text-ink-secondary">Run the setup batch script, select option 1, and paste your Extension ID:</p>
                     <div class="mt-3 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs">
-                        <code id="cmdHost">Browser-Play-in-MPV\mpv_native_host\Install_Native_Host.bat</code>
-                        <button type="button" class="btn-copy p-1 rounded hover:bg-panel text-ink-secondary" onclick="copyCode('cmdHost', this)" aria-label="Copy host installer path">
+                        <code id="cmdHost" class="truncate text-ink">Browser-Play-in-MPV\mpv_native_host\Install_Native_Host.bat</code>
+                        <button type="button" class="btn-copy" onclick="copyCode('cmdHost', this)" aria-label="Copy host installer path">
                             <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                         </button>
@@ -179,8 +178,8 @@
                 <div class="p-4 rounded-lg bg-panel border border-hairline">
                     <div class="font-medium text-sm text-ink">Step 3: Verify Self-Test</div>
                     <div class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs">
-                        <code id="cmdTest" class="overflow-x-auto">python "Browser-Play-in-MPV\mpv_native_host\mpv_launcher.py" --test</code>
-                        <button type="button" class="btn-copy p-1 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('cmdTest', this)" aria-label="Copy test command">
+                        <code id="cmdTest" class="overflow-x-auto text-ink">python "Browser-Play-in-MPV\mpv_native_host\mpv_launcher.py" --test</code>
+                        <button type="button" class="btn-copy shrink-0" onclick="copyCode('cmdTest', this)" aria-label="Copy test command">
                             <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                         </button>
@@ -188,14 +187,14 @@
                 </div>
             </div>
 
-            <div class="os-content mt-6 space-y-5" id="content-crossplatform">
+            <div class="os-content mt-6 space-y-4" id="content-crossplatform" role="tabpanel">
                 <div class="p-4 rounded-lg bg-panel border border-hairline text-sm text-ink-secondary space-y-2">
                     <p>1. Install <code>mpv</code> and <code>python3</code> onto your system PATH.</p>
                     <p>2. Load <code>Browser-Play-in-MPV/extension</code> unpacked in Chromium Developer Mode and note your Extension ID.</p>
                     <p>3. Copy <code>com.biraj.play_in_mpv.json</code> into your browser's NativeMessagingHosts folder:</p>
                     <div class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs text-ink">
-                        <code id="cmdLinux">~/.config/google-chrome/NativeMessagingHosts/</code>
-                        <button type="button" class="btn-copy p-1 rounded hover:bg-panel text-ink-secondary" onclick="copyCode('cmdLinux', this)" aria-label="Copy Linux host folder">
+                        <code id="cmdLinux" class="truncate">~/.config/google-chrome/NativeMessagingHosts/</code>
+                        <button type="button" class="btn-copy" onclick="copyCode('cmdLinux', this)" aria-label="Copy Linux host folder">
                             <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
                         </button>
@@ -205,27 +204,27 @@
         </section>
 
         <!-- Visual Showcase -->
-        <section id="screenshots" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+        <section id="screenshots" class="rounded-xl bg-surface border border-hairline p-5 sm:p-8">
             <h2 class="text-xl font-semibold text-ink">Visual Showcase</h2>
             <p class="mt-1 text-sm text-ink-secondary">Click any screenshot to enlarge.</p>
             <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <article class="zoomable-trigger rounded-lg bg-panel border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer" data-img="assets/extension/screenshot_youtube_button.jpg">
-                    <img src="assets/extension/screenshot_youtube_button.jpg" alt="YouTube Player Timestamp Button" class="aspect-video w-full object-cover" loading="lazy">
+                <article class="zoomable-trigger group rounded-lg bg-panel border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer" data-img="assets/extension/screenshot_youtube_button.jpg" tabindex="0" role="button">
+                    <img src="assets/extension/screenshot_youtube_button.jpg" width="1280" height="720" alt="YouTube Player Timestamp Button" class="aspect-video w-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
                     <div class="gallery-title p-3 text-xs font-medium text-ink">YouTube Timestamp Handoff</div>
                 </article>
-                <article class="zoomable-trigger rounded-lg bg-panel border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer" data-img="assets/extension/screenshot_stremio_menu.jpg">
-                    <img src="assets/extension/screenshot_stremio_menu.jpg" alt="Stremio Web Menu Integration" class="aspect-video w-full object-cover" loading="lazy">
+                <article class="zoomable-trigger group rounded-lg bg-panel border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer" data-img="assets/extension/screenshot_stremio_menu.jpg" tabindex="0" role="button">
+                    <img src="assets/extension/screenshot_stremio_menu.jpg" width="1280" height="720" alt="Stremio Web Menu Integration" class="aspect-video w-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
                     <div class="gallery-title p-3 text-xs font-medium text-ink">Stremio Web Integration</div>
                 </article>
-                <article class="zoomable-trigger rounded-lg bg-panel border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer" data-img="assets/extension/screenshot_context_menu.jpg">
-                    <img src="assets/extension/screenshot_context_menu.jpg" alt="Universal Context Menu" class="aspect-video w-full object-cover" loading="lazy">
+                <article class="zoomable-trigger group rounded-lg bg-panel border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer" data-img="assets/extension/screenshot_context_menu.jpg" tabindex="0" role="button">
+                    <img src="assets/extension/screenshot_context_menu.jpg" width="1280" height="720" alt="Universal Context Menu" class="aspect-video w-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
                     <div class="gallery-title p-3 text-xs font-medium text-ink">Universal Context Menu</div>
                 </article>
             </div>
         </section>
 
         <!-- Security & Architecture -->
-        <section id="security" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+        <section id="security" class="rounded-xl bg-surface border border-hairline p-5 sm:p-8">
             <h2 class="text-xl font-semibold text-ink">Security &amp; Native Messaging Architecture</h2>
             <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-ink-secondary">
                 <div class="p-4 rounded-lg bg-panel border border-hairline">
@@ -246,7 +245,7 @@ mpv_launcher.py (Protocol check + '--' injection guard)
         </section>
 
         <!-- Compatibility & FAQ -->
-        <section id="compatibility" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+        <section id="compatibility" class="rounded-xl bg-surface border border-hairline p-5 sm:p-8">
             <h2 class="text-xl font-semibold text-ink">Verified Environments</h2>
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-ink-secondary">
                 <div class="p-4 rounded-lg bg-panel border border-hairline">
@@ -260,7 +259,7 @@ mpv_launcher.py (Protocol check + '--' injection guard)
             </div>
         </section>
 
-        <section id="faq" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+        <section id="faq" class="rounded-xl bg-surface border border-hairline p-5 sm:p-8">
             <h2 class="text-xl font-semibold text-ink">FAQ</h2>
             <dl class="mt-4 divide-y divide-hairline text-sm">
                 <div class="py-3">
@@ -276,7 +275,7 @@ mpv_launcher.py (Protocol check + '--' injection guard)
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-hairline bg-surface/50 py-10">
+    <footer class="border-t border-hairline bg-surface/50 py-10 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
             <span>&copy; <span id="currentYear">2026</span> Biraj Sarkar. Apache 2.0 License.</span>
             <div class="flex gap-5 font-medium text-ink-secondary">
@@ -288,23 +287,26 @@ mpv_launcher.py (Protocol check + '--' injection guard)
 
     <!-- Scroll Top & Lightbox -->
     <button type="button" id="scrollTopBtn" aria-label="Scroll to top"
-            class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-surface border border-hairline-strong text-ink flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all hover:border-accent shadow-lg">
+            class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-surface border border-hairline-strong text-ink flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all hover:border-accent hover:text-accent active:scale-95 shadow-lg cursor-pointer">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 
-    <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Screenshot preview">
         <div id="lightboxBackdrop" class="fixed inset-0 bg-black/90 backdrop-blur-sm"></div>
         <div class="relative z-10 max-w-5xl w-full flex flex-col items-center">
-            <button type="button" id="lightboxClose" aria-label="Close preview"
-                    class="self-end mb-3 w-10 h-10 rounded-lg bg-surface border border-hairline-strong text-ink hover:text-accent flex items-center justify-center">
-                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-            <img id="lightboxImg" src="" alt="Full resolution preview" class="max-h-[78vh] w-auto rounded-lg border border-hairline-strong object-contain bg-black">
-            <div class="mt-3 w-full flex items-center justify-between gap-4 px-1">
+            <div class="w-full flex items-center justify-between gap-4 mb-3">
+                <span id="lightboxCounter" class="font-mono text-xs text-ink-secondary tabular-nums">1 / 3</span>
+                <button type="button" id="lightboxClose" aria-label="Close preview"
+                        class="w-10 h-10 rounded-lg bg-surface border border-hairline-strong text-ink hover:text-accent active:scale-95 flex items-center justify-center cursor-pointer transition-all">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <img id="lightboxImg" src="" alt="Full resolution preview" class="max-h-[72dvh] w-auto max-w-full rounded-lg border border-hairline-strong object-contain bg-black">
+            <div class="mt-3 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
                 <div id="lightboxCaption" class="text-sm text-ink-secondary"></div>
-                <div class="flex items-center gap-2">
-                    <button type="button" id="lightboxPrev" class="px-3 py-1.5 rounded bg-surface border border-hairline text-xs text-ink">&larr; Prev</button>
-                    <button type="button" id="lightboxNext" class="px-3 py-1.5 rounded bg-surface border border-hairline text-xs text-ink">Next &rarr;</button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="lightboxPrev" class="btn-ui btn-ui-secondary btn-ui-compact">&larr; Prev</button>
+                    <button type="button" id="lightboxNext" class="btn-ui btn-ui-secondary btn-ui-compact">Next &rarr;</button>
                 </div>
             </div>
         </div>
