@@ -657,10 +657,7 @@ local state = {
     osc_adjusted_subpos = nil,
     is_image = false,
     is_url = false,
-    url_path = "",                           -- used for yt-dlp downloading
-    downloaded_once = false,
-    downloading = false,
-    file_size_normalized = nil,
+    dl = {},
     title_max_w = nil,
     windowtitle_max_w = nil,
     chapter_title_max_w = nil,
@@ -1574,6 +1571,64 @@ local function draw_seekbar_progress(element, elem_ass)
     end
 end
 
+local function draw_circular_disc(ass, cx, cy, r, color_hex, alpha_hex, elem_alpha, anim_override)
+    local steps = 36
+    local pts = {}
+    local min_x, min_y = math.huge, math.huge
+    for i = 0, steps - 1 do
+        local rad = math.rad(i * (360 / steps))
+        local x, y = cx + r * math.cos(rad), cy + r * math.sin(rad)
+        pts[#pts + 1] = { x, y }
+        min_x = math.min(min_x, x)
+        min_y = math.min(min_y, y)
+    end
+    ass:new_event()
+    ass:append("{\\rDefault\\bord0\\shad0\\1c&H" .. osc_color_convert(color_hex) .. "&}")
+    ass_append_alpha(ass, { [1] = alpha_hex, [2] = 255, [3] = 255, [4] = 255 }, elem_alpha or 0, nil, anim_override)
+    ass:pos(min_x, min_y)
+    ass:an(7)
+    ass:draw_start()
+    ass:move_to(pts[1][1] - min_x, pts[1][2] - min_y)
+    for i = 2, #pts do
+        ass:line_to(pts[i][1] - min_x, pts[i][2] - min_y)
+    end
+    ass:draw_stop()
+end
+
+local function draw_circular_arc(ass, cx, cy, r_outer, r_inner, start_deg, end_deg, color_hex, alpha_hex, elem_alpha, anim_override)
+    local span = end_deg - start_deg
+    if span <= 0.5 then return end
+    local steps = math.max(12, math.ceil(span / 6))
+    local pts_outer, pts_inner = {}, {}
+    local min_x, min_y = math.huge, math.huge
+
+    for i = 0, steps do
+        local rad = math.rad(start_deg + span * (i / steps))
+        local cos_a, sin_a = math.cos(rad), math.sin(rad)
+        local ox, oy = cx + r_outer * cos_a, cy + r_outer * sin_a
+        local ix, iy = cx + r_inner * cos_a, cy + r_inner * sin_a
+        pts_outer[#pts_outer + 1] = { ox, oy }
+        pts_inner[#pts_inner + 1] = { ix, iy }
+        min_x = math.min(min_x, ox, ix)
+        min_y = math.min(min_y, oy, iy)
+    end
+
+    ass:new_event()
+    ass:append("{\\rDefault\\bord0\\shad0\\1c&H" .. osc_color_convert(color_hex) .. "&}")
+    ass_append_alpha(ass, { [1] = alpha_hex, [2] = 255, [3] = 255, [4] = 255 }, elem_alpha or 0, nil, anim_override)
+    ass:pos(min_x, min_y)
+    ass:an(7)
+    ass:draw_start()
+    ass:move_to(pts_outer[1][1] - min_x, pts_outer[1][2] - min_y)
+    for i = 2, #pts_outer do
+        ass:line_to(pts_outer[i][1] - min_x, pts_outer[i][2] - min_y)
+    end
+    for i = #pts_inner, 1, -1 do
+        ass:line_to(pts_inner[i][1] - min_x, pts_inner[i][2] - min_y)
+    end
+    ass:draw_stop()
+end
+
 local function render_elements(master_ass, osc_vis, wc_vis)
     local function render_element(n)
         local element = elements[n]
@@ -1647,6 +1702,19 @@ local function render_elements(master_ass, osc_vis, wc_vis)
                 elem_ass:round_rect_cw(hx1 - pad, hy1 - pad, hx2 + pad, hy2 + pad, hover_radius)
                 elem_ass:draw_stop()
             end
+        end
+
+        local is_dl_active = element.name == "download" and state.dl and state.dl.downloading
+            and state.dl.download_url and state.dl.download_url == state.dl.normalized_url
+        if is_dl_active then
+            local hx1, hy1, hx2, hy2 = get_element_hitbox(element)
+            local cx, cy = (hx1 + hx2) / 2, (hy1 + hy2) / 2
+            local r_outer = math.min(hx2 - hx1, hy2 - hy1) * 0.62
+            local r_inner = r_outer - math.max(2.8, r_outer * 0.22)
+            local pct = math.max(4, math.min(100, state.dl.progress or 0))
+            draw_circular_disc(elem_ass, cx, cy, r_outer, "#000000", 0x66, element.layout.alpha[1], anim_override)
+            draw_circular_arc(elem_ass, cx, cy, r_outer, r_inner, -90, 270, "#FFFFFF", 0xCC, element.layout.alpha[1], anim_override)
+            draw_circular_arc(elem_ass, cx, cy, r_outer, r_inner, -90, -90 + 360 * pct / 100, "#FFFFFF", 0x00, element.layout.alpha[1], anim_override)
         end
 
         elem_ass:merge(style_ass)
@@ -1804,21 +1872,22 @@ local function render_elements(master_ass, osc_vis, wc_vis)
             local is_clickable = element.eventresponder and (element.eventresponder["mbtn_left_down"] ~= nil or element.eventresponder["mbtn_left_up"] ~= nil)
             local hovered = mouse_hit(element) and is_clickable and element.enabled and state.mouse_down_counter == 0
             local hoverstyle = button_lo.hoverstyle
+            local icon_prefix = is_dl_active and "{\\fscx76\\fscy76}" or ""
             if hovered and (hover_effects.size or hover_effects.color) then
                 -- remove font scale tags for these elements, it looks out of place
-                if element.name == "title" or element.name == "time_codes" or element.name == "chapter_title" or element.name == "cache_info" or element.name == "speed" then
+                if is_dl_active or element.name == "title" or element.name == "time_codes" or element.name == "chapter_title" or element.name == "cache_info" or element.name == "speed" then
                     hoverstyle = hoverstyle:gsub("\\fscx%d+\\fscy%d+", "")
                 end
-                elem_ass:append(hoverstyle .. buttontext)
+                elem_ass:append(icon_prefix .. hoverstyle .. buttontext)
             else
-                elem_ass:append(buttontext)
+                elem_ass:append(icon_prefix .. buttontext)
             end
 
             -- apply blur effect if "glow" is in hover effects
             if hovered and hover_effects.glow then
                 local shadow_ass = assdraw.ass_new()
                 shadow_ass:merge(style_ass)
-                shadow_ass:append("{\\blur" .. user_opts.button_glow_amount .. "}" .. hoverstyle .. buttontext)
+                shadow_ass:append("{\\blur" .. user_opts.button_glow_amount .. "}" .. icon_prefix .. hoverstyle .. buttontext)
                 elem_ass:merge(shadow_ass)
             end
 
@@ -1902,143 +1971,12 @@ local function is_image()
     state.is_image = t ~= nil and t.image == true and t.albumart ~= true
 end
 
-local function get_ytdl_format()
-    if user_opts.download_max_resolution and user_opts.download_max_resolution ~= "" and user_opts.download_max_resolution ~= "best" then
-        local max_h = tostring(user_opts.download_max_resolution):gsub("%D", "")
-        if max_h ~= "" then
-            return "bestvideo[height<=?" .. max_h .. "]+bestaudio/best[height<=?" .. max_h .. "]/best"
-        end
-    end
-    local fmt = mp.get_property("file-local-options/ytdl-format") or mp.get_property("ytdl-format") or ""
-    return fmt ~= "" and fmt or "bestvideo[height<=?1440]+bestaudio/best[height<=?1440]/best"
-end
-
-local function exec(args, callback)
-    for i = #args, 1, -1 do
-        if args[i] == nil or args[i] == "" then table.remove(args, i) end
-    end
-    msg.info("Executing: " .. table.concat(args, " "))
-    mp.command_native_async({
-        name = "subprocess",
-        playback_only = false,
-        args = args,
-        capture_stdout = true,
-        capture_stderr = true
-    }, callback)
-end
-
-local function check_path_url()
-    state.is_url = false
-    state.downloading = false
-
-    local path = mp.get_property("path")
-    if not path then return end
-
-    -- normalize ytdl:// prefix: ytdl://https://... > https://..., ytdl://... > https://...
-    path = path:gsub("^ytdl://https?://", "https://"):gsub("^ytdl://", "https://")
-
-    local scheme = path:match("^([%w][%w+%-%.]*)://")
-    local online_schemes = {
-        http=true, https=true,
-        ftp=true, ftps=true,
-        rtmp=true, rtmps=true,
-        rtsp=true, rtsps=true,
-        mms=true, mmsh=true, mmst=true,
-    }
-
-    if scheme and online_schemes[scheme:lower()] then
-        state.is_url = true
-        state.url_path = path
-        msg.info("URL detected.")
-
-        if user_opts.download_button then
-            msg.info("Approximating file size...")
-            state.file_size_normalized = "Approximating file size..."
-            local size_cmd = { "yt-dlp" }
-            if not state.is_image then
-                local fmt = get_ytdl_format()
-                if fmt and fmt ~= "" then
-                    table.insert(size_cmd, "-f")
-                    table.insert(size_cmd, fmt)
-                end
-            end
-            table.insert(size_cmd, "--no-download")
-            table.insert(size_cmd, "-O")
-            table.insert(size_cmd, "%(filesize,filesize_approx)s")
-            table.insert(size_cmd, path)
-            exec(size_cmd, function(_, result)
-                local bytes = tonumber(result.stdout)
-                if bytes then
-                    state.file_size_normalized = utils.format_bytes_humanized(bytes)
-                    msg.info("Download size: " .. state.file_size_normalized)
-                else
-                    local fs_prop = mp.get_property_osd("file-size")
-                    if fs_prop and fs_prop ~= "" then
-                        state.file_size_normalized = fs_prop
-                        msg.info("Download size: " .. fs_prop)
-                    else
-                        state.file_size_normalized = "Unknown"
-                        msg.info("Unable to retrieve file size.")
-                    end
-                end
-                request_tick()
-            end)
-        end
-    end
-end
-
-local function get_download_path()
-    local raw = user_opts.download_path or "~/Downloads/MPV-Downloads"
-    -- Normalize user aliases like ~~downloads or Windows backslashes
-    local normalized = raw:gsub("^~~downloads[/\\]?", "~/Downloads/"):gsub("\\", "/")
-    local path = mp.command_native({"expand-path", normalized})
-    if not path or path == "" then
-        path = mp.command_native({"expand-path", "~/Downloads/MPV-Downloads"})
-    end
-    -- Ensure the download directory exists on disk
-    if path and path ~= "" then
-        local finfo = utils.file_info(path)
-        if not finfo or not finfo.is_dir then
-            local is_windows = mp.get_property("platform") == "windows" or package.config:sub(1,1) == "\\"
-            if is_windows then
-                local win_path = path:gsub("/", "\\")
-                mp.command_native({
-                    name = "subprocess",
-                    args = { "powershell", "-NoProfile", "-Command", "New-Item", "-ItemType", "Directory", "-Force", "-Path", win_path },
-                    playback_only = false,
-                })
-            else
-                mp.command_native({
-                    name = "subprocess",
-                    args = { "mkdir", "-p", path },
-                    playback_only = false,
-                })
-            end
-        end
-    end
-    return path
-end
-
 -- Helper to display native OSD text and coordinate with pause_notify for dynamic collision avoidance
 local function show_osd_msg(text, duration_ms)
     local ms = (duration_ms and duration_ms > 0) and duration_ms or 2500
     local dur_sec = ms / 1000.0
     mp.commandv("show-text", text, tostring(ms), "1")
     mp.commandv("script-message-to", "pause_notify", "osd-notify", text, tostring(dur_sec))
-end
-
-local function download_done(success, result, error)
-    if success and result and result.status == 0 then
-        local path = get_download_path()
-        show_osd_msg("Download saved to " .. path, 2500)
-        state.downloaded_once = true
-        msg.info("Download completed")
-    else
-        local err_msg = error or (result and result.error_string) or (result and result.status and result.status ~= 0 and "Process exited with code " .. tostring(result.status)) or "Unknown error"
-        show_osd_msg("Download failed - " .. err_msg, 3500)
-        msg.warn("Download failed: " .. err_msg)
-    end
-    state.downloading = false
 end
 
 local function new_element(name, type)
@@ -3535,80 +3473,29 @@ local function osc_init()
 
     --download
     ne = new_element("download", "button")
-    ne.content = function () return state.downloading and icons.downloading or icons.download end
-    ne.tooltipF = function () return state.downloading and locale.downloading .. "..." or locale.download .. " (" .. state.file_size_normalized .. ")" end
-    ne.eventresponder["mbtn_left_up"] = function ()
-        local localpath = get_download_path()
-
-        if state.downloaded_once then
-            show_osd_msg(locale.downloaded, 2500)
-        elseif state.downloading then
-            show_osd_msg(locale.download_in_progress, 2500)
-        else
-            show_osd_msg(locale.downloading .. "...", 2500)
-            state.downloading = true
-            local command = { "yt-dlp" }
-            if not state.is_image then
-                local fmt = get_ytdl_format()
-                if fmt and fmt ~= "" then
-                    table.insert(command, "-f")
-                    table.insert(command, fmt)
-                end
+    ne.content = function () return icons.download end
+    ne.tooltipF = function ()
+        local dl = state.dl or {}
+        local is_curr = dl.downloading and dl.download_url and dl.download_url == dl.normalized_url
+        if is_curr then
+            if dl.stage == "postprocess" then
+                return "Merging / Embedding... (" .. (dl.progress or 98) .. "%)"
+            elseif dl.progress then
+                local suffix = dl.bytes_text and (" - " .. dl.bytes_text) or ""
+                return string.format("%s: %d%%%s", locale.downloading, dl.progress, suffix)
             end
-
-            -- Container remuxing: selective (only .ts -> .mkv, native .webm & .mp4 preserved) or explicit format
-            if not state.is_image then
-                if user_opts.download_format == "auto" or user_opts.download_format == "selective" then
-                    table.insert(command, "--remux-video")
-                    table.insert(command, "ts>mkv")
-                elseif user_opts.download_format and user_opts.download_format ~= "" then
-                    table.insert(command, "--remux-video")
-                    table.insert(command, user_opts.download_format)
-                    table.insert(command, "--merge-output-format")
-                    table.insert(command, user_opts.download_format)
-                end
+            return locale.downloading .. "..."
+        elseif dl.downloaded_path then
+            local sz = dl.file_size_normalized
+            if sz and sz ~= "" and sz ~= "Unknown" and sz ~= "Approximating file size..." then
+                return locale.downloaded .. " (" .. sz .. ")"
             end
-
-            -- Embed thumbnail as cover art (with conversion from WebP to JPG for Windows Explorer support)
-            if not state.is_image and user_opts.download_embed_thumbnail then
-                table.insert(command, "--embed-thumbnail")
-                table.insert(command, "--convert-thumbnails")
-                table.insert(command, "jpg")
-            end
-
-            -- Metadata & chapters
-            if user_opts.download_embed_metadata then
-                table.insert(command, "--embed-metadata")
-            end
-            if user_opts.download_embed_chapters then
-                table.insert(command, "--embed-chapters")
-            end
-
-            -- Subtitles
-            table.insert(command, "--embed-subs")
-
-            -- Multi-threaded fragment downloading for faster speeds
-            local fragments = tonumber(user_opts.download_concurrent_fragments)
-            if fragments and fragments > 1 then
-                table.insert(command, "--concurrent-fragments")
-                table.insert(command, tostring(fragments))
-            end
-
-            -- Extra custom user arguments
-            if user_opts.download_extra_args and user_opts.download_extra_args ~= "" then
-                for arg in string.gmatch(user_opts.download_extra_args, "%S+") do
-                    table.insert(command, arg)
-                end
-            end
-
-            table.insert(command, "-o")
-            table.insert(command, "%(title)s.%(ext)s")
-            table.insert(command, "-P")
-            table.insert(command, localpath)
-            table.insert(command, state.url_path)
-
-            exec(command, download_done)
+            return locale.downloaded
         end
+        return locale.download .. " (" .. (dl.file_size_normalized or "Unknown") .. ")"
+    end
+    ne.eventresponder["mbtn_left_up"] = function ()
+        mp.commandv("script-message-to", "download_manager", "start")
     end
 
     -- cache info
@@ -4317,10 +4204,19 @@ mp.register_event("shutdown", function()
     reset_margins()
     mp.del_property("user-data/osc")
 end)
+mp.observe_property("user-data/download_manager/state", "native", function(_, val)
+    local prev_url = state.is_url
+    state.dl = type(val) == "table" and val or {}
+    state.is_url = state.dl.ready == true and state.dl.is_url == true
+    if state.is_url ~= prev_url then
+        request_init()
+    elseif state.osc_visible then
+        request_tick()
+    end
+end)
 mp.register_event("file-loaded", function()
     is_image() -- check if file is an image
     state.file_loaded = true
-    check_path_url()
     local oos = user_opts.osc_on_start
     if oos == "bottom" or oos == "both" then show_osc() end
     if oos == "top" or oos == "both" then show_wc() end
