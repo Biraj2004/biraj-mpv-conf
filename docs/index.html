@@ -3,700 +3,607 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Biraj MPV Configuration | Next-Gen Video Playback & Tone-Mapping</title>
-    
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="Biraj MPV Configuration | Next-Gen Video Playback & Tone-Mapping">
-    <meta name="description" content="Production-grade, high-performance mpv configuration optimized for Windows, Linux, and macOS. Features gpu-next libplacebo rendering, dynamic HDR10 & Dolby Vision tone-mapping, ModernZ Fluent OSC, seekbar thumbnails, and natural playlist sorting.">
-    <meta name="keywords" content="mpv, mpv configuration, mpv.conf, modernz, thumbfast, gpu-next, hdr10, dolby vision, tone-mapping, anime subtitles, libplacebo, video player">
+    <title>biraj-mpv-conf — GPU-Next &amp; HDR Media Player Configuration</title>
+
+    <meta name="title" content="biraj-mpv-conf — GPU-Next &amp; HDR Media Player Configuration">
+    <meta name="description" content="Production-grade mpv configuration with gpu-next rendering, HDR10/Dolby Vision tone-mapping, ModernZ OSC, circular download progress, and cross-platform Lua automation.">
+    <meta name="keywords" content="mpv, mpv-conf, mpv configuration, gpu-next, libplacebo, ModernZ, thumbfast, yt-dlp, hdr10, dolby vision, anime player, download_manager">
     <meta name="author" content="Biraj Sarkar">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://biraj2004.github.io/biraj-mpv-conf/">
 
-    <!-- Theme Color & Web App -->
-    <meta name="theme-color" content="#090a0f">
-    <meta name="color-scheme" content="dark">
-    <link rel="manifest" href="site.webmanifest">
-
-    <!-- Favicons -->
-    <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="image_src" href="https://biraj2004.github.io/biraj-mpv-conf/assets/preview.png">
-
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://biraj2004.github.io/biraj-mpv-conf/">
-    <meta property="og:title" content="Biraj MPV Configuration | Next-Gen Video Playback">
-    <meta property="og:description" content="High-fidelity, production-grade mpv setup featuring gpu-next, HDR/DV tone-mapping, ModernZ OSC, seekbar thumbnails, and natural playlist sorting.">
-    <meta property="og:image" content="https://biraj2004.github.io/biraj-mpv-conf/assets/preview.png">
-    <meta property="og:image:secure_url" content="https://biraj2004.github.io/biraj-mpv-conf/assets/preview.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1024">
-    <meta property="og:image:height" content="1024">
-    <meta property="og:image:alt" content="Biraj MPV Configuration Logo">
-    <meta property="og:site_name" content="Biraj MPV Configuration">
+    <meta property="og:title" content="biraj-mpv-conf — Refined Media Playback for mpv">
+    <meta property="og:description" content="Optimized gpu-next configuration, HDR tone-mapping, decoupled yt-dlp stream downloader, ModernZ interface, and native desktop integrations.">
+    <meta property="og:image" content="https://biraj2004.github.io/biraj-mpv-conf/screenshots/download-circular-progress.jpg">
 
-    <!-- Twitter Card -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://biraj2004.github.io/biraj-mpv-conf/">
-    <meta property="twitter:title" content="Biraj MPV Configuration | Next-Gen Video Playback">
-    <meta property="twitter:description" content="High-fidelity, production-grade mpv setup featuring gpu-next, HDR/DV tone-mapping, ModernZ OSC, seekbar thumbnails, and natural playlist sorting.">
-    <meta property="twitter:image" content="https://biraj2004.github.io/biraj-mpv-conf/assets/preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://biraj2004.github.io/biraj-mpv-conf/">
+    <meta name="twitter:title" content="biraj-mpv-conf — Refined Media Playback for mpv">
+    <meta name="twitter:description" content="Optimized gpu-next configuration, HDR tone-mapping, decoupled yt-dlp stream downloader, and ModernZ OSC.">
+    <meta name="twitter:image" content="https://biraj2004.github.io/biraj-mpv-conf/screenshots/download-circular-progress.jpg">
 
-    <!-- Fonts & Stylesheet -->
+    <meta name="theme-color" content="#09090b">
+    <meta name="color-scheme" content="dark">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
-    <!-- Structured Data (JSON-LD) -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Biraj MPV Configuration",
-      "operatingSystem": "Windows, Linux, macOS",
-      "applicationCategory": "MultimediaApplication",
-      "description": "Production-grade, high-performance mpv media player configuration with gpu-next, libplacebo tone-mapping, and ModernZ OSC.",
-      "url": "https://biraj2004.github.io/biraj-mpv-conf/",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Biraj Sarkar",
-        "url": "https://github.com/Biraj2004"
-      }
-    }
-    </script>
 </head>
-<body>
-    <!-- Navigation Bar -->
-    <header class="site-header" id="header">
-        <div class="nav-container">
-            <a href="#" class="brand-logo">
-                <span class="logo-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+<body class="pt-16">
+    <!-- Header -->
+    <header id="header" class="fixed top-0 inset-x-0 z-50 h-16 bg-canvas/90 backdrop-blur-md border-b border-hairline transition-shadow duration-200">
+        <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+            <a href="#" class="inline-flex items-center gap-2.5 text-ink font-semibold tracking-tight text-base shrink-0">
+                <span class="w-7 h-7 rounded-md bg-accent/15 border border-accent/30 inline-flex items-center justify-center text-accent">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <polygon points="6 4 20 12 6 20 6 4"></polygon>
                     </svg>
                 </span>
-                <span class="logo-text">biraj-mpv-conf</span>
+                <span>biraj-mpv-conf</span>
             </a>
 
-            <nav class="nav-links" id="navLinks">
-                <a href="#features" class="nav-link">Features</a>
-                <a href="#screenshots" class="nav-link">Screenshots</a>
-                <a href="#installation" class="nav-link">Installation</a>
+            <nav class="hidden min-[901px]:flex items-center gap-1" aria-label="Primary navigation">
+                <a href="#features" class="nav-link">Architecture</a>
+                <a href="#screenshots" class="nav-link">Gallery</a>
+                <a href="#installation" class="nav-link">Install</a>
                 <a href="#shortcuts" class="nav-link">Shortcuts</a>
-                <a href="#credits" class="nav-link">Credits</a>
+                <a href="#config" class="nav-link">Config</a>
                 <a href="extension.html" class="nav-link">Extension</a>
-                <div class="mobile-nav-cta">
-                    <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip" class="btn btn-primary btn-sm btn-mobile-dl" download>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" y1="15" x2="12" y2="3"></line>
-                        </svg>
-                        <span>Download ZIP</span>
-                    </a>
-                </div>
+                <a href="#credits" class="nav-link">Credits</a>
             </nav>
 
-            <div class="nav-actions">
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip" class="btn btn-download-nav" download>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    <span>Download ZIP</span>
-                </a>
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf" target="_blank" rel="noopener" class="btn btn-github" aria-label="GitHub Repository">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf" target="_blank" rel="noopener"
+                   class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-ink-secondary hover:text-ink bg-surface border border-hairline hover:border-hairline-strong transition-colors"
+                   aria-label="GitHub Repository">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                         <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
                     </svg>
+                    <span>GitHub</span>
                 </a>
-                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
-                    <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <line x1="3" y1="18" x2="21" y2="18"></line>
-                    </svg>
-                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip"
+                   class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium bg-accent text-canvas hover:bg-accent-hover transition-colors"
+                   download>
+                    <span>Get ZIP</span>
+                </a>
+                <button id="mobileToggle" type="button"
+                        class="min-[901px]:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong"
+                        aria-label="Toggle Navigation" aria-expanded="false" aria-controls="navLinks">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
                     </svg>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Mobile Navigation Backdrop with Background Blur -->
-    <div class="nav-backdrop" id="navBackdrop"></div>
-
-    <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="hero-bg-glow"></div>
-        <div class="container hero-container">
-            <div class="hero-badge">
-                <span class="badge-dot"></span>
-                <span class="badge-text">
-                    <span class="badge-primary-text">Tuned for Windows git builds by zhongfly</span>
-                    <span class="badge-secondary-text">mpv v0.40+ / v0.41+</span>
-                </span>
-            </div>
-            <h1 class="hero-title">
-                The Definitive, Next-Gen <br>
-                <span class="gradient-text">MPV Configuration</span>
-            </h1>
-            <p class="hero-description">
-                A high-fidelity, production-grade configuration for mpv. Featuring GPU-accelerated libplacebo rendering, dynamic HDR10 & Dolby Vision tone-mapping, ModernZ Fluent controller, real-time seekbar thumbnails, and natural playlist sorting.
-            </p>
-            
-            <div class="hero-buttons">
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip" class="btn btn-primary" download>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                        <polyline points="7 10 12 15 17 10"></polyline>
-                        <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                    <span>Download Latest ZIP</span>
-                </a>
-                <a href="extension.html" class="btn btn-extension">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <polygon points="10 8 16 12 10 16" fill="currentColor"></polygon>
-                    </svg>
-                    <span>Play in MPV Extension</span>
-                </a>
-                <a href="#installation" class="btn btn-secondary">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="4 17 10 11 4 5"></polyline>
-                        <line x1="12" y1="19" x2="20" y2="19"></line>
-                    </svg>
-                    <span>Quick Install Guide</span>
-                </a>
-            </div>
-
-            <!-- Quick Clone Code Box -->
-            <div class="hero-clone-box">
-                <span class="clone-label">Git Clone</span>
-                <code id="cloneCmd">git clone https://github.com/Biraj2004/biraj-mpv-conf.git</code>
-                <button class="btn-copy" onclick="copyCode('cloneCmd', this)" title="Copy command" aria-label="Copy clone command">
-                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                    </svg>
-                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Showcase Preview Card -->
-            <div class="hero-preview-frame">
-                <div class="frame-bar">
-                    <div class="frame-dots">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                    <div class="frame-title">mpv &bull; ModernZ Fluent OSC &bull; Seekbar Thumbnails</div>
-                    <div class="frame-action-tag">gpu-next active</div>
-                </div>
-                <div class="frame-image-wrapper">
-                    <img src="screenshots/thumbfast-hover-preview-subtitles.jpg" alt="ModernZ OSC interface with hover preview thumbnails and subtitle rendering" class="hero-image zoomable">
-                </div>
-            </div>
+    <!-- Mobile Backdrop & Drawer -->
+    <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-40 bg-black/70 backdrop-blur-xs min-[901px]:hidden"></div>
+    <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 bottom-0 z-50 w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1.5 min-[901px]:hidden overflow-y-auto" aria-label="Mobile navigation">
+        <a href="#features" class="nav-link py-2.5 text-base">Architecture</a>
+        <a href="#screenshots" class="nav-link py-2.5 text-base">Visual Gallery</a>
+        <a href="#installation" class="nav-link py-2.5 text-base">Installation</a>
+        <a href="#shortcuts" class="nav-link py-2.5 text-base">Shortcuts</a>
+        <a href="#config" class="nav-link py-2.5 text-base">Configuration</a>
+        <a href="extension.html" class="nav-link py-2.5 text-base">Browser Extension</a>
+        <a href="#credits" class="nav-link py-2.5 text-base">Credits</a>
+        <div class="pt-4 mt-2 border-t border-hairline flex flex-col gap-2.5">
+            <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip"
+               class="btn-mobile-dl inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-accent text-canvas" download>
+                Download Latest ZIP
+            </a>
+            <a href="https://github.com/Biraj2004/biraj-mpv-conf" target="_blank" rel="noopener"
+               class="btn-mobile-dl inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-panel border border-hairline text-ink">
+                View on GitHub
+            </a>
         </div>
-    </section>
+    </nav>
 
-    <!-- Key Feature Highlights -->
-    <section class="section features-section" id="features">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">Engine Architecture</div>
-                <h2 class="section-title">Engineered for Flawless Playback</h2>
-                <p class="section-subtitle">A balanced configuration combining cutting-edge video decoding, audio dynamics, and minimalist user experience.</p>
+    <!-- Main Hero: Asymmetric Product Viewport -->
+    <section class="pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-hairline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-5 flex flex-col items-start">
+                <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.05] text-ink">
+                    Precision playback for mpv, tuned end to end.
+                </h1>
+                <p class="mt-5 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl">
+                    A cohesive configuration suite combining <code>gpu-next</code> HDR tone-mapping, zero-wear RAM caching, ModernZ OSC with circular stream download progress, and native browser and desktop integrations.
+                </p>
+
+                <div class="mt-7 flex flex-wrap items-center gap-3">
+                    <a href="#installation"
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-accent text-canvas hover:bg-accent-hover transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Install Configuration</span>
+                    </a>
+                    <a href="extension.html"
+                       class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium bg-surface border border-hairline text-ink hover:border-hairline-strong hover:bg-panel transition-colors">
+                        <img src="assets/extension/icon128.png" alt="" class="w-4 h-4 rounded-xs">
+                        <span>Browser Extension Docs</span>
+                    </a>
+                </div>
+
+                <dl class="mt-9 pt-6 border-t border-hairline grid grid-cols-3 gap-4 w-full text-sm">
+                    <div>
+                        <dt class="text-ink-muted text-xs">Forward Cache</dt>
+                        <dd class="mt-1 font-mono font-medium text-ink tabular-nums">425 MiB RAM</dd>
+                    </div>
+                    <div>
+                        <dt class="text-ink-muted text-xs">Video Formats</dt>
+                        <dd class="mt-1 font-mono font-medium text-ink tabular-nums">81 Registered</dd>
+                    </div>
+                    <div>
+                        <dt class="text-ink-muted text-xs">Telemetry</dt>
+                        <dd class="mt-1 font-mono font-medium text-emerald tabular-nums">0 Bytes Sent</dd>
+                    </div>
+                </dl>
             </div>
 
-            <div class="features-grid">
-                <!-- Feature 1 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                            <line x1="8" y1="21" x2="16" y2="21"></line>
-                            <line x1="12" y1="17" x2="12" y2="21"></line>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Next-Gen GPU Rendering</h3>
-                    <p class="feature-desc">Powered by <code>vo=gpu-next</code> with libplacebo, Direct3D11 flip presentation (<code>d3d11-flip=yes</code>), borderless fullscreen (<code>d3d11-exclusive-fs=no</code>) for flicker-free fixed refresh rate & 0ms instant Alt-Tab, and debanding.</p>
-                </div>
-
-                <!-- Feature 2 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="5"></circle>
-                            <line x1="12" y1="1" x2="12" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="23"></line>
-                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                            <line x1="1" y1="12" x2="3" y2="12"></line>
-                            <line x1="21" y1="12" x2="23" y2="12"></line>
-                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">HDR10 & Dolby Vision Tone-Mapping</h3>
-                    <p class="feature-desc">Dynamically tone-maps HDR10 and Dolby Vision (Profiles 5 & 8) to SDR on standard displays without washed-out colors. Flawless 0 frame drops on standard files; heavy 60GB+ dual-layer Blu-ray REMUX files stabilize with minor initial buffering and some loss of frames.</p>
-                </div>
-
-                <!-- Feature 3 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 6h16M4 12h16M4 18h7"></path>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Natural Ascending Playlist Sort</h3>
-                    <p class="feature-desc">Dropping or opening multiple episodes automatically sorts them in natural alphanumeric sequence (<code>E1</code> &rarr; <code>E2</code> &rarr; <code>E10</code>). Preserves playback of the clicked episode seamlessly.</p>
-                </div>
-
-                <!-- Feature 4 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                            <polyline points="21 15 16 10 5 21"></polyline>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Fast Seekbar Hover Thumbnails</h3>
-                    <p class="feature-desc">Integrated with <code>thumbfast</code> to provide real-time, zero-lag visual preview thumbnails while hovering or scrubbing along the seekbar.</p>
-                </div>
-
-                <!-- Feature 5 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Refined Subtitle Typography & SIMD Acceleration</h3>
-                    <p class="feature-desc">Configured with 50px typography, 1.8px crisp outline, 1.5px translucent drop shadow, modern libass geometry passing (<code>sub-ass-use-video-data=all</code>), and <code>sub-ass-override=no</code> to preserve anime opening/ending top lyrics (<code>{\an8}</code>) and signs.</p>
-                </div>
-
-                <!-- Feature 6 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Night Mode Audio Normalization</h3>
-                    <p class="feature-desc">One-key dynamic audio normalizer (<code>dynaudnorm</code>) via <kbd>y</kbd> to balance quiet dialogue and loud explosion effects during late-night viewing.</p>
-                </div>
-
-                <!-- Feature 7 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
-                            <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">2K/4K Online Streaming</h3>
-                    <p class="feature-desc">Integrated with <code>yt-dlp</code> and dedicated <code>yt-dlp.conf</code>. Stream up to 4K UHD with aggressive anti-throttling retries, segment acceleration, and zero-export browser session cookies.</p>
-                </div>
-
-                <!-- Feature 8 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect>
-                            <rect x="9" y="9" width="6" height="6"></rect>
-                            <line x1="9" y1="1" x2="9" y2="4"></line>
-                            <line x1="15" y1="1" x2="15" y2="4"></line>
-                            <line x1="9" y1="20" x2="9" y2="23"></line>
-                            <line x1="15" y1="20" x2="15" y2="23"></line>
-                            <line x1="20" y1="9" x2="23" y2="9"></line>
-                            <line x1="20" y1="14" x2="23" y2="14"></line>
-                            <line x1="1" y1="9" x2="4" y2="9"></line>
-                            <line x1="1" y1="14" x2="4" y2="14"></line>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Dynamic Zero-Wear RAM Cache</h3>
-                    <p class="feature-desc">Pure in-memory caching (250MB local, up to 425MB network buffer, 175MB back-buffer, zero SSD write wear) ensures instantaneous seek responsiveness with zero lag on 4K media and online streams.</p>
-                </div>
-
-                <!-- Feature 9 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
-                            <polyline points="16 17 21 12 16 7"></polyline>
-                            <line x1="21" y1="12" x2="9" y2="12"></line>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Graceful Auto-Exit at End of Media</h3>
-                    <p class="feature-desc">Pauses at EOF with a snappy 4s grace period. Renders a native top-left <code>Exiting...</code> OSD warning during the final 2.0s before quitting. Intelligently bypasses watch-later for short videos (&le; 100s), and suppresses saving during the opening intro (first 2.0%) and completion (final 5.0% / 95% mark) so brief preview launches and finished videos start fresh from <code>0:00</code>, with instant cancellation on rewind (<kbd>&larr;</kbd>), unpause, or new media load.</p>
-                </div>
-
-                <!-- Feature 10 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="6" y="4" width="4" height="16"></rect>
-                            <rect x="14" y="4" width="4" height="16"></rect>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Native OSD Pause Notification</h3>
-                    <p class="feature-desc">Persistent top-left badge (<code>Paused at hr:min:sec / total time</code>) matching MPV's native dark translucent OSD box. Features dynamic collision avoidance with direct inter-script coordination (shifts down cleanly for volume, seek timeline, tracks, and notifications), proportional multi-line clearance, stats (<kbd>i</kbd>) &amp; console (<kbd>`</kbd>) auto-suppression, strict motion and window state isolation, cross-state seek tracking, live seeking timestamps, and event-driven zero-overhead observer guaranteeing 100% native bare-metal opening speed.</p>
-                </div>
-
-                <!-- Feature 11 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <img src="assets/extension/icon128.png" alt="Play in MPV Extension">
-                    </div>
-                    <h3 class="feature-title">Play in MPV Browser Extension</h3>
-                    <p class="feature-desc">Official Chromium companion for Chrome, Brave, and Edge. Stream YouTube videos at the exact playback timestamp, dispatch Stremio Web media with one click, or right-click any web video to stream via secure Native Messaging IPC.</p>
-                    <div class="feature-card-action">
-                        <a href="extension.html" class="btn btn-feature-extension" aria-label="Explore Play in MPV Browser Extension Documentation">
-                            <span class="btn-content">
-                                <img src="assets/extension/icon128.png" alt="" class="btn-icon">
-                                <span class="btn-text">Explore Extension Documentation</span>
-                            </span>
-                            <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <line x1="5" y1="12" x2="19" y2="12"></line>
-                                <polyline points="12 5 19 12 12 19"></polyline>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Feature 12 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                            <circle cx="12" cy="13" r="4"></circle>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Universal Ultra HDR Frame Capture</h3>
-                    <p class="feature-desc">Unlike desktop screenshot tools (PrtScr / Snipping Tool) that grab the compressed SDR desktop, <kbd>s</kbd> / <kbd>Shift</kbd>+<kbd>s</kbd> / <kbd>Ctrl</kbd>+<kbd>s</kbd> directly captures video frames straight from the decoder pipeline at full native resolution. Features automated background injection of universal ISO 21496-1 / Ultra HDR Gain Maps and EXIF camera &amp; time metadata (GPS strictly excluded for privacy): 100% accurate and non-washed-out on SDR screens (Windows Photos, WhatsApp), full dynamic range boost in Apple Photos &amp; Google Photos, with ~95% smaller file sizes (~1.8 MB vs 41 MB PNG).</p>
-                </div>
-
-                <!-- Feature 13 -->
-                <div class="feature-card">
-                    <div class="feature-icon-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">100% Native, Private &amp; Offline-First</h3>
-                    <p class="feature-desc">Engineered with a strict privacy-by-design policy: runs entirely on your local machine with zero external network dependencies, zero telemetry, zero analytics tracking, and zero cloud uploads. Frame captures strip all GPS geolocation tags to safeguard physical location privacy. Fully auditable, open-source code with zero proprietary or obfuscated binaries.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Visual Showcase / Screenshots Gallery -->
-    <section class="section screenshots-section" id="screenshots">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">Visual Gallery</div>
-                <h2 class="section-title">Experience the Interface</h2>
-                <p class="section-subtitle">Click on any screenshot to view full resolution.</p>
-            </div>
-
-            <div class="gallery-grid">
-                <!-- Gallery Item 1 -->
-                <div class="gallery-card zoomable-trigger" data-img="screenshots/modernz-osc-pause-indicator.jpg">
-                    <div class="gallery-image-box">
-                        <img src="screenshots/modernz-osc-pause-indicator.jpg" alt="ModernZ OSC & Center Pause Indicator" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="gallery-zoom-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                                </svg>
-                                <span>Enlarge</span>
-                            </span>
+            <!-- Real Interactive Viewport Stage (zero fake macOS dots) -->
+            <div class="lg:col-span-7">
+                <div class="rounded-xl bg-surface border border-hairline-strong overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.55)]">
+                    <div class="px-3.5 py-2.5 bg-panel border-b border-hairline flex flex-wrap items-center justify-between gap-2">
+                        <span id="heroViewportLabel" class="font-mono text-xs text-ink-secondary truncate">
+                            download-circular-progress.jpg &bull; 1920&times;1080
+                        </span>
+                        <div class="flex items-center gap-1" role="tablist" aria-label="Player showcase views">
+                            <button type="button" data-hero-shot="download" role="tab" aria-selected="true"
+                                    class="hero-shot-tab px-2.5 py-1 rounded text-xs font-medium bg-raised text-ink border border-hairline-strong transition-colors">
+                                Download Ring
+                            </button>
+                            <button type="button" data-hero-shot="thumbfast" role="tab" aria-selected="false"
+                                    class="hero-shot-tab px-2.5 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink border border-transparent transition-colors">
+                                Thumbfast Scrub
+                            </button>
+                            <button type="button" data-hero-shot="osc" role="tab" aria-selected="false"
+                                    class="hero-shot-tab px-2.5 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink border border-transparent transition-colors">
+                                OSC &amp; Pause
+                            </button>
                         </div>
                     </div>
-                    <div class="gallery-info">
-                        <span class="gallery-tag">ModernZ OSC</span>
-                        <h4 class="gallery-title">Modern On-Screen Controller & Pause Indicator</h4>
-                        <p class="gallery-desc">Fluent vector icons, dark translucent seekbar, action-based interactive triggers (YouTube/VLC standard), granular playback speed controls (gradual +0.25&times; on left-click up to 5&times; max, immediate 1&times; reset on right-click), and minimalist state-based center pause indicator.</p>
-                    </div>
-                </div>
 
-                <!-- Gallery Item 2 -->
-                <div class="gallery-card zoomable-trigger" data-img="screenshots/playlist-menu-ascending-sort.jpg">
-                    <div class="gallery-image-box">
-                        <img src="screenshots/playlist-menu-ascending-sort.jpg" alt="Interactive Playlist Menu Sorted in Ascending Order" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="gallery-zoom-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                                </svg>
-                                <span>Enlarge</span>
-                            </span>
+                    <div class="relative aspect-video bg-black">
+                        <div class="hero-shot-panel active w-full h-full" id="hero-panel-download"
+                             data-label="download-circular-progress.jpg • 1920×1080">
+                            <img src="screenshots/download-circular-progress.jpg"
+                                 alt="ModernZ download button displaying a 62 percent white circular progress arc and opaque tooltip"
+                                 class="hero-image w-full h-full object-cover cursor-zoom-in"
+                                 data-img="screenshots/download-circular-progress.jpg"
+                                 data-title="Stream Download Circular Progress Ring (download_manager.lua)">
                         </div>
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-tag">Playlist Sorter</span>
-                        <h4 class="gallery-title">Interactive Playlist Selection Menu</h4>
-                        <p class="gallery-desc">Natural alphanumeric ascending sort ensures episodes appear in perfect numerical sequence.</p>
-                    </div>
-                </div>
-
-                <!-- Gallery Item 3 -->
-                <div class="gallery-card zoomable-trigger" data-img="screenshots/native-file-picker-dialog.jpg">
-                    <div class="gallery-image-box">
-                        <img src="screenshots/native-file-picker-dialog.jpg" alt="Native Windows File Picker Dialog with Unicode Support" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="gallery-zoom-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                                </svg>
-                                <span>Enlarge</span>
-                            </span>
+                        <div class="hero-shot-panel w-full h-full" id="hero-panel-thumbfast"
+                             data-label="thumbfast-hover-preview-subtitles.jpg • 1920×1080">
+                            <img src="screenshots/thumbfast-hover-preview-subtitles.jpg"
+                                 alt="Thumbfast hover preview thumbnail with opaque chapter and timestamp pills above ModernZ seekbar"
+                                 class="hero-image w-full h-full object-cover cursor-zoom-in"
+                                 data-img="screenshots/thumbfast-hover-preview-subtitles.jpg"
+                                 data-title="Thumbfast Seekbar Preview &amp; Opaque Chapter/Time Pills"
+                                 loading="lazy">
                         </div>
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-tag">File Dialog</span>
-                        <h4 class="gallery-title">Native Windows Open Dialog (UTF-8)</h4>
-                        <p class="gallery-desc">Full Unicode support handles curly quotes, apostrophes, and non-ASCII filenames seamlessly.</p>
-                    </div>
-                </div>
-
-                <!-- Gallery Item 4 -->
-                <div class="gallery-card zoomable-trigger" data-img="screenshots/hdr10plus-badge-overlay.jpg">
-                    <div class="gallery-image-box">
-                        <img src="screenshots/hdr10plus-badge-overlay.jpg" alt="Dynamic HDR10+ Format Badge Overlay" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="gallery-zoom-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                                </svg>
-                                <span>Enlarge</span>
-                            </span>
+                        <div class="hero-shot-panel w-full h-full" id="hero-panel-osc"
+                             data-label="modernz-osc-pause-indicator.jpg • 1920×1080">
+                            <img src="screenshots/modernz-osc-pause-indicator.jpg"
+                                 alt="ModernZ Fluent OSC displaying non-clickable local filename above seekbar and top-left Paused at notification"
+                                 class="hero-image w-full h-full object-cover cursor-zoom-in"
+                                 data-img="screenshots/modernz-osc-pause-indicator.jpg"
+                                 data-title="ModernZ OSC, Non-Clickable Filename Title &amp; Pause Notification"
+                                 loading="lazy">
                         </div>
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-tag">Color Pipeline</span>
-                        <h4 class="gallery-title">Dynamic HDR / Dolby Vision Format Badge</h4>
-                        <p class="gallery-desc">Announces detected color format (DV, HDR10+, HDR, HLG, SDR) in the top-right corner.</p>
-                    </div>
-                </div>
-
-                <!-- Gallery Item 5 -->
-                <div class="gallery-card zoomable-trigger" data-img="screenshots/stats-overlay-4k-hdr10plus.jpg">
-                    <div class="gallery-image-box">
-                        <img src="screenshots/stats-overlay-4k-hdr10plus.jpg" alt="Real-Time 4K HDR10+ Playback Statistics" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="gallery-zoom-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                                </svg>
-                                <span>Enlarge</span>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-tag">Telemetry</span>
-                        <h4 class="gallery-title">Real-Time Performance & Dropped Frame Stats</h4>
-                        <p class="gallery-desc">Instant monitoring of decoder, framerates, target brightness nits, and cache status.</p>
-                    </div>
-                </div>
-
-                <!-- Gallery Item 6 -->
-                <div class="gallery-card zoomable-trigger" data-img="screenshots/interactive-console-stream-log.jpg">
-                    <div class="gallery-image-box">
-                        <img src="screenshots/interactive-console-stream-log.jpg" alt="Interactive Console with yt-dlp streaming logs" loading="lazy">
-                        <div class="gallery-overlay">
-                            <span class="gallery-zoom-badge">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                    <line x1="11" y1="8" x2="11" y2="14"></line>
-                                    <line x1="8" y1="11" x2="14" y2="11"></line>
-                                </svg>
-                                <span>Enlarge</span>
-                            </span>
-                        </div>
-                    </div>
-                    <div class="gallery-info">
-                        <span class="gallery-tag">Terminal Console</span>
-                        <h4 class="gallery-title">Interactive Console & Stream Logger</h4>
-                        <p class="gallery-desc">Built-in command prompt to inspect yt-dlp format streams, codecs, and decoder status.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Installation & Setup Guide -->
-    <section class="section install-section" id="installation">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">Setup & Deployment</div>
-                <h2 class="section-title">Installation Guide</h2>
-                <p class="section-subtitle">Follow the simple steps below for your operating system.</p>
+    <!-- Architecture & Core Systems -->
+    <section class="py-16 sm:py-24 border-b border-hairline" id="features">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+                    Built as modular subsystems, not one bloated script.
+                </h2>
+                <p class="mt-3 text-base text-ink-secondary">
+                    Each responsibility lives in its own focused Lua file or profile, keeping startup near-instant and isolating UI from network and disk I/O.
+                </p>
             </div>
 
-            <!-- OS Platform Tabs -->
-            <div class="os-tabs-container">
-                <div class="os-tabs">
-                    <button class="os-tab-btn active" data-os="windows">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/>
-                        </svg>
-                        <span>Windows</span>
-                    </button>
-                    <button class="os-tab-btn" data-os="linux">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12.01 0C5.378 0 0 5.378 0 12.01c0 6.633 5.378 12.01 12.01 12.01 6.633 0 12.01-5.377 12.01-12.01C24.02 5.378 18.643 0 12.01 0zm0 2.402c5.308 0 9.608 4.3 9.608 9.608 0 5.308-4.3 9.608-9.608 9.608-5.308 0-9.608-4.3-9.608-9.608 0-5.308 4.3-9.608 9.608-9.608z"/>
-                        </svg>
-                        <span>Linux</span>
-                    </button>
-                    <button class="os-tab-btn" data-os="macos">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.37c.62-.75 1.04-1.8 0.92-2.85-.9.04-2 .6-2.65 1.35-.58.66-1.08 1.74-.95 2.76 1.01.08 2.06-.51 2.68-1.26"/>
-                        </svg>
-                        <span>macOS</span>
-                    </button>
+            <!-- Interactive Spotlight Row 1: Stream Download Engine Showcase -->
+            <div class="mt-10 rounded-xl spotlight-surface p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-spotlight>
+                <div class="lg:col-span-7">
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-mono text-xs px-2 py-0.5 rounded bg-accent/15 text-accent border border-accent/25">scripts/download_manager.lua</span>
+                        <span class="font-mono text-xs text-ink-muted">via user-data IPC</span>
+                    </div>
+                    <h3 class="mt-3 text-xl font-semibold text-ink">
+                        Decoupled Stream Downloader &amp; Circular Progress UI
+                    </h3>
+                    <p class="mt-2.5 text-sm sm:text-base text-ink-secondary leading-relaxed">
+                        Clicking Download on any stream invokes <code>download_manager.lua</code>, running <code>yt-dlp --no-playlist</code> with multi-phase progress scaled from 0% to 100% across video, audio, and container muxing. ModernZ observes <code>user-data/download_manager/state</code> and draws a crisp dark backing disc with a pure white clockwise arc.
+                    </p>
+                    <ul class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-ink-secondary">
+                        <li class="p-3 rounded-lg bg-panel border border-hairline">
+                            <strong class="block text-ink font-medium">Reopen Deduplication</strong>
+                            <span class="mt-0.5 block text-xs leading-relaxed">Checks <code>~~cache/modernz_downloads.json</code> and on-disk files; clicking Download again alerts <code>Already downloaded: &lt;path&gt;</code> with zero duplicate transfers.</span>
+                        </li>
+                        <li class="p-3 rounded-lg bg-panel border border-hairline">
+                            <strong class="block text-ink font-medium">Minimize vs. Close Lifecycle</strong>
+                            <span class="mt-0.5 block text-xs leading-relaxed">Minimizing, pausing, seeking, or switching files never aborts the download. Closing <code>mpv</code> kills the child process tree cleanly and wipes partial <code>.part</code>/<code>.ytdl</code> files.</span>
+                        </li>
+                    </ul>
                 </div>
 
-                <!-- Windows Installation Instructions -->
-                <div class="os-content active" id="content-windows">
-                    <!-- winget Quick Install -->
-                    <div class="step-card" style="border-color: rgba(99,102,241,0.35); background: rgba(99,102,241,0.04);">
-                        <div class="step-number">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
-                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                            </svg>
-                        </div>
-                        <div class="step-body">
-                            <h4 class="step-title">Quick Install via winget (Fastest)</h4>
-                            <p class="step-desc">Install MPV and yt-dlp with two commands in PowerShell or Windows Terminal. No manual download or extraction needed.</p>
-                            <div class="code-block" style="margin-top:12px;">
-                                <code id="wingetMpv">winget install --id shinchiro.mpv</code>
-                                <button class="btn-copy" onclick="copyCode('wingetMpv', this)" aria-label="Copy winget MPV command">
-                                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </button>
-                            </div>
-                            <div class="code-block" style="margin-top:8px;">
-                                <code id="wingetYtdlp">winget install --id yt-dlp.yt-dlp</code>
-                                <button class="btn-copy" onclick="copyCode('wingetYtdlp', this)" aria-label="Copy winget yt-dlp command">
-                                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </button>
-                            </div>
-                            <p class="step-desc" style="margin-top:10px; font-size:0.88rem; opacity:0.75;">After installing via winget, continue to Step 1 below to install the configuration. Then move <code>mpv.exe</code> to <code>C:\Program Files\mpv\</code> for full suite compatibility.</p>
-                        </div>
+                <!-- Interactive Circular Ring Simulator -->
+                <div class="lg:col-span-5 rounded-xl bg-canvas border border-hairline p-5">
+                    <div class="flex items-center justify-between text-xs text-ink-muted font-mono mb-4">
+                        <span>Interactive Ring Preview</span>
+                        <span id="dlSimStatus" class="text-ink-secondary">Downloading</span>
                     </div>
 
-                    <div class="step-card">
-                        <div class="step-number">0</div>
-                        <div class="step-body">
-                            <h4 class="step-title">Download &amp; Place MPV (zhongfly Build &mdash; Used &amp; Recommended)</h4>
-                            <p class="step-desc">We actively use and develop with the <strong><a href="https://github.com/zhongfly/mpv-winbuild/releases" target="_blank" rel="noopener">zhongfly mpv-winbuild releases</a></strong> (x86_64-v3 with modern <code>gpu-next</code> and <code>libplacebo</code>). While both shinchiro (winget) and zhongfly builds work, make sure to check your paths properly: extract and place in <code>C:\Program Files\mpv\</code> (so that <code>C:\Program Files\mpv\mpv.exe</code> exists), then right-click <code>mpv-register.bat</code> &rarr; Run as administrator.</p>
+                    <div class="relative py-8 px-4 rounded-lg bg-[#0d0e12] border border-hairline flex flex-col items-center justify-center">
+                        <!-- Opaque Tooltip matching ModernZ \alpha&H00& -->
+                        <div id="dlSimTooltip" class="mb-4 px-3 py-1 rounded-full bg-black border border-white/15 text-xs text-white font-sans shadow-lg tabular-nums">
+                            Downloading: 62% - 11.20 MiB / 17.14 MiB
                         </div>
-                    </div>
 
-                    <div class="step-card">
-                        <div class="step-number">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="width: 18px; height: 18px;">
-                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-                            </svg>
-                        </div>
-                        <div class="step-body">
-                            <h4 class="step-title">Automated 1-Click Sync & Update via Batch Script (Recommended)</h4>
-                            <p class="step-desc">Download or clone this repository and simply double-click <code>Fetch_And_Update_Biraj_MPV_Config_From_Latest_GitHub_Commit.bat</code>. It verifies your mpv installation, creates an automated safety backup, checks the latest commit on GitHub, and synchronizes all files into <code>%APPDATA%\mpv</code> with interactive safety gates.</p>
-                        </div>
-                    </div>
-
-                    <div class="step-card">
-                        <div class="step-number">1</div>
-                        <div class="step-body">
-                            <h4 class="step-title">Or Manual Install: Download Configuration Archive</h4>
-                            <p class="step-desc">Download the latest configuration zip package and extract its contents.</p>
-                            <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip" class="btn btn-primary btn-sm" download>
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <!-- Circular Ring + Button -->
+                        <div class="flex items-center gap-5 px-5 py-2.5 rounded-lg bg-black/80 border border-white/10">
+                            <button id="dlSimBtn" type="button" aria-label="Simulate download ring"
+                                    class="relative w-12 h-12 rounded-full flex items-center justify-center cursor-pointer focus-visible:outline-accent">
+                                <svg class="w-12 h-12 -rotate-90" viewBox="0 0 48 48" aria-hidden="true">
+                                    <circle cx="24" cy="24" r="20" fill="rgba(16, 16, 20, 0.94)" stroke="rgba(255, 255, 255, 0.2)" stroke-width="3"></circle>
+                                    <circle id="dlSimArc" cx="24" cy="24" r="20" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"
+                                            stroke-dasharray="125.66" stroke-dashoffset="47.75"></circle>
+                                </svg>
+                                <svg id="dlSimIcon" class="w-4 h-4 text-[#f59e0b] absolute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                     <polyline points="7 10 12 15 17 10"></polyline>
                                     <line x1="12" y1="15" x2="12" y2="3"></line>
                                 </svg>
-                                <span>Download ZIP</span>
+                            </button>
+                            <span class="font-mono text-xs text-zinc-300 tabular-nums">1.0&times;</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 flex items-center gap-3">
+                        <input id="dlSimSlider" type="range" min="0" max="100" value="62" aria-label="Scrub simulated download percentage"
+                               class="w-full accent-amber-500 cursor-pointer">
+                        <span id="dlSimPctLabel" class="font-mono text-xs text-ink w-10 text-right tabular-nums">62%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Asymmetric 2-Column Split: Color Pipeline vs Reference Hardware -->
+            <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-7 rounded-xl spotlight-surface p-6 sm:p-7" data-spotlight>
+                    <h3 class="text-lg font-semibold text-ink">Color Pipeline, Tone-Mapping &amp; Ultra HDR Captures</h3>
+                    <div class="mt-4 divide-y divide-hairline text-sm">
+                        <div class="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                            <span class="font-mono text-xs text-accent shrink-0 sm:w-44">gpu-next + libplacebo</span>
+                            <p class="text-ink-secondary">Dynamically tone-maps HDR10, HDR10+, HLG, and Dolby Vision (Profiles 5 &amp; 8) to SDR without blown highlights. D3D11 flip presentation avoids tearing and drops Alt-Tab latency to 0ms.</p>
+                        </div>
+                        <div class="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                            <span class="font-mono text-xs text-accent shrink-0 sm:w-44">hdr_badge.lua</span>
+                            <p class="text-ink-secondary">Detects active video primaries and peaks to surface a concise top-right format indicator (<code>DV</code>, <code>HDR10+</code>, <code>HDR</code>, <code>HLG</code>, <code>SDR</code>) toggleable via <kbd>l</kbd>.</p>
+                        </div>
+                        <div class="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                            <span class="font-mono text-xs text-accent shrink-0 sm:w-44">screenshot_metadata</span>
+                            <p class="text-ink-secondary">Press <kbd>s</kbd>, <kbd>Shift</kbd>+<kbd>s</kbd>, or <kbd>Ctrl</kbd>+<kbd>s</kbd> to capture full-pipeline frames encoded in the background with ISO 21496-1 Ultra HDR Gain Maps and non-GPS camera EXIF (~95% smaller than raw PNGs).</p>
+                        </div>
+                        <div class="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
+                            <span class="font-mono text-xs text-accent shrink-0 sm:w-44">OSC &amp; Styling</span>
+                            <p class="text-ink-secondary">Non-clickable OSC title (<code>${filename/no-ext}</code> locally / <code>${media-title}</code> on streams), non-bleeding opaque chapter/time tooltip pills, and 25% hover targets on fullscreen window controls.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 rounded-xl bg-surface border border-hairline p-6 sm:p-7 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-semibold text-ink">Reference Benchmark System</h3>
+                        <p class="mt-1.5 text-sm text-ink-secondary">
+                            Verified at 0 dropped frames on 1080p SDR and 4K HDR streams; 60 GB+ dual-layer Blu-ray REMUX files stabilize cleanly after initial buffer fill.
+                        </p>
+                        <dl class="mt-5 divide-y divide-hairline text-sm">
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">Processor</dt>
+                                <dd class="font-mono text-xs text-ink text-right">Intel Core i5-10300H (4C/8T)</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">Dedicated GPU</dt>
+                                <dd class="font-mono text-xs text-ink text-right">GTX 1650 Ti 4GB GDDR6</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">Integrated GPU</dt>
+                                <dd class="font-mono text-xs text-ink text-right">Intel UHD Graphics 630</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">Memory &amp; I/O</dt>
+                                <dd class="font-mono text-xs text-ink text-right">16 GB DDR4 &bull; NVMe SSD</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">Audio Engine</dt>
+                                <dd class="font-mono text-xs text-ink text-right">WASAPI (90ms) + Night Mode EQ</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lua Script & Companion Ecosystem Index -->
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="rounded-xl spotlight-surface p-6 sm:p-7" data-spotlight>
+                    <h3 class="text-lg font-semibold text-ink">Lua Script Architecture</h3>
+                    <div class="mt-4 space-y-3 text-sm">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <code class="text-xs">pause_notify.lua</code> &amp; <code class="text-xs">resume_indicator.lua</code>
+                                <p class="mt-1 text-ink-secondary">Collision-avoidant top-left <code>Paused at HH:MM:SS</code> badge &amp; resume notices; hides automatically behind stats (<kbd>i</kbd>) or console (<kbd>`</kbd>).</p>
+                            </div>
+                        </div>
+                        <div class="pt-3 border-t border-hairline">
+                            <code class="text-xs">cycle_audio.lua</code> &amp; <code class="text-xs">sort_playlist.lua</code>
+                            <p class="mt-1 text-ink-secondary">30ms debounced track switching, smart subtitle toggle memory (<kbd>j</kbd>), and natural ascending episode sort (<code>E1</code> &rarr; <code>E2</code> &rarr; <code>E10</code>).</p>
+                        </div>
+                        <div class="pt-3 border-t border-hairline">
+                            <code class="text-xs">single_instance.lua</code> &amp; <code class="text-xs">auto_exit_eof.lua</code>
+                            <p class="mt-1 text-ink-secondary">Win32 FFI zero-CPU sleep enqueueing and 4s end-of-file auto-exit with 2s countdown (cancels on rewind or unpause).</p>
+                        </div>
+                        <div class="pt-3 border-t border-hairline">
+                            <code class="text-xs">cache_manager.lua</code> &amp; <code class="text-xs">open-file.lua</code>
+                            <p class="mt-1 text-ink-secondary">Isolates scratch caches in <code>%LOCALAPPDATA%\mpv\cache\</code> and provides full UTF-8 PowerShell WPF / Cocoa / Zenity pickers.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl spotlight-surface p-6 sm:p-7 flex flex-col justify-between" data-spotlight>
+                    <div>
+                        <h3 class="text-lg font-semibold text-ink">Desktop &amp; Browser Integrations</h3>
+                        <p class="mt-1.5 text-sm text-ink-secondary">
+                            First-party bridges built to launch streams and local playlists straight into mpv.
+                        </p>
+                        <div class="mt-4 space-y-2.5">
+                            <a href="extension.html"
+                               class="block p-3.5 rounded-lg bg-panel border border-hairline hover:border-accent/50 transition-colors">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-medium text-sm text-ink flex items-center gap-2">
+                                        <img src="assets/extension/icon128.png" alt="" class="w-4 h-4 rounded-xs">
+                                        Browser-Play-in-MPV (Manifest V3)
+                                    </span>
+                                    <span class="font-mono text-xs text-accent">Docs &rarr;</span>
+                                </div>
+                                <p class="mt-1 text-xs text-ink-secondary">YouTube watch/Shorts timestamp handoff, Stremio Web, Nuvio Web Enhanced, and Chrome/Brave/Edge context menu over stdin/stdout Native Messaging.</p>
+                            </a>
+
+                            <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Stremio-Play-in-MPV" target="_blank" rel="noopener"
+                               class="block p-3.5 rounded-lg bg-panel border border-hairline hover:border-hairline-strong transition-colors">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-medium text-sm text-ink">Stremio-Play-in-MPV Desktop Hook</span>
+                                    <span class="font-mono text-xs text-ink-muted">Win / macOS &rarr;</span>
+                                </div>
+                                <p class="mt-1 text-xs text-ink-secondary">Idempotent 1-click patch with timestamped backups adding "Play in MPV" alongside VLC in Stremio Desktop.</p>
+                            </a>
+
+                            <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Windows-Context-Menu" target="_blank" rel="noopener"
+                               class="block p-3.5 rounded-lg bg-panel border border-hairline hover:border-hairline-strong transition-colors">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="font-medium text-sm text-ink">Windows Context Menu &amp; Default Associations</span>
+                                    <span class="font-mono text-xs text-ink-muted">HKCU (No Admin) &rarr;</span>
+                                </div>
+                                <p class="mt-1 text-xs text-ink-secondary">Right-click folders, drives, or multi-selected videos to enqueue an ascending playlist; optional 81-format video default player installer preserves <code>.ts</code> TypeScript files.</p>
                             </a>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                    <div class="step-card">
-                        <div class="step-number">2</div>
-                        <div class="step-body">
-                            <h4 class="step-title">Navigate to mpv Roaming Folder</h4>
-                            <p class="step-desc">Press <kbd>Win</kbd> + <kbd>R</kbd>, paste the following path into the Run box, and press <kbd>Enter</kbd>:</p>
-                            <div class="code-block">
-                                <code id="winPath">%APPDATA%\mpv</code>
-                                <button class="btn-copy" onclick="copyCode('winPath', this)" aria-label="Copy path">
-                                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </button>
-                            </div>
-                            <span class="path-hint">Resolved path: <code>C:\Users\&lt;YourUsername&gt;\AppData\Roaming\mpv</code></span>
+    <!-- Visual Showcase Gallery -->
+    <section class="py-16 sm:py-24 border-b border-hairline" id="screenshots">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Interface &amp; Telemetry Gallery</h2>
+                    <p class="mt-2 text-sm sm:text-base text-ink-secondary">Click any frame to inspect full-resolution captures from Windows D3D11 / gpu-next sessions.</p>
+                </div>
+                <span class="font-mono text-xs text-ink-muted">9 captures &bull; ESC / &larr; / &rarr; in lightbox</span>
+            </div>
+
+            <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
+                         data-img="screenshots/download-circular-progress.jpg">
+                    <div class="relative aspect-video bg-black overflow-hidden">
+                        <img src="screenshots/download-circular-progress.jpg" alt="ModernZ download circular progress arc at 62 percent" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="gallery-title text-sm font-medium text-ink">Circular Stream Download Progress</h3>
+                        <p class="mt-1 text-xs text-ink-secondary">Opaque white clockwise ring, stream size tooltip, and non-clickable title over real 1080p stream.</p>
+                    </div>
+                </article>
+
+                <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
+                         data-img="screenshots/thumbfast-hover-preview-subtitles.jpg">
+                    <div class="relative aspect-video bg-black overflow-hidden">
+                        <img src="screenshots/thumbfast-hover-preview-subtitles.jpg" alt="Thumbfast hover preview with opaque chapter and time pills" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="gallery-title text-sm font-medium text-ink">Thumbfast Preview &amp; Opaque Pills</h3>
+                        <p class="mt-1 text-xs text-ink-secondary">Sub-100ms Win32 Named Pipe thumbnail generation with non-bleeding chapter and time pills.</p>
+                    </div>
+                </article>
+
+                <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
+                         data-img="screenshots/modernz-osc-pause-indicator.jpg">
+                    <div class="relative aspect-video bg-black overflow-hidden">
+                        <img src="screenshots/modernz-osc-pause-indicator.jpg" alt="ModernZ OSC, filename title, SDR badge, and Paused at notification" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="gallery-title text-sm font-medium text-ink">ModernZ OSC &amp; Pause Notification</h3>
+                        <p class="mt-1 text-xs text-ink-secondary">Top-left <code>Paused at</code> badge, <code>SDR</code> indicator, non-clickable filename title, and orange seekbar.</p>
+                    </div>
+                </article>
+
+                <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
+                         data-img="screenshots/stats-overlay-4k-hdr10plus.jpg">
+                    <div class="relative aspect-video bg-black overflow-hidden">
+                        <img src="screenshots/stats-overlay-4k-hdr10plus.jpg" alt="4K HDR10+ stats overlay displaying gpu-next and d3d11va metrics" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="gallery-title text-sm font-medium text-ink">4K HDR10+ Performance Overlay</h3>
+                        <p class="mt-1 text-xs text-ink-secondary">Hardware decode, frame timings, target brightness nits, and libplacebo tone-mapping telemetry.</p>
+                    </div>
+                </article>
+
+                <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
+                         data-img="screenshots/stats-overlay-1080p-sdr.jpg">
+                    <div class="relative aspect-video bg-black overflow-hidden">
+                        <img src="screenshots/stats-overlay-1080p-sdr.jpg" alt="1080p SDR stats overlay with zero dropped frames" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="gallery-title text-sm font-medium text-ink">1080p SDR Playback Telemetry</h3>
+                        <p class="mt-1 text-xs text-ink-secondary">WASAPI low-latency audio sync, 0 dropped frames, and cached chapter indexing.</p>
+                    </div>
+                </article>
+
+                <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
+                         data-img="screenshots/hdr10plus-badge-overlay.jpg">
+                    <div class="relative aspect-video bg-black overflow-hidden">
+                        <img src="screenshots/hdr10plus-badge-overlay.jpg" alt="Dynamic HDR10+ badge in top right corner" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="gallery-title text-sm font-medium text-ink">Dynamic HDR10+ Format Badge</h3>
+                        <p class="mt-1 text-xs text-ink-secondary">Auto-announces detected HDR10+, Dolby Vision, HLG, or SDR pipelines on load.</p>
+                    </div>
+                </article>
+
+                <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
+                         data-img="screenshots/playlist-menu-ascending-sort.jpg">
+                    <div class="relative aspect-video bg-black overflow-hidden">
+                        <img src="screenshots/playlist-menu-ascending-sort.jpg" alt="Interactive playlist selection menu sorted naturally" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="gallery-title text-sm font-medium text-ink">Natural Ascending Playlist Menu</h3>
+                        <p class="mt-1 text-xs text-ink-secondary">Alphanumeric ordering puts episodes cleanly in numerical sequence (EP1 &rarr; EP2 &rarr; EP10).</p>
+                    </div>
+                </article>
+
+                <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
+                         data-img="screenshots/interactive-console-stream-log.jpg">
+                    <div class="relative aspect-video bg-black overflow-hidden">
+                        <img src="screenshots/interactive-console-stream-log.jpg" alt="Interactive mpv console showing yt-dlp logs" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="gallery-title text-sm font-medium text-ink">Interactive Console &amp; yt-dlp Log</h3>
+                        <p class="mt-1 text-xs text-ink-secondary">Live diagnostic view (<kbd>`</kbd>) for inspecting format selectors and stream URL detection.</p>
+                    </div>
+                </article>
+
+                <article class="gallery-card zoomable-trigger group rounded-xl bg-surface border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer transition-colors"
+                         data-img="screenshots/native-file-picker-dialog.jpg">
+                    <div class="relative aspect-video bg-black overflow-hidden">
+                        <img src="screenshots/native-file-picker-dialog.jpg" alt="Native Windows File Picker Dialog supporting UTF-8" class="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" loading="lazy">
+                    </div>
+                    <div class="p-4">
+                        <h3 class="gallery-title text-sm font-medium text-ink">Native UTF-8 Windows Picker</h3>
+                        <p class="mt-1 text-xs text-ink-secondary">Clean <kbd>Ctrl</kbd>+<kbd>o</kbd> media picker supporting curly quotes, non-ASCII text, and Unicode filenames.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Installation Guide -->
+    <section class="py-16 sm:py-24 border-b border-hairline" id="installation">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Installation</h2>
+                    <p class="mt-2 text-sm sm:text-base text-ink-secondary">Pick your operating system. Config paths sync cleanly with zero external runtime servers.</p>
+                </div>
+
+                <!-- OS Selector Tabs -->
+                <div class="inline-flex p-1 rounded-lg bg-surface border border-hairline self-start" role="tablist" aria-label="Operating System">
+                    <button type="button" class="os-tab-btn active px-3.5 py-1.5 rounded-md text-sm font-medium bg-raised text-ink transition-colors" data-os="windows">Windows</button>
+                    <button type="button" class="os-tab-btn px-3.5 py-1.5 rounded-md text-sm font-medium text-ink-secondary hover:text-ink transition-colors" data-os="linux">Linux</button>
+                    <button type="button" class="os-tab-btn px-3.5 py-1.5 rounded-md text-sm font-medium text-ink-secondary hover:text-ink transition-colors" data-os="macos">macOS</button>
+                </div>
+            </div>
+
+            <!-- Windows Steps -->
+            <div class="os-content active mt-8 space-y-4" id="content-windows">
+                <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
+                    <div class="flex items-center justify-between gap-4">
+                        <h3 class="text-base font-semibold text-ink">1. Install mpv &amp; yt-dlp</h3>
+                        <span class="font-mono text-xs text-ink-muted">PowerShell / zhongfly</span>
+                    </div>
+                    <p class="mt-2 text-sm text-ink-secondary">
+                        Install via <code>winget</code> or extract <a href="https://github.com/zhongfly/mpv-winbuild/releases" target="_blank" rel="noopener" class="text-accent hover:underline">zhongfly mpv-winbuild</a> (recommended <code>x86_64-v3</code> with <code>gpu-next</code> and <code>libplacebo</code>) into <code>C:\Program Files\mpv\</code>:
+                    </p>
+                    <div class="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
+                            <code id="wingetMpv" class="truncate text-ink">winget install --id shinchiro.mpv</code>
+                            <button type="button" class="btn-copy p-1.5 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('wingetMpv', this)" aria-label="Copy winget mpv command">
+                                <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
+                            <code id="wingetYtdlp" class="truncate text-ink">winget install --id yt-dlp.yt-dlp</code>
+                            <button type="button" class="btn-copy p-1.5 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('wingetYtdlp', this)" aria-label="Copy winget yt-dlp command">
+                                <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                            </button>
                         </div>
                     </div>
+                </div>
 
-                    <div class="step-card">
-                        <div class="step-number">3</div>
-                        <div class="step-body">
-                            <h4 class="step-title">Paste Configuration Files</h4>
-                            <p class="step-desc">Copy all configuration folders and files directly into that folder.</p>
-                            <div class="structure-preview">
-                                <pre>C:\Users\&lt;YourUsername&gt;\AppData\Roaming\mpv\
+                <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
+                    <h3 class="text-base font-semibold text-ink">2. Deploy &amp; Sync into %APPDATA%\mpv</h3>
+                    <p class="mt-2 text-sm text-ink-secondary">
+                        Download the <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip" class="text-accent hover:underline" download>latest ZIP</a> (or clone the repo) and run <code>Fetch_And_Update_Biraj_MPV_Config_From_Latest_GitHub_Commit.bat</code> for automatic backup + sync, or copy into:
+                    </p>
+                    <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm max-w-md">
+                        <code id="winPath" class="text-ink">%APPDATA%\mpv</code>
+                        <button type="button" class="btn-copy p-1.5 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('winPath', this)" aria-label="Copy AppData path">
+                            <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+                    </div>
+                    <details class="mt-4 group">
+                        <summary class="text-xs font-mono text-ink-secondary hover:text-ink cursor-pointer select-none">Inspect complete %APPDATA%\mpv directory structure</summary>
+                        <pre class="mt-3 p-4 rounded-lg bg-canvas border border-hairline font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed">%APPDATA%\mpv\
 ├── mpv.conf
 ├── input.conf
 ├── menu.conf
 ├── yt-dlp.conf
-├── fonts\
-│   └── modernz-icons.ttf
+├── yt-cookies.txt
+├── fonts\modernz-icons.ttf
+├── utils\process_capture.py
 ├── scripts\
 │   ├── auto_exit_eof.lua
 │   ├── cache_manager.lua
 │   ├── cycle_audio.lua
+│   ├── download_manager.lua
 │   ├── hdr_badge.lua
 │   ├── modernz.lua
 │   ├── open-file.lua
 │   ├── pause_indicator_lite.lua
 │   ├── pause_notify.lua
 │   ├── resume_indicator.lua
+│   ├── screenshot_metadata.lua
 │   ├── select.lua
 │   ├── single_instance.lua
 │   ├── sort_playlist.lua
@@ -708,324 +615,240 @@
     ├── pause_indicator_lite.conf
     ├── pause_notify.conf
     ├── resume_indicator.conf
+    ├── screenshot_metadata.conf
     └── thumbfast.conf</pre>
-                            </div>
-                        </div>
-                    </div>
-
+                    </details>
                 </div>
 
-                <!-- Linux Installation Instructions -->
-                <div class="os-content" id="content-linux">
-                    <div class="step-card">
-                        <div class="step-number">1</div>
-                        <div class="step-body">
-                            <h4 class="step-title">Clone to Config Directory</h4>
-                            <p class="step-desc">Run the following command in your terminal to clone the configuration directly into your mpv config folder:</p>
-                            <div class="code-block">
-                                <code id="linuxCmd">git clone https://github.com/Biraj2004/biraj-mpv-conf.git ~/.config/mpv</code>
-                                <button class="btn-copy" onclick="copyCode('linuxCmd', this)" aria-label="Copy command">
-                                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="step-card">
-                        <div class="step-number">2</div>
-                        <div class="step-body">
-                            <h4 class="step-title">Built-In Native Linux Integration</h4>
-                            <p class="step-desc">Features native PipeWire &amp; PulseAudio sound (<code>ao=pipewire,pulse</code>), GTK/KDE file picker dialogs via Zenity or KDialog (<kbd>Ctrl</kbd>+<kbd>O</kbd>), auto-safe VAAPI/NVDEC hardware decoding, and in-memory POSIX Unix domain sockets for Thumbfast.</p>
-                        </div>
+                <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
+                    <h3 class="text-base font-semibold text-ink">3. Optional Desktop Integrations</h3>
+                    <p class="mt-2 text-sm text-ink-secondary">
+                        Run <code>Win_Set_MPV_As_Default_Video_Player.bat</code> for 81 video associations (preserves <code>.ts</code> code files), <code>Windows-Context-Menu/Setup_Play_with_MPV_Context_Menu.bat</code> for right-click folder playlist queuing, or follow the <a href="extension.html" class="text-accent hover:underline">Browser Extension guide</a>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Linux Steps -->
+            <div class="os-content mt-8 space-y-4" id="content-linux">
+                <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
+                    <h3 class="text-base font-semibold text-ink">Clone directly to ~/.config/mpv</h3>
+                    <p class="mt-2 text-sm text-ink-secondary">
+                        Includes native PipeWire/PulseAudio output (<code>ao=pipewire,pulse</code>), Zenity/KDialog file pickers (<kbd>Ctrl</kbd>+<kbd>o</kbd>), VAAPI/NVDEC decode, and POSIX Unix sockets for <code>thumbfast</code> and <code>download_manager</code>.
+                    </p>
+                    <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
+                        <code id="linuxCmd" class="overflow-x-auto text-ink">git clone https://github.com/Biraj2004/biraj-mpv-conf.git ~/.config/mpv</code>
+                        <button type="button" class="btn-copy p-1.5 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('linuxCmd', this)" aria-label="Copy Linux git clone command">
+                            <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
                     </div>
                 </div>
+            </div>
 
-                <!-- macOS Installation Instructions -->
-                <div class="os-content" id="content-macos">
-                    <div class="step-card">
-                        <div class="step-number">1</div>
-                        <div class="step-body">
-                            <h4 class="step-title">Clone to User Directory</h4>
-                            <p class="step-desc">Open Terminal and clone the repository directly into your user config folder:</p>
-                            <div class="code-block">
-                                <code id="macCmd">git clone https://github.com/Biraj2004/biraj-mpv-conf.git ~/.config/mpv</code>
-                                <button class="btn-copy" onclick="copyCode('macCmd', this)" aria-label="Copy command">
-                                    <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                    <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="step-card">
-                        <div class="step-number">2</div>
-                        <div class="step-body">
-                            <h4 class="step-title">Built-In Native macOS Integration</h4>
-                            <p class="step-desc">Features native Apple CoreAudio driver (<code>ao=coreaudio</code>), zero-dependency Cocoa file picker dialogs via built-in AppleScript (<kbd>Ctrl</kbd>+<kbd>O</kbd>), VideoToolbox hardware acceleration, and in-memory Unix domain sockets for Thumbfast.</p>
-                        </div>
+            <!-- macOS Steps -->
+            <div class="os-content mt-8 space-y-4" id="content-macos">
+                <div class="rounded-xl bg-surface border border-hairline p-5 sm:p-6">
+                    <h3 class="text-base font-semibold text-ink">Clone directly to ~/.config/mpv</h3>
+                    <p class="mt-2 text-sm text-ink-secondary">
+                        Configured with Apple CoreAudio (<code>ao=coreaudio</code>), Cocoa file pickers via AppleScript (<kbd>Ctrl</kbd>+<kbd>o</kbd>), VideoToolbox hardware decode, and POSIX Unix sockets.
+                    </p>
+                    <div class="mt-3 flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg bg-canvas border border-hairline font-mono text-xs sm:text-sm">
+                        <code id="macCmd" class="overflow-x-auto text-ink">git clone https://github.com/Biraj2004/biraj-mpv-conf.git ~/.config/mpv</code>
+                        <button type="button" class="btn-copy p-1.5 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('macCmd', this)" aria-label="Copy macOS git clone command">
+                            <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Interactive Shortcuts Cheat Sheet -->
-    <section class="section shortcuts-section" id="shortcuts">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">Quick Reference</div>
-                <h2 class="section-title">Keyboard & Mouse Controls</h2>
-                <p class="section-subtitle">Search or filter through all essential playback shortcuts. <em>Note: Uppercase shortcuts (like <kbd>N</kbd>, <kbd>A</kbd>, <kbd>K</kbd>) indicate holding <kbd>Shift</kbd> + key.</em></p>
+    <!-- Interactive Shortcuts Explorer -->
+    <section class="py-16 sm:py-24 border-b border-hairline" id="shortcuts">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Keyboard &amp; Mouse Shortcuts</h2>
+                    <p class="mt-2 text-sm sm:text-base text-ink-secondary">
+                        Filter all playback, audio, subtitle, streaming, and capture controls. Uppercase keys denote <kbd>Shift</kbd> + key.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                    <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/biraj-mpv-key-binding.pdf" target="_blank" rel="noopener"
+                       class="px-3 py-1.5 rounded-lg bg-surface border border-hairline hover:border-hairline-strong text-xs font-medium text-ink">
+                        1-Page Cheatsheet PDF &nearr;
+                    </a>
+                    <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/biraj-mpv-guide.pdf" target="_blank" rel="noopener"
+                       class="px-3 py-1.5 rounded-lg bg-surface border border-hairline hover:border-hairline-strong text-xs font-medium text-ink">
+                        Complete Manual PDF &nearr;
+                    </a>
+                </div>
             </div>
 
-            <!-- Search & Filter Controls -->
-            <div class="shortcuts-search-wrapper">
-                <div class="search-input-box">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <!-- Search & Category Filters -->
+            <div class="mt-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="relative w-full md:max-w-sm">
+                    <svg class="w-4 h-4 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <circle cx="11" cy="11" r="8"></circle>
                         <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                     </svg>
-                    <input type="text" id="shortcutSearch" placeholder="Filter shortcuts (e.g. sort, subtitle, quality, mute, stats)..." aria-label="Filter shortcuts">
+                    <input type="text" id="shortcutSearch" placeholder="Search shortcuts (e.g. subtitle, download, stats)"
+                           aria-label="Search shortcuts"
+                           class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface border border-hairline text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:border-accent">
                 </div>
-                <div class="shortcuts-filter-pills" id="shortcutFilterPills">
-                    <button class="filter-pill active" data-category="all">All</button>
-                    <button class="filter-pill" data-category="playback">Playback</button>
-                    <button class="filter-pill" data-category="playlist">Playlist</button>
-                    <button class="filter-pill" data-category="audio">Audio</button>
-                    <button class="filter-pill" data-category="subtitles">Subtitles</button>
-                    <button class="filter-pill" data-category="video">Video & Stream</button>
-                    <button class="filter-pill" data-category="window">Window & UI</button>
+
+                <div class="flex flex-wrap items-center gap-1.5" id="shortcutFilterPills">
+                    <button type="button" class="filter-pill active px-3 py-1.5 rounded-md text-xs font-medium bg-accent text-canvas transition-colors" data-category="all">All</button>
+                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="playback">Playback</button>
+                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="playlist">Playlist</button>
+                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="audio">Audio</button>
+                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="subtitles">Subtitles</button>
+                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="video">Video &amp; Stream</button>
+                    <button type="button" class="filter-pill px-3 py-1.5 rounded-md text-xs font-medium bg-surface border border-hairline text-ink-secondary hover:text-ink transition-colors" data-category="window">Window &amp; UI</button>
                 </div>
             </div>
 
-            <!-- Shortcuts Table -->
-            <div class="table-container">
-                <table class="shortcuts-table" id="shortcutsTable">
-                    <colgroup>
-                        <col class="col-key">
-                        <col class="col-desc">
-                        <col class="col-cat">
-                    </colgroup>
-                    <thead>
-                        <tr>
-                            <th>Shortcut Key</th>
-                            <th>Action & Description</th>
-                            <th>Category</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <!-- Playback -->
-                        <tr data-cat="playback">
-                            <td><kbd>Space</kbd></td>
-                            <td>Toggle Play / Pause</td>
-                            <td><span class="badge-cat">Playback</span></td>
-                        </tr>
-                        <tr data-cat="playback">
-                            <td><kbd>Left Click</kbd> / <kbd>Right Click</kbd> <small class="text-muted">(Speed Button)</small></td>
-                            <td><strong>Granular Playback Speed</strong>: Left-click (or Scroll Up) increases speed gradually by +0.25&times; (up to 5.0&times; max); Right-click immediately resets speed to 1.0&times; (Scroll Down decreases by &minus;0.25&times;)</td>
-                            <td><span class="badge-cat">Playback</span></td>
-                        </tr>
-                        <tr data-cat="playback">
-                            <td><kbd>&rarr;</kbd> / <kbd>&larr;</kbd></td>
-                            <td>Seek forward / backward 6 seconds (exact with OSD bar, unified with ModernZ &lt;10 / 10&gt; buttons)</td>
-                            <td><span class="badge-cat">Playback</span></td>
-                        </tr>
-                        <tr data-cat="playback">
-                            <td><kbd>Media Fwd</kbd> / <kbd>Media Rew</kbd></td>
-                            <td>Seek forward / backward 15 seconds (exact)</td>
-                            <td><span class="badge-cat">Playback</span></td>
-                        </tr>
-                        <tr data-cat="playback">
-                            <td><kbd>Home</kbd></td>
-                            <td>Seek to beginning of media (0s)</td>
-                            <td><span class="badge-cat">Playback</span></td>
-                        </tr>
-                        <tr data-cat="playback">
-                            <td><kbd>.</kbd> / <kbd>,</kbd></td>
-                            <td>Frame-step forward / backward</td>
-                            <td><span class="badge-cat">Playback</span></td>
-                        </tr>
-                        <tr data-cat="playback">
-                            <td><kbd>n</kbd> / <kbd>p</kbd></td>
-                            <td>Next / Previous playlist item</td>
-                            <td><span class="badge-cat">Playback</span></td>
-                        </tr>
-                        <tr data-cat="playback">
-                            <td><kbd>k</kbd></td>
-                            <td><strong>Open interactive playlist selection menu</strong></td>
-                            <td><span class="badge-cat">Playlist</span></td>
-                        </tr>
-                        <tr data-cat="playback">
-                            <td><kbd>Shift</kbd> + <kbd>k</kbd> <small class="text-muted">(or <kbd>K</kbd>)</small></td>
-                            <td>Sort active playlist in natural alphanumeric ascending order (with OSD feedback)</td>
-                            <td><span class="badge-cat">Playlist</span></td>
-                        </tr>
-                        <tr data-cat="playback">
-                            <td><kbd>q</kbd></td>
-                            <td>Quit mpv (remembers watch history & playback position)</td>
-                            <td><span class="badge-cat">Playback</span></td>
-                        </tr>
-
-                        <!-- Audio -->
-                        <tr data-cat="audio">
-                            <td><kbd>b</kbd> / <kbd>Shift</kbd> + <kbd>b</kbd> <small class="text-muted">(or <kbd>B</kbd>)</small></td>
-                            <td>Cycle audio tracks forward / backward <em>(VLC & MPV standard, zero-lag debounced)</em></td>
-                            <td><span class="badge-cat">Audio</span></td>
-                        </tr>
-                        <tr data-cat="audio">
-                            <td><kbd>y</kbd> / <kbd>Shift</kbd> + <kbd>n</kbd> <small class="text-muted">(or <kbd>N</kbd>)</small></td>
-                            <td><strong>Toggle Night Mode Dialogue Clarity & Normalization</strong> (<code>highpass</code> + <code>equalizer</code> + <code>dynaudnorm</code>)</td>
-                            <td><span class="badge-cat">Audio</span></td>
-                        </tr>
-                        <tr data-cat="audio">
-                            <td><kbd>Ctrl</kbd> + <kbd>[</kbd> / <kbd>Ctrl</kbd> + <kbd>]</kbd></td>
-                            <td>Adjust Audio delay (&minus;100ms / +100ms)</td>
-                            <td><span class="badge-cat">Audio</span></td>
-                        </tr>
-                        <tr data-cat="audio">
-                            <td><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> <small class="text-muted">(or Scroll Wheel)</small></td>
-                            <td>Volume up / down (&plusmn;5%)</td>
-                            <td><span class="badge-cat">Audio</span></td>
-                        </tr>
-                        <tr data-cat="audio">
-                            <td><kbd>m</kbd></td>
-                            <td>Toggle Mute on / off</td>
-                            <td><span class="badge-cat">Audio</span></td>
-                        </tr>
-                        <tr data-cat="audio">
-                            <td><kbd>Ctrl</kbd> + <kbd>a</kbd></td>
-                            <td>Open Native File Dialog to add secondary Audio track</td>
-                            <td><span class="badge-cat">Audio</span></td>
-                        </tr>
-
-                        <!-- Subtitles -->
-                        <tr data-cat="subtitles">
-                            <td><kbd>j</kbd> / <kbd>J</kbd></td>
-                            <td>Toggle Subtitles on / off <em>(intelligent memory of last track, auto-detects English on first enable, zero-lag)</em></td>
-                            <td><span class="badge-cat">Subtitles</span></td>
-                        </tr>
-                        <tr data-cat="subtitles">
-                            <td><kbd>v</kbd> / <kbd>Shift</kbd> + <kbd>v</kbd> <small class="text-muted">(or <kbd>V</kbd>)</small></td>
-                            <td>Cycle subtitle tracks forward / backward <em>(VLC-style, includes Off/None, zero-lag debounced)</em></td>
-                            <td><span class="badge-cat">Subtitles</span></td>
-                        </tr>
-                        <tr data-cat="subtitles">
-                            <td><kbd>z</kbd> / <kbd>Shift</kbd> + <kbd>z</kbd> <small class="text-muted">(or <kbd>Z</kbd>)</small></td>
-                            <td>Adjust Subtitle delay (&minus;100ms / +100ms)</td>
-                            <td><span class="badge-cat">Subtitles</span></td>
-                        </tr>
-                        <tr data-cat="subtitles">
-                            <td><kbd>r</kbd></td>
-                            <td>Raise subtitle position up (<code>sub-pos -1</code>)</td>
-                            <td><span class="badge-cat">Subtitles</span></td>
-                        </tr>
-                        <tr data-cat="subtitles">
-                            <td><kbd>t</kbd></td>
-                            <td>Move subtitle position down (<code>sub-pos +1</code>)</td>
-                            <td><span class="badge-cat">Subtitles</span></td>
-                        </tr>
-                        <tr data-cat="subtitles">
-                            <td><kbd>Alt</kbd> + <kbd>s</kbd></td>
-                            <td>Open Native File Dialog to attach Subtitle track</td>
-                            <td><span class="badge-cat">Subtitles</span></td>
-                        </tr>
-
-                        <!-- Video & Streaming -->
-                        <tr data-cat="video">
-                            <td><kbd>Ctrl</kbd> + <kbd>y</kbd></td>
-                            <td><strong>Cycle Stream Quality</strong> (720p &rarr; 1080p &rarr; 1440p &rarr; Best, dynamically resumes from current second)</td>
-                            <td><span class="badge-cat">Streaming</span></td>
-                        </tr>
-                        <tr data-cat="video">
-                            <td><kbd>l</kbd></td>
-                            <td><strong>Toggle Dynamic HDR / DV Format Badge</strong></td>
-                            <td><span class="badge-cat">Video</span></td>
-                        </tr>
-                        <tr data-cat="video">
-                            <td><kbd>g</kbd></td>
-                            <td><strong>Toggle Debanding filter on/off (with OSD status)</strong></td>
-                            <td><span class="badge-cat">Video</span></td>
-                        </tr>
-                        <tr data-cat="video">
-                            <td><kbd>Shift</kbd> + <kbd>a</kbd> <small class="text-muted">(or <kbd>A</kbd>)</small></td>
-                            <td><strong>Cycle Video Aspect Ratio override</strong> (16:9 &rarr; 4:3 &rarr; 2.35:1 &rarr; Original)</td>
-                            <td><span class="badge-cat">Video</span></td>
-                        </tr>
-                        <tr data-cat="video">
-                            <td><kbd>i</kbd></td>
-                            <td>Toggle Real-Time Performance & Dropped Frame Statistics</td>
-                            <td><span class="badge-cat">Video</span></td>
-                        </tr>
-                        <tr data-cat="video">
-                            <td><kbd>s</kbd></td>
-                            <td><strong>Capture Video Frame (with Subtitles)</strong> &mdash; Universal Ultra HDR / ISO 21496-1 direct stream capture (distinct from desktop PrtScr) with automated background gain map &amp; camera EXIF metadata injection (GPS excluded for privacy, saved to <code>~/Pictures/MPV-Screenshots/</code>)</td>
-                            <td><span class="badge-cat">Video</span></td>
-                        </tr>
-                        <tr data-cat="video">
-                            <td><kbd>Shift</kbd> + <kbd>s</kbd> <small class="text-muted">(or <kbd>S</kbd>)</small></td>
-                            <td><strong>Capture Clean Video Frame (without Subtitles)</strong> &mdash; Direct decoded video stream capture for wallpapers, cinematography stills, and photography</td>
-                            <td><span class="badge-cat">Video</span></td>
-                        </tr>
-                        <tr data-cat="video">
-                            <td><kbd>Ctrl</kbd> + <kbd>s</kbd></td>
-                            <td><strong>Capture Frame with Window &amp; OSD UI</strong> &mdash; Direct frame capture including ModernZ OSC player controls, seekbar, and format badge overlay</td>
-                            <td><span class="badge-cat">Video</span></td>
-                        </tr>
-
-                        <!-- Window & Dialogs -->
-                        <tr data-cat="window">
-                            <td><kbd>f</kbd> / <kbd>Double Click</kbd></td>
-                            <td>Toggle Fullscreen</td>
-                            <td><span class="badge-cat">Window</span></td>
-                        </tr>
-                        <tr data-cat="window">
-                            <td><kbd>Esc</kbd></td>
-                            <td>Exit Fullscreen</td>
-                            <td><span class="badge-cat">Window</span></td>
-                        </tr>
-                        <tr data-cat="window">
-                            <td><kbd>Tab</kbd></td>
-                            <td>Toggle ModernZ OSC visibility</td>
-                            <td><span class="badge-cat">Window</span></td>
-                        </tr>
-                        <tr data-cat="window">
-                            <td><kbd>Right Click</kbd> / <kbd>g</kbd> <kbd>m</kbd></td>
-                            <td>Open Rich Context Menu</td>
-                            <td><span class="badge-cat">Window</span></td>
-                        </tr>
-                        <tr data-cat="window">
-                            <td><kbd>Alt</kbd> + <kbd>p</kbd> / <kbd>F9</kbd></td>
-                            <td>Open Profile Selector interactive menu</td>
-                            <td><span class="badge-cat">Window</span></td>
-                        </tr>
-                        <tr data-cat="window">
-                            <td><kbd>Ctrl</kbd> + <kbd>o</kbd></td>
-                            <td>Open Native Windows Media Picker (with natural ascending sort)</td>
-                            <td><span class="badge-cat">Window</span></td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="mt-5 rounded-xl bg-surface border border-hairline overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse text-sm" id="shortcutsTable">
+                        <thead>
+                            <tr class="bg-panel border-b border-hairline text-xs font-medium text-ink-secondary">
+                                <th class="py-3 px-4 w-56">Shortcut</th>
+                                <th class="py-3 px-4">Action</th>
+                                <th class="py-3 px-4 w-36 text-right">Group</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-hairline">
+                            <tr data-cat="playback" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>Space</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Toggle Play / Pause</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                            </tr>
+                            <tr data-cat="playback" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>Left Click</kbd> / <kbd>Right Click</kbd> <span class="text-xs text-ink-muted">(Speed)</span></td>
+                                <td class="py-3 px-4 text-ink-secondary">Increase speed +0.25&times; up to 5.0&times; on left-click / wheel up; instant 1.0&times; reset on right-click</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                            </tr>
+                            <tr data-cat="playback" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>&rarr;</kbd> / <kbd>&larr;</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Seek forward / backward 6 seconds (exact, aligned with OSC skip buttons)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                            </tr>
+                            <tr data-cat="playback" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>Media Fwd</kbd> / <kbd>Rew</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Seek forward / backward 15 seconds (exact)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                            </tr>
+                            <tr data-cat="playback" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>Home</kbd> &bull; <kbd>.</kbd> / <kbd>,</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Jump to 0:00 (<kbd>Home</kbd>), or single frame-step forward / backward (<kbd>.</kbd> / <kbd>,</kbd>)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                            </tr>
+                            <tr data-cat="playback" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>q</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Quit <code>mpv</code> (saves watch history; cleanly cancels active downloads)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playback</td>
+                            </tr>
+                            <tr data-cat="playlist" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>k</kbd> / <kbd>Shift</kbd>+<kbd>k</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Open interactive playlist menu (<kbd>k</kbd>); sort active playlist naturally (<kbd>K</kbd>)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playlist</td>
+                            </tr>
+                            <tr data-cat="playlist" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>n</kbd> / <kbd>p</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Next / Previous playlist item</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Playlist</td>
+                            </tr>
+                            <tr data-cat="audio" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>b</kbd> / <kbd>Shift</kbd>+<kbd>b</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Cycle audio tracks forward / backward (30ms anti-spam debounced)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Audio</td>
+                            </tr>
+                            <tr data-cat="audio" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>y</kbd> / <kbd>Shift</kbd>+<kbd>n</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Toggle Night Mode Audio Clarity (<code>highpass</code> + vocal EQ + <code>dynaudnorm</code>)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Audio</td>
+                            </tr>
+                            <tr data-cat="audio" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>&uarr;</kbd> / <kbd>&darr;</kbd> &bull; <kbd>m</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Volume &plusmn;5% (<kbd>&uarr;</kbd>/<kbd>&darr;</kbd> or mouse wheel) and Mute (<kbd>m</kbd>)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Audio</td>
+                            </tr>
+                            <tr data-cat="audio" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>Ctrl</kbd>+<kbd>[</kbd> / <kbd>]</kbd> &bull; <kbd>Ctrl</kbd>+<kbd>a</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Audio delay &plusmn;100ms; attach external audio track via native dialog (<kbd>Ctrl</kbd>+<kbd>a</kbd>)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Audio</td>
+                            </tr>
+                            <tr data-cat="subtitles" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>j</kbd> / <kbd>v</kbd> / <kbd>Shift</kbd>+<kbd>v</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Smart subtitle toggle (<kbd>j</kbd>) with English fallback, or cycle tracks (<kbd>v</kbd>/<kbd>V</kbd>)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Subtitles</td>
+                            </tr>
+                            <tr data-cat="subtitles" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>z</kbd> / <kbd>Z</kbd> &bull; <kbd>r</kbd> / <kbd>t</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Subtitle delay &plusmn;100ms (<kbd>z</kbd>/<kbd>Z</kbd>); shift vertical position (<kbd>r</kbd>/<kbd>t</kbd>)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Subtitles</td>
+                            </tr>
+                            <tr data-cat="subtitles" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>Alt</kbd>+<kbd>s</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Open native file dialog to attach external subtitle file</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Subtitles</td>
+                            </tr>
+                            <tr data-cat="video" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>Ctrl</kbd>+<kbd>y</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Cycle online stream quality (720p &rarr; 1080p &rarr; 1440p &rarr; Best) resuming at exact second</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Video</td>
+                            </tr>
+                            <tr data-cat="video" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>s</kbd> / <kbd>Shift</kbd>+<kbd>s</kbd> / <kbd>Ctrl</kbd>+<kbd>s</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Direct Ultra HDR JPEG capture: with subs (<kbd>s</kbd>), clean frame (<kbd>S</kbd>), or full UI (<kbd>Ctrl</kbd>+<kbd>s</kbd>)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Video</td>
+                            </tr>
+                            <tr data-cat="video" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>i</kbd> &bull; <kbd>l</kbd> &bull; <kbd>g</kbd> &bull; <kbd>A</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Playback stats (<kbd>i</kbd>), HDR badge (<kbd>l</kbd>), deband (<kbd>g</kbd>), cycle aspect ratio (<kbd>Shift</kbd>+<kbd>a</kbd>)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Video</td>
+                            </tr>
+                            <tr data-cat="window" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>f</kbd> / <kbd>Double Click</kbd> &bull; <kbd>Esc</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Toggle Fullscreen (<kbd>f</kbd> / double-click); exit fullscreen (<kbd>Esc</kbd>)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Window</td>
+                            </tr>
+                            <tr data-cat="window" class="hover:bg-panel/60">
+                                <td class="py-3 px-4"><kbd>Tab</kbd> &bull; <kbd>Right Click</kbd> &bull; <kbd>Ctrl</kbd>+<kbd>o</kbd></td>
+                                <td class="py-3 px-4 text-ink-secondary">Toggle OSC (<kbd>Tab</kbd>), context menu (<kbd>Right Click</kbd>), or UTF-8 media picker (<kbd>Ctrl</kbd>+<kbd>o</kbd>)</td>
+                                <td class="py-3 px-4 text-right font-mono text-xs text-ink-muted">Window</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="shortcutsEmptyState" class="hidden py-10 px-4 text-center text-sm text-ink-secondary">
+                    No shortcuts match your current filter. Clear the search box or switch category to view all controls.
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Configuration Highlights Code View -->
-    <section class="section config-section" id="config">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">Core Specifications</div>
-                <h2 class="section-title">Configuration Breakdown</h2>
-                <p class="section-subtitle">Key parameters configured across <code>mpv.conf</code> and <code>yt-dlp.conf</code>.</p>
+    <!-- Core Config Highlights & Attributions -->
+    <section class="py-16 sm:py-24 border-b border-hairline" id="config">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Configuration Snippets</h2>
+                    <p class="mt-2 text-sm sm:text-base text-ink-secondary">Core directives from <code>mpv.conf</code> and <code>yt-dlp.conf</code>.</p>
+                </div>
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/mpv.conf" target="_blank" rel="noopener"
+                   class="text-sm font-medium text-accent hover:underline self-start">View Full mpv.conf &nearr;</a>
             </div>
 
-            <div class="code-showcase-grid">
-                <!-- Video & Cache Card -->
-                <div class="code-card">
-                    <div class="code-card-header">
-                        <span class="code-card-title">Video Pipeline &amp; HDR</span>
-                        <span class="code-card-file">mpv.conf</span>
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-5">
+                <div class="rounded-xl bg-surface border border-hairline overflow-hidden">
+                    <div class="px-4 py-2.5 bg-panel border-b border-hairline flex items-center justify-between text-xs font-mono">
+                        <span class="text-ink">Video &amp; HDR Tone-Mapping</span>
+                        <span class="text-ink-muted">mpv.conf</span>
                     </div>
-                    <pre><code>### GPU-Next Video Pipeline
-vo=gpu-next
+                    <pre class="p-4 font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed"><code>vo=gpu-next
 gpu-context=auto
 hwdec=auto-safe
 video-sync=audio
@@ -1033,7 +856,6 @@ temporal-dither=yes
 sigmoid-upscaling=yes
 correct-downscaling=yes
 
-### Dynamic HDR10 &amp; Tone-Mapping
 target-colorspace-hint=auto
 target-contrast=auto
 tone-mapping=auto
@@ -1041,19 +863,16 @@ hdr-compute-peak=auto
 gamut-mapping-mode=auto</code></pre>
                 </div>
 
-                <!-- Audio & Memory Cache Card -->
-                <div class="code-card">
-                    <div class="code-card-header">
-                        <span class="code-card-title">Audio &amp; RAM Cache</span>
-                        <span class="code-card-file">mpv.conf</span>
+                <div class="rounded-xl bg-surface border border-hairline overflow-hidden">
+                    <div class="px-4 py-2.5 bg-panel border-b border-hairline flex items-center justify-between text-xs font-mono">
+                        <span class="text-ink">Zero-Wear RAM Cache &amp; Audio</span>
+                        <span class="text-ink-muted">mpv.conf</span>
                     </div>
-                    <pre><code>### Low-Latency Audio Lock
-ao=wasapi,coreaudio,pipewire,pulse,
+                    <pre class="p-4 font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed"><code>ao=wasapi,coreaudio,pipewire,pulse,
 audio-buffer=0.09
 audio-stream-silence=yes
 audio-pitch-correction=yes
 
-### Zero-Wear RAM Cache
 cache=auto
 cache-on-disk=no
 demuxer-max-bytes=250MiB
@@ -1062,21 +881,18 @@ demuxer-seekable-cache=yes
 save-position-on-quit=yes</code></pre>
                 </div>
 
-                <!-- Subtitles & Streaming Card -->
-                <div class="code-card">
-                    <div class="code-card-header">
-                        <span class="code-card-title">Subtitles &amp; Streaming</span>
-                        <span class="code-card-file">mpv / yt-dlp</span>
+                <div class="rounded-xl bg-surface border border-hairline overflow-hidden">
+                    <div class="px-4 py-2.5 bg-panel border-b border-hairline flex items-center justify-between text-xs font-mono">
+                        <span class="text-ink">Subtitles &amp; Stream Extraction</span>
+                        <span class="text-ink-muted">mpv / yt-dlp.conf</span>
                     </div>
-                    <pre><code>### Clean Subtitle Rendering
-sub-font="Segoe UI"
+                    <pre class="p-4 font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed"><code>sub-font="Segoe UI"
 sub-font-size=50
 sub-border-size=1.8
 sub-auto=fuzzy
 embeddedfonts=yes
 blend-subtitles=no
 
-### Network Acceleration
 --concurrent-fragments 4
 --retries 10
 --sub-langs all,-live_chat
@@ -1084,147 +900,87 @@ blend-subtitles=no
 --embed-chapters</code></pre>
                 </div>
             </div>
-
-            <div style="display: flex; justify-content: center; margin-top: 1.5rem;">
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/mpv.conf" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                    <span>View Complete mpv.conf on GitHub</span>
-                </a>
-            </div>
-
-            <!-- Reference Benchmark Hardware Card -->
-            <div class="benchmark-card">
-                <div class="benchmark-header">
-                    <div class="section-tag">Test Environment</div>
-                    <h3 class="benchmark-title">Reference Test Hardware</h3>
-                    <p class="benchmark-subtitle">All shader pipelines, tone-mapping curves, and real-time playback profiles were verified on this reference configuration:</p>
-                </div>
-                <div class="benchmark-grid">
-                    <div class="benchmark-item">
-                        <span class="benchmark-label">Processor (CPU)</span>
-                        <span class="benchmark-val">Intel Core i5-10300H (4C / 8T, up to 4.5GHz)</span>
-                    </div>
-                    <div class="benchmark-item">
-                        <span class="benchmark-label">Dedicated GPU</span>
-                        <span class="benchmark-val">NVIDIA GeForce GTX 1650 Ti (4GB GDDR6 VRAM)</span>
-                    </div>
-                    <div class="benchmark-item">
-                        <span class="benchmark-label">Integrated GPU</span>
-                        <span class="benchmark-val">Intel UHD Graphics 630</span>
-                    </div>
-                    <div class="benchmark-item">
-                        <span class="benchmark-label">RAM &amp; Storage</span>
-                        <span class="benchmark-val">16 GB DDR4 &bull; High-Speed NVMe SSD</span>
-                    </div>
-                </div>
-            </div>
         </div>
     </section>
 
-    <!-- Credits & Acknowledgements Section -->
-    <section class="section credits-section" id="credits">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-tag">Attributions & Open Source</div>
-                <h2 class="section-title">Credits & Acknowledgements</h2>
-                <p class="section-subtitle">Recognizing custom developments and the broader open-source multimedia community.</p>
+    <!-- Credits & Privacy -->
+    <section class="py-16 sm:py-24" id="credits">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-6 rounded-xl bg-surface border border-hairline p-6 sm:p-7">
+                <div class="flex items-center gap-3.5">
+                    <img src="assets/biraj2004.jpg" alt="Biraj Sarkar (@Biraj2004)" class="w-12 h-12 rounded-full border border-hairline object-cover" width="48" height="48" loading="lazy">
+                    <div>
+                        <h2 class="text-lg font-semibold text-ink">Biraj Sarkar</h2>
+                        <a href="https://github.com/Biraj2004" target="_blank" rel="noopener" class="font-mono text-xs text-accent hover:underline">@Biraj2004 &bull; Author &amp; Maintainer</a>
+                    </div>
+                </div>
+                <p class="mt-4 text-sm text-ink-secondary">
+                    Original author of this configuration suite, including <code>download_manager.lua</code> + circular progress ring UI, <code>screenshot_metadata.lua</code> + ISO 21496-1 Gain Map capture tool, <code>cycle_audio.lua</code>, <code>sort_playlist.lua</code>, <code>single_instance.lua</code>, <code>pause_notify.lua</code>, <code>resume_indicator.lua</code>, <code>hdr_badge.lua</code>, <code>auto_exit_eof.lua</code>, and the Browser, Stremio, and Windows Context Menu integrations.
+                </p>
+                <div class="mt-5 pt-4 border-t border-hairline text-xs text-ink-secondary">
+                    <strong class="text-ink">Privacy-by-design:</strong> Zero telemetry, zero analytics, zero remote calls. Frame captures explicitly strip GPS EXIF metadata. Open source under Apache 2.0.
+                </div>
             </div>
 
-            <div class="credits-grid">
-                <!-- Creator Card -->
-                <div class="credit-card creator-card">
-                    <div class="credit-badge creator-badge">Author & Maintainer</div>
-                    <div class="credit-header">
-                        <img src="assets/biraj2004.jpg" alt="Biraj Sarkar (@Biraj2004)" class="credit-avatar" width="48" height="48" loading="lazy" decoding="async">
-                        <div>
-                            <h3 class="credit-name">Biraj Sarkar</h3>
-                            <a href="https://github.com/Biraj2004" target="_blank" rel="noopener" class="credit-handle">@Biraj2004</a>
-                        </div>
-                    </div>
-                    <p class="credit-desc">Original author, curator, and maintainer of this configuration suite. Custom developed features and scripts include:</p>
-                    <ul class="credit-list">
-                        <li><strong><code>cache_manager.lua</code></strong> — Centralized & segregated cache architecture on C: drive (<code>%LOCALAPPDATA%\mpv\cache\</code>) with dedicated subdirectories for GPU shaders, resume watch history, and hover thumbnails, auto-healing missing folders on startup.</li>
-                        <li><strong><code>cycle_audio.lua</code></strong> — Zero-lag audio &amp; subtitle engine with intelligent subtitle display toggle (remembers last track, English auto-detection fallback), 0ms visual OSD feedback, two-pass deterministic track matching, 30ms anti-spam debouncing, and seamless GUI menu synchronization.</li>
-                        <li><strong><code>single_instance.lua</code></strong> — Win32 FFI zero-CPU sleep implementation for the single-instance IPC pipeline, eliminating CPU spin-loops during Windows Explorer multi-select launches.</li>
-                        <li><strong><code>sort_playlist.lua</code></strong> — High-speed natural ascending video playlist sorter & media filter with precomputed cached keys, 0ms background reordering, and defensive batch safety caps.</li>
-                        <li><strong><code>hdr_badge.lua</code>, <code>resume_indicator.lua</code>, &amp; <code>pause_notify.lua</code></strong> — Dynamic floating format badge overlay (HDR10+, Dolby Vision, SDR), clean on-screen resume notifications ("Resuming: (14:22 / 24:00)"), and persistent pause OSD notifications ("Paused at hr:min:sec / total time") with event-driven zero-overhead observer architecture, dynamic collision avoidance with multi-line clearance, stats (<kbd>i</kbd>) &amp; console (<kbd>`</kbd>) auto-suppression, motion isolation, and native bare-metal startup speed.</li>
-                        <li><strong><code>auto_exit_eof.lua</code></strong> — Graceful auto-exit on media/playlist finish with a 4s grace period, 2s native OSD warning, and instant seek/playback abort safeguards.</li>
-                        <li><strong><code>screenshot_metadata.lua</code> &amp; <code>utils/process_capture.py</code></strong> — Automated background Ultra HDR (ISO 21496-1) &amp; metadata injection engine. Encodes an embedded HDR Gain Map (<code>hdrgm:Version="1.0"</code>, MPF APP2) and injects camera EXIF tags (Make, Model, DateTime) into frame captures (GPS strictly excluded to preserve privacy). Delivers 100% accurate, non-washed-out rendering on SDR screens (Windows Photos, WhatsApp), full dynamic range on HDR screens (Apple Photos, Google Photos), and ~95% smaller file sizes (~1.8 MB vs 41 MB) without dropping playback frames.</li>
-                        <li><strong>UTF-8 Unicode Dialog Fix (<code>open-file.lua</code>)</strong> — PowerShell UTF-8 standard output encoding fix to support curly quotes, apostrophes, and accented symbols in media paths.</li>
-                        <li><strong>Windows Context Menu (<code>Windows-Context-Menu/</code>)</strong> — Native File Explorer right-click integration ("Play with MPV as a Playlist") for single folders, folder backgrounds, drives, and multi-selected video files.</li>
-                        <li><strong>Engine Architecture & Subtitles</strong> — Dynamic RAM fast-seeking cache (250MB local, up to 425MB streaming buffer, zero SSD wear), <code>gpu-next</code> libplacebo tone-mapping pipeline, and tailored 50px high-contrast subtitle typography.</li>
-                        <li><strong>Documentation & Web Experience</strong> — Complete responsive documentation website, cheatsheet guides, and user manuals.</li>
-                    </ul>
-                </div>
-
-                <!-- Upstream & Community Contributions Card -->
-                <div class="credit-card community-card">
-                    <div class="credit-badge community-badge">Open Source Community</div>
-                    <h3 class="credit-name">Upstream Projects & Tools</h3>
-                    <p class="credit-desc">Built upon and integrated with the exceptional work of open-source projects:</p>
-                    <ul class="credit-list">
-                        <li><strong><a href="https://github.com/mpv-player/mpv" target="_blank" rel="noopener">mpv</a></strong> by the mpv development team — The core, high-performance media player engine.</li>
-                        <li><strong><a href="https://github.com/zhongfly/mpv-winbuild/releases" target="_blank" rel="noopener">mpv-winbuild</a></strong> by <a href="https://github.com/zhongfly" target="_blank" rel="noopener">zhongfly</a> — Automated Windows git builds with modern <code>gpu-next</code>, <code>libplacebo</code>, and Direct3D11/Vulkan support.</li>
-                        <li><strong><a href="https://github.com/Samillion/ModernZ" target="_blank" rel="noopener">ModernZ</a></strong> by <a href="https://github.com/Samillion" target="_blank" rel="noopener">Samillion</a> — Fluent modern On-Screen Controller (OSC) replacement with vector icons.</li>
-                        <li><strong><a href="https://github.com/po5/thumbfast" target="_blank" rel="noopener">thumbfast</a></strong> by <a href="https://github.com/po5" target="_blank" rel="noopener">po5</a> — Real-time seekbar thumbnail generator.</li>
-                        <li><strong><a href="https://github.com/Samillion/ModernZ/tree/main/extras/pause-indicator-lite" target="_blank" rel="noopener">pause_indicator_lite</a></strong> by <a href="https://github.com/Samillion" target="_blank" rel="noopener">Samillion</a> — Lightweight center pause indicator.</li>
-                        <li><strong><a href="https://github.com/Samillion/ModernZ/tree/main/extras/open-file" target="_blank" rel="noopener">open-file</a></strong> by <a href="https://github.com/Samillion" target="_blank" rel="noopener">Samillion</a> & <a href="https://github.com/rossy" target="_blank" rel="noopener">rossy</a> — Native Windows Open File dialog integration.</li>
-                        <li><strong><a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">yt-dlp</a></strong> — Video streaming backend and format extractor.</li>
-                        <li><strong><a href="https://ffmpeg.org/" target="_blank" rel="noopener">FFmpeg</a></strong> & <strong><a href="https://code.videolan.org/videolan/libplacebo" target="_blank" rel="noopener">libplacebo</a></strong> — Core decoding and tone-mapping rendering libraries.</li>
-                    </ul>
-                </div>
+            <div class="lg:col-span-6 rounded-xl bg-surface border border-hairline p-6 sm:p-7">
+                <h2 class="text-lg font-semibold text-ink">Upstream Open-Source Projects</h2>
+                <ul class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-ink-secondary">
+                    <li><a href="https://github.com/mpv-player/mpv" target="_blank" rel="noopener" class="text-ink hover:text-accent font-medium">mpv</a> — Core media player engine</li>
+                    <li><a href="https://github.com/zhongfly/mpv-winbuild/releases" target="_blank" rel="noopener" class="text-ink hover:text-accent font-medium">mpv-winbuild</a> — Windows git builds</li>
+                    <li><a href="https://github.com/Samillion/ModernZ" target="_blank" rel="noopener" class="text-ink hover:text-accent font-medium">ModernZ</a> — Fluent OSC controller</li>
+                    <li><a href="https://github.com/po5/thumbfast" target="_blank" rel="noopener" class="text-ink hover:text-accent font-medium">thumbfast</a> — Seekbar thumbnails</li>
+                    <li><a href="https://github.com/Samillion/ModernZ/tree/main/extras/open-file" target="_blank" rel="noopener" class="text-ink hover:text-accent font-medium">open-file</a> — Native file dialogs</li>
+                    <li><a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener" class="text-ink hover:text-accent font-medium">yt-dlp</a> — Stream extraction &amp; download</li>
+                    <li><a href="https://ffmpeg.org/" target="_blank" rel="noopener" class="text-ink hover:text-accent font-medium">FFmpeg</a> — A/V decoding &amp; filters</li>
+                    <li><a href="https://code.videolan.org/videolan/libplacebo" target="_blank" rel="noopener" class="text-ink hover:text-accent font-medium">libplacebo</a> — GPU shaders &amp; HDR</li>
+                </ul>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <span class="logo-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                </span>
-                <span class="footer-title">biraj-mpv-conf</span>
-                <p class="footer-desc">Crafted for pristine visual fidelity, performance, and seamless media playback.</p>
+    <footer class="border-t border-hairline bg-surface/50 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-sm text-ink-secondary">
+            <div>
+                <div class="font-medium text-ink">biraj-mpv-conf</div>
+                <p class="mt-1 text-xs text-ink-muted">&copy; <span id="currentYear">2026</span> Biraj Sarkar. Open source under Apache 2.0 License.</p>
             </div>
-
-            <div class="footer-links-group">
-                <a href="extension.html" class="footer-link">Play in MPV Extension</a>
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf" target="_blank" rel="noopener" class="footer-link">GitHub Repository</a>
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/SECURITY.md" target="_blank" rel="noopener" class="footer-link">Security &amp; Privacy Policy</a>
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip" class="footer-link">Download Latest ZIP</a>
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/LICENSE" target="_blank" rel="noopener" class="footer-link">Apache 2.0 License</a>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; <span id="currentYear">2026</span> Biraj Sarkar. Open source under Apache 2.0 License.</p>
+            <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium">
+                <a href="extension.html" class="hover:text-ink transition-colors">Play in MPV Extension</a>
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf" target="_blank" rel="noopener" class="hover:text-ink transition-colors">GitHub</a>
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/SECURITY.md" target="_blank" rel="noopener" class="hover:text-ink transition-colors">Security Policy</a>
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/LICENSE" target="_blank" rel="noopener" class="hover:text-ink transition-colors">Apache 2.0 License</a>
             </div>
         </div>
     </footer>
 
     <!-- Scroll To Top Button -->
-    <button class="btn-scroll-top" id="scrollTopBtn" aria-label="Scroll to top of page" title="Scroll to top">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <button type="button" id="scrollTopBtn" aria-label="Scroll to top" title="Scroll to top"
+            class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-surface border border-hairline-strong text-ink flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all hover:border-accent hover:text-accent shadow-lg">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="18 15 12 9 6 15"></polyline>
         </svg>
     </button>
 
-    <!-- Image Lightbox Modal -->
-    <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
-        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-        <div class="lightbox-content">
-            <button class="lightbox-close" id="lightboxClose" aria-label="Close modal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Fullscreen Lightbox Modal with Prev/Next navigation -->
+    <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+        <div id="lightboxBackdrop" class="fixed inset-0 bg-black/90 backdrop-blur-sm"></div>
+        <div class="relative z-10 max-w-6xl w-full flex flex-col items-center">
+            <button type="button" id="lightboxClose" aria-label="Close preview"
+                    class="self-end mb-3 w-10 h-10 rounded-lg bg-surface border border-hairline-strong text-ink hover:text-accent flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                     <line x1="18" y1="6" x2="6" y2="18"></line>
                     <line x1="6" y1="6" x2="18" y2="18"></line>
                 </svg>
             </button>
-            <img src="" alt="Full resolution preview" id="lightboxImg">
-            <div class="lightbox-caption" id="lightboxCaption"></div>
+            <img id="lightboxImg" src="" alt="Full resolution preview" class="max-h-[78vh] w-auto rounded-lg border border-hairline-strong object-contain bg-black">
+            <div class="mt-3 w-full flex items-center justify-between gap-4 px-1">
+                <div id="lightboxCaption" class="text-sm text-ink-secondary"></div>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" id="lightboxPrev" aria-label="Previous image" class="px-3 py-1.5 rounded bg-surface border border-hairline text-xs text-ink hover:border-hairline-strong">&larr; Prev</button>
+                    <button type="button" id="lightboxNext" aria-label="Next image" class="px-3 py-1.5 rounded bg-surface border border-hairline text-xs text-ink hover:border-hairline-strong">Next &rarr;</button>
+                </div>
+            </div>
         </div>
     </div>
 

@@ -1,0 +1,14 @@
+{
+  "name": "biraj-mpv-conf",
+  "version": "1.1.0",
+  "private": true,
+  "description": "High-performance mpv configuration suite with gpu-next HDR tone-mapping, ModernZ OSC, and download_manager.",
+  "scripts": {
+    "build:css": "tailwindcss -i src-web/styles/main.css -o docs/style.css --minify",
+    "watch:css": "tailwindcss -i src-web/styles/main.css -o docs/style.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "tailwindcss": "^4.2.2"
+  }
+}

@@ -14,3 +14,6 @@ mpv-cache/
 Browser-Play-in-MPV/mpv_native_host/launch_host.bat
 Browser-Play-in-MPV/mpv_native_host/mpv_launcher_host.json
 *.zip
+
+# Website build toolchain
+node_modules/

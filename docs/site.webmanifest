@@ -4,8 +4,8 @@
   "description": "Production-grade, high-performance mpv configuration with gpu-next, HDR/DV tone-mapping, and ModernZ OSC.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#090a0f",
-  "theme_color": "#6366f1",
+  "background_color": "#09090b",
+  "theme_color": "#f59e0b",
   "icons": [
     {
       "src": "favicon.svg",

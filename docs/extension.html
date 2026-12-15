@@ -3,1329 +3,313 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Play in MPV | Browser Extension Guide &amp; Documentation</title>
-    
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="Play in MPV | Browser Extension Guide &amp; Documentation">
-    <meta name="description" content="Official setup guide and documentation for the Play in MPV browser extension. Stream YouTube, Stremio Web media, and web videos directly into MPV.">
-    <meta name="keywords" content="play in mpv, mpv browser extension, chrome mpv, youtube to mpv, stremio web mpv, native messaging, mpv setup guide">
+    <title>Play in MPV — Browser Extension Guide &amp; Documentation</title>
+
+    <meta name="title" content="Play in MPV — Browser Extension Guide &amp; Documentation">
+    <meta name="description" content="Setup guide and security architecture for the Play in MPV Chromium extension. Launch YouTube, Stremio Web, Nuvio Web Enhanced, and web video links directly into mpv.">
+    <meta name="keywords" content="play in mpv, mpv browser extension, chrome mpv, youtube to mpv, stremio web mpv, nuvio web enhanced, native messaging">
     <meta name="author" content="Biraj Sarkar">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://biraj2004.github.io/biraj-mpv-conf/extension.html">
 
-    <!-- Theme & Icons -->
-    <meta name="theme-color" content="#090a0f">
+    <meta name="theme-color" content="#09090b">
     <meta name="color-scheme" content="dark">
     <link rel="icon" type="image/png" sizes="128x128" href="assets/extension/icon128.png">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
-    <!-- Fonts & Stylesheet -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
-    <style>
-        /* ==========================================================================
-           Extension Documentation - Specific Styles
-           Clean, minimal, responsive card layout layered on master design system
-           ========================================================================== */
-
-        /* Smooth Anchor Scrolling Offset for Fixed 70px Header */
-        section[id] {
-            scroll-margin-top: 85px;
-        }
-
-        /* Hero Extension App Icon */
-        .ext-logo-badge {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 76px;
-            height: 76px;
-            background: rgba(22, 25, 34, 0.8);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-xl);
-            margin-bottom: 1.5rem;
-            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-        }
-
-        .ext-logo-badge:hover {
-            transform: translateY(-3px) scale(1.04);
-            border-color: var(--border-accent);
-            box-shadow: 0 16px 40px var(--primary-glow);
-        }
-
-        .ext-logo-img {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            display: block;
-        }
-
-        /* Container for content cards */
-        .ext-content-container {
-            max-width: 820px;
-            margin-inline: auto;
-            padding-inline: clamp(1rem, 3.5vw, 1.5rem);
-            padding-bottom: clamp(3rem, 6vw, 5rem);
-        }
-
-        /* Documentation Cards */
-        .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: clamp(1.25rem, 3.5vw, 2.25rem);
-            margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
-            box-shadow: var(--shadow-card);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .card:hover {
-            border-color: rgba(99, 102, 241, 0.25);
-        }
-
-        .card h2 {
-            font-size: clamp(1.2rem, 2.5vw, 1.45rem);
-            font-weight: 700;
-            margin-bottom: 1.25rem;
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            color: var(--text-primary);
-        }
-
-        .card h2 svg {
-            width: 22px;
-            height: 22px;
-            color: var(--primary-light);
-            flex-shrink: 0;
-        }
-
-        /* Feature Bullets */
-        .feature-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .feature-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.85rem;
-            font-size: clamp(0.88rem, 1.4vw, 0.96rem);
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        .feature-bullet {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--primary-light);
-            margin-top: 0.6rem;
-            flex-shrink: 0;
-            box-shadow: 0 0 8px var(--primary-glow);
-        }
-
-        .feature-item strong {
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        /* Tab Switcher */
-        .tabs-nav {
-            display: flex;
-            gap: 6px;
-            background: rgba(13, 15, 22, 0.8);
-            border: 1px solid var(--border-subtle);
-            padding: 4px;
-            border-radius: var(--radius-md);
-            margin-bottom: 1.5rem;
-        }
-
-        .tab-btn {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: var(--text-secondary);
-            padding: 0.65rem 0.85rem;
-            font-family: var(--font-sans);
-            font-size: clamp(0.8rem, 1.2vw, 0.88rem);
-            font-weight: 600;
-            border-radius: var(--radius-sm);
-            cursor: pointer;
-            transition: all 0.2s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            text-align: center;
-            white-space: nowrap;
-        }
-
-        .tab-btn:hover {
-            color: var(--text-primary);
-            background: rgba(255, 255, 255, 0.04);
-        }
-
-        .tab-btn.active {
-            color: #ffffff;
-            background: rgba(99, 102, 241, 0.18);
-            box-shadow: inset 0 0 0 1px rgba(99, 102, 241, 0.4);
-        }
-
-        .tab-pane {
-            display: none;
-            animation: fadeIn 0.25s ease;
-        }
-
-        .tab-pane.active {
-            display: block;
-        }
-
-        /* Step-by-Step Instructions */
-        .steps {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-
-        .step-item {
-            position: relative;
-            padding-left: clamp(2.4rem, 5vw, 3rem);
-        }
-
-        .step-number {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: clamp(26px, 4vw, 32px);
-            height: clamp(26px, 4vw, 32px);
-            background: rgba(99, 102, 241, 0.12);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            color: var(--primary-light);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: clamp(0.78rem, 1.2vw, 0.85rem);
-            font-family: var(--font-mono);
-        }
-
-        .step-title {
-            font-size: clamp(0.95rem, 1.5vw, 1.05rem);
-            font-weight: 600;
-            margin-bottom: 0.35rem;
-            color: var(--text-primary);
-        }
-
-        .step-desc {
-            color: var(--text-secondary);
-            font-size: clamp(0.85rem, 1.3vw, 0.92rem);
-            margin-bottom: 0.75rem;
-            line-height: 1.55;
-        }
-
-        /* Interactive Code Box */
-        .code-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            background: #0d0f16;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 0.65rem 0.85rem;
-            margin-bottom: 0.45rem;
-            gap: 0.75rem;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        .code-box code {
-            font-family: var(--font-mono);
-            font-size: clamp(0.75rem, 1.2vw, 0.84rem);
-            color: #e2e8f0;
-            white-space: nowrap;
-            background: transparent;
-            border: none;
-            padding: 0;
-        }
-
-        .code-hint {
-            font-size: clamp(0.74rem, 1.1vw, 0.8rem);
-            color: var(--text-muted);
-            display: block;
-            line-height: 1.45;
-        }
-
-        .btn-copy {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid var(--border-subtle);
-            color: var(--text-secondary);
-            width: 32px;
-            height: 32px;
-            border-radius: var(--radius-sm);
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            flex-shrink: 0;
-        }
-
-        .btn-copy:hover {
-            color: #ffffff;
-            border-color: var(--border-hover);
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .btn-copy svg {
-            width: 14px;
-            height: 14px;
-        }
-
-        .btn-copy .check-icon {
-            display: none;
-            color: var(--accent-emerald);
-        }
-
-        .btn-copy.copied .copy-icon {
-            display: none;
-        }
-
-        .btn-copy.copied .check-icon {
-            display: block;
-        }
-
-        /* Screenshot Showcase */
-        .screenshot-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 1rem;
-            margin-top: 0.75rem;
-        }
-
-        .screenshot-card {
-            background: #0d0f16;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            cursor: pointer;
-            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-        }
-
-        .screenshot-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--border-accent);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-        }
-
-        .screenshot-thumb {
-            width: 100%;
-            aspect-ratio: 16 / 10;
-            object-fit: cover;
-            display: block;
-            transition: transform 0.25s ease;
-        }
-
-        .screenshot-card:hover .screenshot-thumb {
-            transform: scale(1.02);
-        }
-
-        .screenshot-caption {
-            padding: 0.65rem 0.85rem;
-            font-size: clamp(0.78rem, 1.1vw, 0.84rem);
-            color: var(--text-secondary);
-            font-weight: 500;
-            text-align: center;
-        }
-
-        /* Security & Privacy Assurance */
-        .security-assurance-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 0.85rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .security-card {
-            background: rgba(13, 15, 22, 0.75);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 1.15rem 1.25rem;
-            transition: var(--transition);
-        }
-
-        .security-card:hover {
-            border-color: rgba(99, 102, 241, 0.35);
-            background: rgba(13, 15, 22, 0.95);
-        }
-
-        .security-card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            margin-bottom: 0.45rem;
-            flex-wrap: wrap;
-        }
-
-        .security-card-title-group {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-        }
-
-        .security-icon {
-            width: 18px;
-            height: 18px;
-            color: var(--accent-emerald);
-            flex-shrink: 0;
-        }
-
-        .security-card-title {
-            font-size: clamp(0.92rem, 1.4vw, 1rem);
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .security-card-desc {
-            font-size: clamp(0.82rem, 1.2vw, 0.88rem);
-            color: var(--text-secondary);
-            line-height: 1.6;
-            margin: 0;
-        }
-
-        .security-badge-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 0.2rem 0.65rem;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            background: rgba(16, 185, 129, 0.12);
-            color: var(--accent-emerald);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            white-space: nowrap;
-        }
-
-        /* Minimal Architecture Pipe Diagram */
-        .pipe-flow {
-            background: #090b10;
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-sm);
-            padding: 1rem 1.15rem;
-            font-family: var(--font-mono);
-            font-size: clamp(0.74rem, 1.1vw, 0.82rem);
-            color: #cbd5e1;
-            line-height: 1.6;
-            overflow-x: auto;
-            white-space: pre;
-            -webkit-overflow-scrolling: touch;
-        }
-
-        /* Environment & Testbench Cards */
-        .env-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .env-card {
-            background: rgba(13, 15, 22, 0.7);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 1.25rem;
-            transition: var(--transition);
-        }
-
-        .env-card:hover {
-            border-color: rgba(99, 102, 241, 0.35);
-            background: rgba(13, 15, 22, 0.9);
-        }
-
-        .env-card-header {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            margin-bottom: 0.85rem;
-            flex-wrap: wrap;
-        }
-
-        .env-badge {
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 0.2rem 0.6rem;
-            border-radius: 999px;
-            background: rgba(99, 102, 241, 0.15);
-            color: var(--primary-light);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-        }
-
-        .env-card-title {
-            font-size: clamp(0.92rem, 1.4vw, 1.02rem);
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .env-specs-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            padding: 0;
-            margin: 0;
-        }
-
-        .env-specs-list li {
-            font-size: clamp(0.8rem, 1.2vw, 0.86rem);
-            color: var(--text-secondary);
-            line-height: 1.5;
-        }
-
-        .env-specs-list li strong {
-            color: var(--text-primary);
-            font-weight: 600;
-        }
-
-        /* Compatibility Sub-cards */
-        .compat-subgrid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1rem;
-            margin-top: 1rem;
-        }
-
-        .compat-subcard {
-            background: rgba(13, 15, 22, 0.7);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 1.15rem;
-            transition: var(--transition);
-        }
-
-        .compat-subcard:hover {
-            border-color: rgba(99, 102, 241, 0.35);
-            background: rgba(13, 15, 22, 0.9);
-        }
-
-        .compat-subcard-header {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            margin-bottom: 0.45rem;
-        }
-
-        .compat-icon {
-            width: 18px;
-            height: 18px;
-            color: var(--accent-emerald);
-            flex-shrink: 0;
-        }
-
-        .compat-subcard-title {
-            font-size: clamp(0.9rem, 1.4vw, 0.98rem);
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .compat-subcard-desc {
-            font-size: clamp(0.82rem, 1.2vw, 0.88rem);
-            color: var(--text-secondary);
-            line-height: 1.55;
-            margin: 0;
-        }
-
-        /* Credits Grid */
-        .credits-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1rem;
-        }
-
-        .credit-card {
-            background: rgba(13, 15, 22, 0.7);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: var(--transition);
-        }
-
-        .credit-card:hover {
-            border-color: rgba(99, 102, 241, 0.35);
-            background: rgba(13, 15, 22, 0.9);
-        }
-
-        .credit-title-wrap {
-            margin-bottom: 0.5rem;
-        }
-
-        .credit-name {
-            display: block;
-            font-size: clamp(0.92rem, 1.4vw, 1rem);
-            font-weight: 600;
-            color: var(--text-primary);
-        }
-
-        .credit-role {
-            display: block;
-            font-size: 0.75rem;
-            color: var(--primary-light);
-            font-weight: 500;
-            margin-top: 0.15rem;
-        }
-
-        .credit-desc {
-            font-size: clamp(0.8rem, 1.2vw, 0.86rem);
-            color: var(--text-secondary);
-            line-height: 1.5;
-            margin-bottom: 0.85rem;
-            flex-grow: 1;
-        }
-
-        .credit-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: clamp(0.75rem, 1.1vw, 0.82rem);
-            color: var(--primary-light);
-            text-decoration: none;
-            font-family: var(--font-mono);
-            transition: var(--transition);
-        }
-
-        .credit-link:hover {
-            color: #ffffff;
-            text-decoration: underline;
-        }
-
-        /* FAQ Q&A Items */
-        .faq-item {
-            margin-bottom: 1.25rem;
-            padding-bottom: 1.25rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .faq-item:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-
-        .faq-q {
-            font-size: clamp(0.92rem, 1.4vw, 1rem);
-            font-weight: 600;
-            color: var(--text-primary);
-            margin-bottom: 0.35rem;
-        }
-
-        .faq-a {
-            font-size: clamp(0.85rem, 1.3vw, 0.92rem);
-            color: var(--text-secondary);
-            line-height: 1.55;
-        }
-
-        /* Mobile Adjustments */
-        @media (max-width: 640px) {
-            .tabs-nav {
-                flex-direction: column;
-                gap: 4px;
-            }
-
-            .tab-btn {
-                width: 100%;
-                padding: 0.75rem 0.85rem;
-            }
-
-            .screenshot-grid,
-            .security-grid,
-            .env-grid,
-            .compat-subgrid,
-            .credits-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .ext-logo-badge {
-                width: 66px;
-                height: 66px;
-            }
-
-            .ext-logo-img {
-                width: 42px;
-                height: 42px;
-            }
-
-            .security-card {
-                padding: 1rem 1.1rem;
-            }
-
-            .security-card-header {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 0.45rem;
-            }
-        }
-    </style>
 </head>
-<body>
-    <!-- Navigation Bar (Identical to Main Documentation Page) -->
-    <header class="site-header" id="header">
-        <div class="nav-container">
-            <a href="index.html" class="brand-logo">
-                <span class="logo-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                </span>
-                <span class="logo-text">biraj-mpv-conf</span>
+<body class="pt-16">
+    <!-- Header -->
+    <header id="header" class="fixed top-0 inset-x-0 z-50 h-16 bg-canvas/90 backdrop-blur-md border-b border-hairline transition-shadow duration-200">
+        <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+            <a href="index.html" class="inline-flex items-center gap-2.5 text-ink font-semibold tracking-tight text-base shrink-0">
+                <img src="assets/extension/icon128.png" alt="Play in MPV Icon" class="w-7 h-7 rounded-md">
+                <span>Play in MPV</span>
             </a>
 
-            <nav class="nav-links" id="navLinks">
+            <nav class="hidden min-[901px]:flex items-center gap-1" aria-label="Primary navigation">
+                <a href="index.html" class="nav-link">&larr; Main Suite</a>
                 <a href="#overview" class="nav-link">Overview</a>
                 <a href="#setup" class="nav-link">Setup</a>
                 <a href="#screenshots" class="nav-link">Screenshots</a>
                 <a href="#security" class="nav-link">Security</a>
-                <a href="#compatibility" class="nav-link">Environments</a>
-                <a href="#credits" class="nav-link">Credits</a>
+                <a href="#compatibility" class="nav-link">Compatibility</a>
                 <a href="#faq" class="nav-link">FAQ</a>
-                <a href="index.html" class="nav-link">MPV Config Docs</a>
-                <div class="mobile-nav-cta">
-                    <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener" class="btn btn-primary btn-sm btn-mobile-dl">
-                        <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-                            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                        </svg>
-                        <span>Extension Source</span>
-                    </a>
-                </div>
             </nav>
 
-            <div class="nav-actions">
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener" class="btn btn-github" aria-label="Extension GitHub Source">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
+            <div class="flex items-center gap-2.5 shrink-0">
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener"
+                   class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-ink-secondary hover:text-ink bg-surface border border-hairline hover:border-hairline-strong transition-colors">
+                    <span>Source</span>
                 </a>
-                <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
-                    <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <line x1="3" y1="18" x2="21" y2="18"></line>
-                    </svg>
-                    <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="18" y1="6" x2="6" y2="18"></line>
-                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                <a href="#setup"
+                   class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-sm font-medium bg-accent text-canvas hover:bg-accent-hover transition-colors">
+                    <span>Setup Guide</span>
+                </a>
+                <button id="mobileToggle" type="button"
+                        class="min-[901px]:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong"
+                        aria-label="Toggle Navigation" aria-expanded="false" aria-controls="navLinks">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="4" y1="7" x2="20" y2="7"></line>
+                        <line x1="4" y1="12" x2="20" y2="12"></line>
+                        <line x1="4" y1="17" x2="20" y2="17"></line>
                     </svg>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Mobile Navigation Backdrop with Background Blur -->
-    <div class="nav-backdrop" id="navBackdrop"></div>
+    <!-- Mobile Backdrop & Drawer -->
+    <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-40 bg-black/70 backdrop-blur-xs min-[901px]:hidden"></div>
+    <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 bottom-0 z-50 w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1.5 min-[901px]:hidden overflow-y-auto" aria-label="Mobile navigation">
+        <a href="index.html" class="nav-link py-2.5 text-base">&larr; Main Suite Docs</a>
+        <a href="#overview" class="nav-link py-2.5 text-base">Overview</a>
+        <a href="#setup" class="nav-link py-2.5 text-base">Setup Guide</a>
+        <a href="#screenshots" class="nav-link py-2.5 text-base">Screenshots</a>
+        <a href="#security" class="nav-link py-2.5 text-base">Security</a>
+        <a href="#compatibility" class="nav-link py-2.5 text-base">Compatibility</a>
+        <a href="#faq" class="nav-link py-2.5 text-base">FAQ</a>
+    </nav>
 
-    <!-- Hero Section (Fluid Scaling with Ambient Glow) -->
-    <section class="hero-section">
-        <div class="hero-bg-glow"></div>
-        <div class="container hero-container">
-            <div class="hero-badge">
-                <span class="badge-dot"></span>
-                <span class="badge-text">
-                    <strong class="badge-primary-text">Manifest V3 &bull; Chromium &bull; Native IPC</strong>
-                    <span class="badge-secondary-text">Zero Telemetry &bull; YouTube &amp; Stremio Web</span>
-                </span>
-            </div>
-
-            <div>
-                <div class="ext-logo-badge">
-                    <img src="assets/extension/icon128.png" alt="Play in MPV Icon" class="ext-logo-img">
+    <!-- Hero -->
+    <section class="pt-10 pb-12 sm:pt-14 sm:pb-16 border-b border-hairline">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div class="max-w-2xl">
+                <div class="flex items-center gap-3">
+                    <img src="assets/extension/icon128.png" alt="Play in MPV Extension Icon" class="w-11 h-11 rounded-lg border border-hairline">
+                    <span class="font-mono text-xs text-ink-secondary">Manifest V3 &bull; Native Messaging IPC</span>
+                </div>
+                <h1 class="mt-4 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink">
+                    Send browser streams straight to local mpv.
+                </h1>
+                <p class="mt-4 text-base text-ink-secondary leading-relaxed">
+                    Chromium companion for Chrome, Brave, Edge, and Opera. Hand off YouTube timestamps, Stremio Web streams, Nuvio Web Enhanced links, or any context-menu video with zero local background servers.
+                </p>
+                <div class="mt-6 flex flex-wrap gap-3">
+                    <a href="#setup" class="px-4 py-2.5 rounded-lg text-sm font-medium bg-accent text-canvas hover:bg-accent-hover transition-colors">
+                        Install &amp; Register Host
+                    </a>
+                    <a href="index.html" class="px-4 py-2.5 rounded-lg text-sm font-medium bg-surface border border-hairline text-ink hover:border-hairline-strong transition-colors">
+                        Main mpv Config Docs
+                    </a>
                 </div>
             </div>
 
-            <h1 class="hero-title">
-                Play in <span class="gradient-text">MPV</span>
-            </h1>
-
-            <p class="hero-description">
-                A lightweight companion to launch YouTube, Stremio Web, and web video links directly in your local MPV media player.
-            </p>
-
-            <div class="hero-buttons">
-                <a href="#setup" class="btn btn-primary">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                    <span>Quick Setup</span>
-                </a>
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener" class="btn btn-secondary">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                    <span>Extension Source</span>
-                </a>
-                <a href="index.html" class="btn btn-secondary">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="19" y1="12" x2="5" y2="12"></line>
-                        <polyline points="12 19 5 12 12 5"></polyline>
-                    </svg>
-                    <span>MPV Config Docs</span>
-                </a>
-            </div>
+            <dl class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-1 gap-4 shrink-0 border-t md:border-t-0 md:border-l border-hairline pt-5 md:pt-0 md:pl-8 w-full md:w-auto text-sm">
+                <div>
+                    <dt class="text-xs text-ink-muted">Idle Footprint</dt>
+                    <dd class="font-mono font-medium text-ink">0 MB Service Worker</dd>
+                </div>
+                <div>
+                    <dt class="text-xs text-ink-muted">Transport</dt>
+                    <dd class="font-mono font-medium text-ink">OS stdin / stdout</dd>
+                </div>
+                <div>
+                    <dt class="text-xs text-ink-muted">Telemetry</dt>
+                    <dd class="font-mono font-medium text-emerald">0 Bytes Remotely</dd>
+                </div>
+            </dl>
         </div>
     </section>
 
-    <!-- Main Content Container -->
-    <main class="ext-content-container">
-        <!-- Overview & Features Card -->
-        <section class="card" id="overview">
-            <h2>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                </svg>
-                <span>Overview</span>
-            </h2>
-            <ul class="feature-list">
-                <li class="feature-item">
-                    <span class="feature-bullet"></span>
-                    <div><strong>YouTube Controls Button:</strong> Injects a sleek Play button into YouTube watch and Shorts player controls. Resumes playback in MPV at the exact current second and automatically pauses the browser video.</div>
-                </li>
-                <li class="feature-item">
-                    <span class="feature-bullet"></span>
-                    <div><strong>Stremio Web Integration:</strong> Adds a native "Play in MPV" option directly inside stream menus on <code>web.stremio.com</code>. Auto-pauses the web player and streams with zero manual copy-pasting.</div>
-                </li>
-                <li class="feature-item">
-                    <span class="feature-bullet"></span>
-                    <div><strong>Universal Context Menu:</strong> Right-click any video, audio element, hyperlink, or selected URL to open it in MPV instantly.</div>
-                </li>
-                <li class="feature-item">
-                    <span class="feature-bullet"></span>
-                    <div><strong>Zero Background Daemon:</strong> Communicates via Chrome's Native Messaging API (stdin/stdout). No open network ports, no background web server, and zero persistent RAM usage.</div>
-                </li>
-                <li class="feature-item">
-                    <span class="feature-bullet"></span>
-                    <div><strong>Full Config &amp; Cookies Inheritance:</strong> Passes canonical URLs directly to MPV, utilizing your existing <code>yt-dlp.conf</code>, authenticated cookies, and HDR tone-mapping settings.</div>
-                </li>
-            </ul>
-
-            <div class="hero-buttons" style="justify-content: flex-start; margin-bottom: 0;">
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener" class="btn btn-primary">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                    </svg>
-                    <span>View Extension Source</span>
-                </a>
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf" target="_blank" rel="noopener" class="btn btn-secondary">
-                    <svg viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                    </svg>
-                    <span>biraj-mpv-conf Repository</span>
-                </a>
-            </div>
-        </section>
-
-        <!-- Setup Guide Card -->
-        <section class="card" id="setup">
-            <h2>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                </svg>
-                <span>Installation &amp; Setup Guide</span>
-            </h2>
-
-            <!-- OS Selection Tabs -->
-            <div class="tabs-nav">
-                <button class="tab-btn os-tab-btn active" data-os="windows" data-tab="windows">Windows (Load Unpacked)</button>
-                <button class="tab-btn os-tab-btn" data-os="crossplatform" data-tab="crossplatform">Linux / macOS</button>
-            </div>
-
-            <!-- Tab 1: Windows (Load Unpacked) -->
-            <div class="tab-pane os-content active" id="content-windows">
-                <ol class="steps">
-                    <li class="step-item">
-                        <div class="step-number">1</div>
-                        <div class="step-title">Load Unpacked Extension <span class="code-hint" style="display:inline; margin-left:6px; color:var(--primary-light);">(Chrome Web Store coming soon)</span></div>
-                        <p class="step-desc">Open <code>chrome://extensions</code> (or <code>brave://extensions</code> / <code>edge://extensions</code> / <code>opera://extensions</code>) and toggle <strong>Developer mode</strong> in the top-right corner. Click <strong>Load unpacked</strong> and select the extension folder:</p>
-                        <div class="code-box">
-                            <code id="cmdUnpackedWin">Browser-Play-in-MPV\extension</code>
-                            <button class="btn-copy" onclick="copySnippet('cmdUnpackedWin', this)" title="Copy folder path" aria-label="Copy folder path">
-                                <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            </button>
-                        </div>
-                        <span class="code-hint">Copy the 32-character <strong>Extension ID</strong> shown on the extension card. (The official Chrome Web Store one-click install will be available as soon as review completes).</span>
-                    </li>
-
-                    <li class="step-item">
-                        <div class="step-number">2</div>
-                        <div class="step-title">Register the Native Messaging Host</div>
-                        <p class="step-desc">Run the one-time registration script. Writes safely to Current User registry (<code>HKCU</code>) without requiring Administrator rights:</p>
-                        <div class="code-box">
-                            <code id="cmdHost">Browser-Play-in-MPV\mpv_native_host\Install_Native_Host.bat</code>
-                            <button class="btn-copy" onclick="copySnippet('cmdHost', this)" title="Copy script path" aria-label="Copy script path">
-                                <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            </button>
-                        </div>
-                        <span class="code-hint">Select option 1 (Install), paste your Extension ID when prompted, and press Enter.</span>
-                    </li>
-
-                    <li class="step-item">
-                        <div class="step-number">3</div>
-                        <div class="step-title">Verify Diagnostic Self-Test</div>
-                        <p class="step-desc">Run the test command in PowerShell to ensure Python and MPV are detected properly:</p>
-                        <div class="code-box">
-                            <code id="cmdTest">python "Browser-Play-in-MPV\mpv_native_host\mpv_launcher.py" --test</code>
-                            <button class="btn-copy" onclick="copySnippet('cmdTest', this)" title="Copy command" aria-label="Copy test command">
-                                <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            </button>
-                        </div>
-                        <span class="code-hint">Expected response: <code>{"success": true, "mpv_path": "C:\\Program Files\\mpv\\mpv.exe"}</code></span>
-                    </li>
-                </ol>
-            </div>
-
-            <!-- Tab 2: Linux / macOS -->
-            <div class="tab-pane os-content" id="content-crossplatform">
-                <ol class="steps">
-                    <li class="step-item">
-                        <div class="step-number">1</div>
-                        <div class="step-title">Install MPV &amp; Python 3</div>
-                        <p class="step-desc">Ensure <code>mpv</code> and <code>python3</code> are available on your system PATH via your package manager (<code>brew install mpv</code> or <code>apt install mpv python3</code>).</p>
-                    </li>
-
-                    <li class="step-item">
-                        <div class="step-number">2</div>
-                        <div class="step-title">Load Unpacked Extension in Browser</div>
-                        <p class="step-desc">Open <code>chrome://extensions</code>, toggle <strong>Developer mode</strong>, click <strong>Load unpacked</strong>, and select <code>Browser-Play-in-MPV/extension</code>. Copy your Extension ID.</p>
-                    </li>
-
-                    <li class="step-item">
-                        <div class="step-number">3</div>
-                        <div class="step-title">Copy Native Messaging Host Manifest</div>
-                        <p class="step-desc">Copy <code>com.biraj.play_in_mpv.json</code> to your browser's native messaging directory:</p>
-                        <div class="code-box">
-                            <code id="cmdLinux">~/.config/google-chrome/NativeMessagingHosts/</code>
-                            <button class="btn-copy" onclick="copySnippet('cmdLinux', this)" title="Copy path" aria-label="Copy Linux path">
-                                <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                            </button>
-                        </div>
-                        <span class="code-hint">macOS: <code>~/Library/Application Support/Google/Chrome/NativeMessagingHosts/</code></span>
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- Screenshots Showcase Card -->
-        <section class="card" id="screenshots">
-            <h2>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                    <polyline points="21 15 16 10 5 21"></polyline>
-                </svg>
-                <span>Visual Showcase</span>
-            </h2>
-            <p style="font-size: clamp(0.85rem, 1.3vw, 0.92rem); color: var(--text-secondary); margin-bottom: 1rem;">Click any screenshot to preview in full resolution.</p>
-
-            <div class="screenshot-grid">
-                <div class="screenshot-card zoomable-trigger" data-img="assets/extension/screenshot_youtube_button.jpg">
-                    <img src="assets/extension/screenshot_youtube_button.jpg" alt="YouTube Player Button" class="screenshot-thumb" loading="lazy">
-                    <div class="screenshot-caption gallery-title">YouTube Player Timestamp Button</div>
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+        <!-- Overview -->
+        <section id="overview" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+            <h2 class="text-xl font-semibold text-ink">Supported Integrations</h2>
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <h3 class="font-medium text-ink">YouTube Watch &amp; Shorts</h3>
+                    <p class="mt-1.5 text-ink-secondary">Injects a native control bar button that captures the current timestamp and page title, pauses the browser video, and launches <code>mpv</code> cleanly.</p>
                 </div>
-
-                <div class="screenshot-card zoomable-trigger" data-img="assets/extension/screenshot_stremio_menu.jpg">
-                    <img src="assets/extension/screenshot_stremio_menu.jpg" alt="Stremio Web Menu" class="screenshot-thumb" loading="lazy">
-                    <div class="screenshot-caption gallery-title">Stremio Web Integration</div>
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <h3 class="font-medium text-ink">Stremio Web</h3>
+                    <p class="mt-1.5 text-ink-secondary">Adds a native "Play in MPV" action inside stream menus on <code>web.stremio.com</code> and <code>app.strem.io</code> while pausing the web player.</p>
                 </div>
-
-                <div class="screenshot-card zoomable-trigger" data-img="assets/extension/screenshot_context_menu.jpg">
-                    <img src="assets/extension/screenshot_context_menu.jpg" alt="Context Menu" class="screenshot-thumb" loading="lazy">
-                    <div class="screenshot-caption gallery-title">Universal Context Menu</div>
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <h3 class="font-medium text-ink">Nuvio Web Enhanced</h3>
+                    <p class="mt-1.5 text-ink-secondary">Connects Nuvio playback directly to local <code>mpv</code>, forwarding signed <code>http:</code>/<code>https:</code> stream URLs with timestamp and title.</p>
+                </div>
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <h3 class="font-medium text-ink">Universal Context Menu</h3>
+                    <p class="mt-1.5 text-ink-secondary">Right-click any hyperlink, selected URL, video, or audio element anywhere on the web to launch via your local <code>yt-dlp.conf</code>.</p>
                 </div>
             </div>
         </section>
 
-        <!-- Security & Privacy Assurance Card -->
-        <section class="card" id="security">
-            <div id="architecture"></div>
-            <h2>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-                <span>Security &amp; Privacy Assurance</span>
-            </h2>
-            <p style="font-size: clamp(0.85rem, 1.3vw, 0.92rem); color: var(--text-secondary); margin-bottom: 1.25rem; line-height: 1.6;">
-                Play in MPV is engineered with a strict <strong>Zero Telemetry, Zero Data Collection</strong> architecture. Communication operates entirely on your local machine using Chromium's sandboxed Native Messaging IPC:
-            </p>
-
-            <!-- Security Assurance Matrix Cards -->
-            <div class="security-assurance-grid">
-                <!-- 1. Data Tracking & Analytics -->
-                <div class="security-card">
-                    <div class="security-card-header">
-                        <div class="security-card-title-group">
-                            <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <circle cx="12" cy="12" r="10"></circle>
-                                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-                            </svg>
-                            <span class="security-card-title">Data Tracking &amp; Analytics</span>
-                        </div>
-                        <span class="security-badge-pill">Zero Collection</span>
-                    </div>
-                    <p class="security-card-desc">
-                        No telemetry pings, no analytics SDKs, and 0 bytes transmitted remotely. The extension operates completely offline; media URLs are relayed purely between your active browser tab and local MPV.
-                    </p>
-                </div>
-
-                <!-- 2. Browser Cookies & Sessions -->
-                <div class="security-card">
-                    <div class="security-card-header">
-                        <div class="security-card-title-group">
-                            <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                            </svg>
-                            <span class="security-card-title">Browser Cookies &amp; Sessions</span>
-                        </div>
-                        <span class="security-badge-pill">Zero Access</span>
-                    </div>
-                    <p class="security-card-desc">
-                        The extension never reads, stores, or accesses browser cookies, tokens, or account passwords. Authenticated streams (e.g. YouTube members) are resolved directly by MPV via your private on-disk <code>yt-dlp.conf</code>.
-                    </p>
-                </div>
-
-                <!-- 3. Local Network Attack Surface -->
-                <div class="security-card">
-                    <div class="security-card-header">
-                        <div class="security-card-title-group">
-                            <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                            </svg>
-                            <span class="security-card-title">Local Network Attack Surface</span>
-                        </div>
-                        <span class="security-badge-pill">No Open Ports</span>
-                    </div>
-                    <p class="security-card-desc">
-                        Unlike alternative tools that run an unauthenticated local HTTP server (which exposes your computer to cross-origin port-scanning and CSRF exploits from malicious browser tabs), Play in MPV communicates strictly over OS standard I/O pipes (<code>stdin</code>/<code>stdout</code>).
-                    </p>
-                </div>
-
-                <!-- 4. Command & Flag Injection -->
-                <div class="security-card">
-                    <div class="security-card-header">
-                        <div class="security-card-title-group">
-                            <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="4 17 10 11 4 5"></polyline>
-                                <line x1="12" y1="19" x2="20" y2="19"></line>
-                            </svg>
-                            <span class="security-card-title">Command &amp; Flag Injection</span>
-                        </div>
-                        <span class="security-badge-pill">Hardened</span>
-                    </div>
-                    <p class="security-card-desc">
-                        <code>mpv_launcher.py</code> strictly validates URL protocols (<code>http</code>, <code>https</code>, <code>magnet</code>, <code>file</code>) and invokes MPV using parameter isolation with the standard <code>--</code> argument delimiter guard to block rogue CLI flags.
-                    </p>
-                </div>
-
-                <!-- 5. Idle Memory & Background Load -->
-                <div class="security-card">
-                    <div class="security-card-header">
-                        <div class="security-card-title-group">
-                            <svg class="security-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                                <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                                <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                            </svg>
-                            <span class="security-card-title">Idle Memory &amp; Background Load</span>
-                        </div>
-                        <span class="security-badge-pill">0 MB Idle</span>
-                    </div>
-                    <p class="security-card-desc">
-                        Built for Chrome Manifest V3 event-driven execution. No persistent background process remains loaded in RAM. The background service worker spins up only upon user action and unloads immediately after process handoff.
-                    </p>
+        <!-- Setup Guide -->
+        <section id="setup" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <h2 class="text-xl font-semibold text-ink">Installation &amp; Native Host Setup</h2>
+                <div class="inline-flex p-1 rounded-lg bg-panel border border-hairline self-start" role="tablist">
+                    <button type="button" class="os-tab-btn active px-3 py-1 rounded text-xs font-medium bg-raised text-ink" data-os="windows">Windows</button>
+                    <button type="button" class="os-tab-btn px-3 py-1 rounded text-xs font-medium text-ink-secondary hover:text-ink" data-os="crossplatform">Linux / macOS</button>
                 </div>
             </div>
 
-            <!-- Process Architecture Diagram -->
-            <p style="font-size: clamp(0.82rem, 1.2vw, 0.88rem); color: var(--text-muted); margin-bottom: 0.5rem; font-weight: 500;">
-                Isolated Native Messaging Architecture Flow:
-            </p>
-            <div class="pipe-flow">
-Browser UI (YouTube Watch / Shorts / Stremio Web / Context Menu)
-  &darr; chrome.runtime.sendMessage() [Sandboxed browser IPC]
-Manifest V3 Service Worker (Event-driven / Zero persistent RAM)
-  &darr; Chrome Native Messaging API (Local OS binary stdin/stdout pipe)
-mpv_launcher.py (Schema validation &amp; '--' argument injection guard)
-  &darr; subprocess.Popen(creationflags=DETACHED_PROCESS)
-mpv.exe (Hardware-accelerated playback with local config &amp; yt-dlp)
-            </div>
-        </section>
-
-        <!-- Tested Environments & Hardware Details Card -->
-        <section class="card" id="compatibility">
-            <div id="environments"></div>
-            <h2>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                    <line x1="8" y1="21" x2="16" y2="21"></line>
-                    <line x1="12" y1="17" x2="12" y2="21"></line>
-                </svg>
-                <span>Tested Environments &amp; Hardware Details</span>
-            </h2>
-            <p style="font-size: clamp(0.85rem, 1.3vw, 0.92rem); color: var(--text-secondary); margin-bottom: 1.25rem; line-height: 1.6;">
-                Extensively verified across diverse hardware testbenches, operating systems, and browser builds to ensure immediate process spawning, zero dropped frames, and 100% reliable IPC handoff:
-            </p>
-
-            <!-- Testbench Hardware Specs Grid -->
-            <div class="env-grid">
-                <div class="env-card">
-                    <div class="env-card-header">
-                        <span class="env-badge">Reference Rig 1</span>
-                        <span class="env-card-title">High-Performance Desktop</span>
+            <div class="os-content active mt-6 space-y-5" id="content-windows">
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <div class="font-medium text-sm text-ink">Step 1: Load Unpacked Extension</div>
+                    <p class="mt-1 text-sm text-ink-secondary">Enable Developer mode in <code>chrome://extensions</code> (or Brave / Edge / Opera), choose Load unpacked, and copy the 32-character Extension ID:</p>
+                    <div class="mt-3 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs">
+                        <code id="cmdUnpackedWin">Browser-Play-in-MPV\extension</code>
+                        <button type="button" class="btn-copy p-1 rounded hover:bg-panel text-ink-secondary" onclick="copyCode('cmdUnpackedWin', this)" aria-label="Copy extension folder">
+                            <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
                     </div>
-                    <ul class="env-specs-list">
-                        <li><strong>Operating System:</strong> Windows 11 Pro 64-bit (24H2 / 23H2)</li>
-                        <li><strong>Processor:</strong> AMD Ryzen 7 5800X (8 Cores, 16 Threads, 4.7 GHz Boost)</li>
-                        <li><strong>GPU &amp; Video Engine:</strong> NVIDIA GeForce RTX 4070 (Vulkan API, NVDEC hardware decode)</li>
-                        <li><strong>Display Environment:</strong> 4K UHD 144Hz (HDR10, libplacebo tone-mapping active)</li>
-                        <li><strong>Cold Handoff Latency:</strong> ~0.12s from browser click to active MPV window</li>
-                        <li><strong>Verification Status:</strong> Passed &bull; Zero frame drops on 4K60 HDR YouTube &amp; Stremio streams</li>
-                    </ul>
                 </div>
 
-                <div class="env-card">
-                    <div class="env-card-header">
-                        <span class="env-badge">Reference Rig 2</span>
-                        <span class="env-card-title">Thin &amp; Light Laptop</span>
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <div class="font-medium text-sm text-ink">Step 2: Register Native Messaging Host (HKCU, No Admin)</div>
+                    <p class="mt-1 text-sm text-ink-secondary">Run the setup batch script, select option 1, and paste your Extension ID:</p>
+                    <div class="mt-3 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs">
+                        <code id="cmdHost">Browser-Play-in-MPV\mpv_native_host\Install_Native_Host.bat</code>
+                        <button type="button" class="btn-copy p-1 rounded hover:bg-panel text-ink-secondary" onclick="copyCode('cmdHost', this)" aria-label="Copy host installer path">
+                            <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
                     </div>
-                    <ul class="env-specs-list">
-                        <li><strong>Operating System:</strong> Windows 11 Home / Ubuntu 24.04 LTS (Dual-Boot)</li>
-                        <li><strong>Processor:</strong> Intel Core i5-1240P (12 Cores, 16 Threads, Iris Xe)</li>
-                        <li><strong>GPU &amp; Video Engine:</strong> Intel Iris Xe Graphics (d3d11va / vaapi hardware decode)</li>
-                        <li><strong>Display Environment:</strong> 1080p 60Hz SDR, low-power battery profile</li>
-                        <li><strong>Cold Handoff Latency:</strong> ~0.18s from browser click to active MPV window</li>
-                        <li><strong>Verification Status:</strong> Passed &bull; 0 MB idle background RAM footprint, zero battery drain</li>
-                    </ul>
+                </div>
+
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <div class="font-medium text-sm text-ink">Step 3: Verify Self-Test</div>
+                    <div class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs">
+                        <code id="cmdTest" class="overflow-x-auto">python "Browser-Play-in-MPV\mpv_native_host\mpv_launcher.py" --test</code>
+                        <button type="button" class="btn-copy p-1 rounded hover:bg-panel text-ink-secondary shrink-0" onclick="copyCode('cmdTest', this)" aria-label="Copy test command">
+                            <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
-            <!-- Compatibility Matrix Sub-cards -->
-            <div class="compat-subgrid">
-                <div class="compat-subcard">
-                    <div class="compat-subcard-header">
-                        <svg class="compat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="10"></circle>
-                            <circle cx="12" cy="12" r="4"></circle>
-                            <line x1="21.17" y1="8" x2="12" y2="8"></line>
-                            <line x1="3.95" y1="6.06" x2="8.54" y2="14"></line>
-                            <line x1="10.88" y1="21.94" x2="15.46" y2="14"></line>
-                        </svg>
-                        <span class="compat-subcard-title">Browsers Verified</span>
+            <div class="os-content mt-6 space-y-5" id="content-crossplatform">
+                <div class="p-4 rounded-lg bg-panel border border-hairline text-sm text-ink-secondary space-y-2">
+                    <p>1. Install <code>mpv</code> and <code>python3</code> onto your system PATH.</p>
+                    <p>2. Load <code>Browser-Play-in-MPV/extension</code> unpacked in Chromium Developer Mode and note your Extension ID.</p>
+                    <p>3. Copy <code>com.biraj.play_in_mpv.json</code> into your browser's NativeMessagingHosts folder:</p>
+                    <div class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs text-ink">
+                        <code id="cmdLinux">~/.config/google-chrome/NativeMessagingHosts/</code>
+                        <button type="button" class="btn-copy p-1 rounded hover:bg-panel text-ink-secondary" onclick="copyCode('cmdLinux', this)" aria-label="Copy Linux host folder">
+                            <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                            <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                        </button>
                     </div>
-                    <p class="compat-subcard-desc">
-                        Google Chrome (v120 - v131+), Brave (v1.60+ with Shields), Microsoft Edge (v120+), Vivaldi, and Chromium Manifest V3 runtimes.
-                    </p>
-                </div>
-
-                <div class="compat-subcard">
-                    <div class="compat-subcard-header">
-                        <svg class="compat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                            <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                            <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                        </svg>
-                        <span class="compat-subcard-title">MPV Player &amp; Tools</span>
-                    </div>
-                    <p class="compat-subcard-desc">
-                        MPV v0.37.0+, v0.38.0+, v0.39.0-git (shinchiro / zhongfly builds) with <code>gpu-next</code>, Python 3.9 - 3.12+ (zero pip deps), and yt-dlp 2024.08+.
-                    </p>
-                </div>
-
-                <div class="compat-subcard">
-                    <div class="compat-subcard-header">
-                        <svg class="compat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                        </svg>
-                        <span class="compat-subcard-title">Platforms &amp; Formats</span>
-                    </div>
-                    <p class="compat-subcard-desc">
-                        YouTube Standard Player &amp; Shorts (exact timestamp pause/resume), Stremio Web (auto-pause on stream launch), direct MP4, WebM, HLS m3u8, and magnet links.
-                    </p>
                 </div>
             </div>
         </section>
 
-        <!-- Credits & Acknowledgements Card -->
-        <section class="card" id="credits">
-            <h2>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                </svg>
-                <span>Credits &amp; Acknowledgements</span>
-            </h2>
-            <p style="font-size: clamp(0.85rem, 1.3vw, 0.92rem); color: var(--text-secondary); margin-bottom: 1.25rem; line-height: 1.6;">
-                Play in MPV builds upon foundational open-source tools, extensions, and projects across the multimedia ecosystem:
-            </p>
+        <!-- Visual Showcase -->
+        <section id="screenshots" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+            <h2 class="text-xl font-semibold text-ink">Visual Showcase</h2>
+            <p class="mt-1 text-sm text-ink-secondary">Click any screenshot to enlarge.</p>
+            <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <article class="zoomable-trigger rounded-lg bg-panel border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer" data-img="assets/extension/screenshot_youtube_button.jpg">
+                    <img src="assets/extension/screenshot_youtube_button.jpg" alt="YouTube Player Timestamp Button" class="aspect-video w-full object-cover" loading="lazy">
+                    <div class="gallery-title p-3 text-xs font-medium text-ink">YouTube Timestamp Handoff</div>
+                </article>
+                <article class="zoomable-trigger rounded-lg bg-panel border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer" data-img="assets/extension/screenshot_stremio_menu.jpg">
+                    <img src="assets/extension/screenshot_stremio_menu.jpg" alt="Stremio Web Menu Integration" class="aspect-video w-full object-cover" loading="lazy">
+                    <div class="gallery-title p-3 text-xs font-medium text-ink">Stremio Web Integration</div>
+                </article>
+                <article class="zoomable-trigger rounded-lg bg-panel border border-hairline hover:border-hairline-strong overflow-hidden cursor-pointer" data-img="assets/extension/screenshot_context_menu.jpg">
+                    <img src="assets/extension/screenshot_context_menu.jpg" alt="Universal Context Menu" class="aspect-video w-full object-cover" loading="lazy">
+                    <div class="gallery-title p-3 text-xs font-medium text-ink">Universal Context Menu</div>
+                </article>
+            </div>
+        </section>
 
-            <div class="credits-grid">
-                <div class="credit-card">
-                    <div class="credit-title-wrap">
-                        <span class="credit-name">Francisco Becheli</span>
-                        <span class="credit-role">Concept &amp; Inspiration</span>
-                    </div>
-                    <p class="credit-desc">Author of the original play-in-mpv extension, pioneering lightweight browser-to-mpv Native Messaging workflows.</p>
-                    <a href="https://github.com/baldomo/play-in-mpv" target="_blank" rel="noopener" class="credit-link">
-                        <span>github.com/baldomo/play-in-mpv</span>
-                        <span>&rarr;</span>
-                    </a>
+        <!-- Security & Architecture -->
+        <section id="security" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+            <h2 class="text-xl font-semibold text-ink">Security &amp; Native Messaging Architecture</h2>
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-ink-secondary">
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <strong class="text-ink block">Protocol Allowlist &amp; Flag Isolation</strong>
+                    <span class="mt-1 block"><code>mpv_launcher.py</code> restricts URLs to <code>http</code>, <code>https</code>, <code>magnet</code>, and <code>file</code>, separating targets with <code>--</code> to block CLI flag injection and preserving signed query parameters.</span>
                 </div>
-
-                <div class="credit-card">
-                    <div class="credit-title-wrap">
-                        <span class="credit-name">mpv Media Player Project</span>
-                        <span class="credit-role">Core Playback Engine</span>
-                    </div>
-                    <p class="credit-desc">The industry-leading, scriptable media player delivering pristine playback via gpu-next and libplacebo color management.</p>
-                    <a href="https://mpv.io" target="_blank" rel="noopener" class="credit-link">
-                        <span>mpv.io</span>
-                        <span>&rarr;</span>
-                    </a>
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <strong class="text-ink block">Zero Open Network Ports</strong>
+                    <span class="mt-1 block">Unlike localhost HTTP servers vulnerable to cross-origin port scanning, messages travel solely through Chromium's sandboxed <code>stdin</code>/<code>stdout</code> binary pipe.</span>
                 </div>
+            </div>
+            <pre class="mt-4 p-4 rounded-lg bg-canvas border border-hairline font-mono text-xs text-ink-secondary overflow-x-auto leading-relaxed">Browser UI (YouTube / Stremio Web / Nuvio Web Enhanced / Context Menu)
+  -> chrome.runtime.sendMessage()
+Manifest V3 Service Worker (Event-driven)
+  -> Chrome Native Messaging API (OS stdin/stdout pipe)
+mpv_launcher.py (Protocol check + '--' injection guard)
+  -> mpv.exe &lt;url&gt; [--start=N] [--force-media-title=TITLE]</pre>
+        </section>
 
-                <div class="credit-card">
-                    <div class="credit-title-wrap">
-                        <span class="credit-name">yt-dlp Project</span>
-                        <span class="credit-role">Media Extractor Engine</span>
-                    </div>
-                    <p class="credit-desc">The premier command-line audio/video downloader and streaming resolver utilized by MPV for online media streams.</p>
-                    <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener" class="credit-link">
-                        <span>github.com/yt-dlp/yt-dlp</span>
-                        <span>&rarr;</span>
-                    </a>
+        <!-- Compatibility & FAQ -->
+        <section id="compatibility" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+            <h2 class="text-xl font-semibold text-ink">Verified Environments</h2>
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-ink-secondary">
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <strong class="text-ink block">Desktop Testbench</strong>
+                    <span class="mt-1 block">Windows 11, Ryzen 7 5800X, RTX 4070 (Vulkan/NVDEC), 4K144 HDR10 — ~0.12s handoff latency, 0 dropped frames.</span>
                 </div>
-
-                <div class="credit-card">
-                    <div class="credit-title-wrap">
-                        <span class="credit-name">Biraj Sarkar</span>
-                        <span class="credit-role">Maintainer &amp; Integrator</span>
-                    </div>
-                    <p class="credit-desc">Author of biraj-mpv-conf. Built YouTube Shorts integration, Stremio Web hooks, timestamp auto-pause, and Windows registry installers.</p>
-                    <a href="https://github.com/Biraj2004/biraj-mpv-conf" target="_blank" rel="noopener" class="credit-link">
-                        <span>github.com/Biraj2004/biraj-mpv-conf</span>
-                        <span>&rarr;</span>
-                    </a>
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <strong class="text-ink block">Laptop Testbench</strong>
+                    <span class="mt-1 block">Windows 11 / Ubuntu 24.04, Core i5-1240P (Iris Xe D3D11VA/VAAPI) — ~0.18s handoff latency, 0 MB idle RAM.</span>
                 </div>
             </div>
         </section>
 
-        <!-- FAQ & Troubleshooting Card -->
-        <section class="card" id="faq">
-            <h2>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"></circle>
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-                    <line x1="12" y1="17" x2="12.01" y2="17"></line>
-                </svg>
-                <span>Frequently Asked Questions</span>
-            </h2>
-
-            <div class="faq-item">
-                <div class="faq-q">Does the extension collect or transmit telemetry?</div>
-                <div class="faq-a">No. Play in MPV has zero analytics, zero external network calls, and zero tracking. Communication occurs strictly over local OS pipes on your computer.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-q">Why is a one-time native host registration required?</div>
-                <div class="faq-a">Chromium extensions run in isolated sandboxes and cannot launch arbitrary local binaries directly without an OS registry key (Native Messaging Host) configured by the user.</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-q">How does MPV play members-only or age-restricted videos?</div>
-                <div class="faq-a">The extension hands the canonical URL to MPV. MPV automatically loads your local <code>yt-dlp.conf</code> and exported cookie file (e.g., <code>--cookies</code>).</div>
-            </div>
-
-            <div class="faq-item">
-                <div class="faq-q">What should I do if MPV does not open on click?</div>
-                <div class="faq-a">Run <code>python mpv_launcher.py --test</code> in PowerShell to verify MPV detection. If the notification says "Native host not installed", re-run <code>Install_Native_Host.bat</code> and paste your extension ID.</div>
-            </div>
+        <section id="faq" class="rounded-xl bg-surface border border-hairline p-6 sm:p-8">
+            <h2 class="text-xl font-semibold text-ink">FAQ</h2>
+            <dl class="mt-4 divide-y divide-hairline text-sm">
+                <div class="py-3">
+                    <dt class="font-medium text-ink">Does the extension collect telemetry or browser cookies?</dt>
+                    <dd class="mt-1 text-ink-secondary">No. Zero telemetry or remote calls occur. Authenticated streams use your private on-disk <code>yt-dlp.conf</code> inside mpv.</dd>
+                </div>
+                <div class="py-3">
+                    <dt class="font-medium text-ink">What if clicking Play in MPV does not launch mpv?</dt>
+                    <dd class="mt-1 text-ink-secondary">Run <code>python "Browser-Play-in-MPV\mpv_native_host\mpv_launcher.py" --test</code> in PowerShell to verify your <code>mpv.exe</code> path and HKCU host manifest.</dd>
+                </div>
+            </dl>
         </section>
     </main>
 
-    <!-- Master Footer -->
-    <footer class="site-footer">
-        <div class="container footer-container">
-            <div class="footer-brand">
-                <span class="footer-title">biraj-mpv-conf</span>
-                <p class="footer-desc">Crafted for pristine visual fidelity, performance, and seamless media playback.</p>
-            </div>
-
-            <div class="footer-links-group">
-                <a href="index.html" class="footer-link">MPV Configuration Docs</a>
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf" target="_blank" rel="noopener" class="footer-link">GitHub Repository</a>
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener" class="footer-link">Extension Source</a>
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/LICENSE" target="_blank" rel="noopener" class="footer-link">Apache 2.0 License</a>
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; <span id="currentYear">2026</span> Biraj Sarkar. Open source under Apache 2.0 License.</p>
+    <!-- Footer -->
+    <footer class="border-t border-hairline bg-surface/50 py-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
+            <span>&copy; <span id="currentYear">2026</span> Biraj Sarkar. Apache 2.0 License.</span>
+            <div class="flex gap-5 font-medium text-ink-secondary">
+                <a href="index.html" class="hover:text-ink">Main Suite Docs</a>
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener" class="hover:text-ink">Extension Source</a>
             </div>
         </div>
     </footer>
 
-    <!-- Floating Scroll To Top Button -->
-    <button class="btn-scroll-top" id="scrollTopBtn" aria-label="Scroll to top of page" title="Scroll to top">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="18 15 12 9 6 15"></polyline>
-        </svg>
+    <!-- Scroll Top & Lightbox -->
+    <button type="button" id="scrollTopBtn" aria-label="Scroll to top"
+            class="fixed bottom-6 right-6 z-40 w-10 h-10 rounded-full bg-surface border border-hairline-strong text-ink flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all hover:border-accent shadow-lg">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
 
-    <!-- Fullscreen Lightbox Modal -->
-    <div class="lightbox-modal" id="lightboxModal" aria-hidden="true">
-        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-        <div class="lightbox-content">
-            <button class="lightbox-close" id="lightboxClose" aria-label="Close modal">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
+    <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div id="lightboxBackdrop" class="fixed inset-0 bg-black/90 backdrop-blur-sm"></div>
+        <div class="relative z-10 max-w-5xl w-full flex flex-col items-center">
+            <button type="button" id="lightboxClose" aria-label="Close preview"
+                    class="self-end mb-3 w-10 h-10 rounded-lg bg-surface border border-hairline-strong text-ink hover:text-accent flex items-center justify-center">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
             </button>
-            <img src="" alt="Full resolution preview" id="lightboxImg">
-            <div class="lightbox-caption" id="lightboxCaption"></div>
+            <img id="lightboxImg" src="" alt="Full resolution preview" class="max-h-[78vh] w-auto rounded-lg border border-hairline-strong object-contain bg-black">
+            <div class="mt-3 w-full flex items-center justify-between gap-4 px-1">
+                <div id="lightboxCaption" class="text-sm text-ink-secondary"></div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="lightboxPrev" class="px-3 py-1.5 rounded bg-surface border border-hairline text-xs text-ink">&larr; Prev</button>
+                    <button type="button" id="lightboxNext" class="px-3 py-1.5 rounded bg-surface border border-hairline text-xs text-ink">Next &rarr;</button>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- Core Scripts -->
     <script src="script.js"></script>
-    <script>
-        // Copy snippet helper fallback
-        function copySnippet(id, btn) {
-            copyCode(id, btn);
-        }
-    </script>
 </body>
 </html>

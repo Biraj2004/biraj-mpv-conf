@@ -1,15 +1,14 @@
 /**
- * ==========================================================================
- * Biraj MPV Configuration - Documentation Scripts
- * Dynamic, maintainable, vanilla ES6+ logic with zero dependencies.
- * ==========================================================================
+ * biraj-mpv-conf Documentation Scripts
  */
-
 'use strict';
 
 document.addEventListener('DOMContentLoaded', () => {
     initDynamicYear();
     initMobileNavigation();
+    initHeroViewportTabs();
+    initSpotlightSurfaces();
+    initDownloadRingSimulator();
     initOsTabs();
     initShortcutsFiltering();
     initLightboxModal();
@@ -17,33 +16,19 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollTopButton();
 });
 
-/**
- * 1. Dynamic Year in Footer
- */
 function initDynamicYear() {
     const yearEl = document.getElementById('currentYear');
     if (yearEl) {
-        yearEl.textContent = new Date().getFullYear();
+        yearEl.textContent = String(new Date().getFullYear());
     }
 }
 
-/**
- * 2. Mobile Navigation Drawer Toggle with Background Blur
- */
 function initMobileNavigation() {
     const mobileToggle = document.getElementById('mobileToggle');
     const navLinks = document.getElementById('navLinks');
-    let navBackdrop = document.getElementById('navBackdrop');
+    const navBackdrop = document.getElementById('navBackdrop');
 
-    if (!mobileToggle || !navLinks) return;
-
-    // Create backdrop element dynamically if not present in DOM
-    if (!navBackdrop) {
-        navBackdrop = document.createElement('div');
-        navBackdrop.className = 'nav-backdrop';
-        navBackdrop.id = 'navBackdrop';
-        document.body.appendChild(navBackdrop);
-    }
+    if (!mobileToggle || !navLinks || !navBackdrop) return;
 
     const setMenuState = (open) => {
         navLinks.classList.toggle('open', open);
@@ -54,37 +39,21 @@ function initMobileNavigation() {
 
     mobileToggle.addEventListener('click', (e) => {
         e.stopPropagation();
-        const isOpen = navLinks.classList.contains('open');
-        setMenuState(!isOpen);
+        setMenuState(!navLinks.classList.contains('open'));
     });
 
-    // Close menu when clicking the blurred backdrop
-    navBackdrop.addEventListener('click', () => {
-        setMenuState(false);
+    navBackdrop.addEventListener('click', () => setMenuState(false));
+
+    navLinks.querySelectorAll('.nav-link, .btn-mobile-dl').forEach((link) => {
+        link.addEventListener('click', () => setMenuState(false));
     });
 
-    // Close menu when clicking any nav link or CTA button inside drawer
-    navLinks.querySelectorAll('.nav-link, .btn-mobile-dl').forEach(link => {
-        link.addEventListener('click', () => {
-            setMenuState(false);
-        });
-    });
-
-    // Close menu when clicking outside
-    document.addEventListener('click', (e) => {
-        if (!navLinks.contains(e.target) && !mobileToggle.contains(e.target)) {
-            setMenuState(false);
-        }
-    });
-
-    // Close menu on Escape key
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && navLinks.classList.contains('open')) {
             setMenuState(false);
         }
     });
 
-    // Reset menu on resize to desktop view
     window.addEventListener('resize', () => {
         if (window.innerWidth > 900 && navLinks.classList.contains('open')) {
             setMenuState(false);
@@ -92,42 +61,146 @@ function initMobileNavigation() {
     });
 }
 
-/**
- * 3. Operating System Installation Tab Switcher
- */
-function initOsTabs() {
-    const osTabButtons = document.querySelectorAll('.os-tab-btn');
-    const osContents = document.querySelectorAll('.os-content');
+function initHeroViewportTabs() {
+    const tabs = document.querySelectorAll('.hero-shot-tab');
+    const panels = document.querySelectorAll('.hero-shot-panel');
+    const labelEl = document.getElementById('heroViewportLabel');
 
-    if (!osTabButtons.length || !osContents.length) return;
+    if (!tabs.length || !panels.length) return;
 
-    osTabButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-            const targetOs = btn.getAttribute('data-os');
+    tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            const key = tab.getAttribute('data-hero-shot');
 
-            // Toggle active state on buttons
-            osTabButtons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            tabs.forEach((t) => {
+                const active = t === tab;
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
+                t.classList.toggle('bg-raised', active);
+                t.classList.toggle('text-ink', active);
+                t.classList.toggle('border-hairline-strong', active);
+                t.classList.toggle('text-ink-secondary', !active);
+                t.classList.toggle('border-transparent', !active);
+            });
 
-            // Toggle active state on content panels
-            osContents.forEach(panel => {
-                if (panel.id === `content-${targetOs}`) {
-                    panel.classList.add('active');
-                } else {
-                    panel.classList.remove('active');
+            panels.forEach((panel) => {
+                const match = panel.id === `hero-panel-${key}`;
+                panel.classList.toggle('active', match);
+                if (match && labelEl) {
+                    labelEl.textContent = panel.getAttribute('data-label') || '';
                 }
             });
         });
     });
 }
 
-/**
- * 4. Interactive Shortcuts Table Search & Category Filter
- */
+function initSpotlightSurfaces() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const surfaces = document.querySelectorAll('[data-spotlight]');
+    surfaces.forEach((el) => {
+        el.addEventListener('pointermove', (e) => {
+            const rect = el.getBoundingClientRect();
+            el.style.setProperty('--spot-x', `${e.clientX - rect.left}px`);
+            el.style.setProperty('--spot-y', `${e.clientY - rect.top}px`);
+        });
+    });
+}
+
+function initDownloadRingSimulator() {
+    const slider = document.getElementById('dlSimSlider');
+    const arc = document.getElementById('dlSimArc');
+    const tooltip = document.getElementById('dlSimTooltip');
+    const pctLabel = document.getElementById('dlSimPctLabel');
+    const statusEl = document.getElementById('dlSimStatus');
+    const btn = document.getElementById('dlSimBtn');
+
+    if (!slider || !arc || !tooltip || !pctLabel || !statusEl || !btn) return;
+
+    const circumference = 125.66;
+    const totalMiB = 17.14;
+    let timer = null;
+
+    const render = (pct) => {
+        const clamped = Math.max(0, Math.min(100, Number(pct) || 0));
+        const offset = circumference * (1 - clamped / 100);
+        arc.style.strokeDashoffset = offset.toFixed(2);
+        pctLabel.textContent = `${clamped}%`;
+        slider.value = String(clamped);
+
+        if (clamped >= 100) {
+            statusEl.textContent = 'Already Downloaded';
+            statusEl.className = 'text-emerald';
+            tooltip.textContent = 'Already downloaded: ~/Downloads/MPV-Downloads/Episode.mkv';
+        } else if (clamped >= 96) {
+            statusEl.textContent = 'Post-processing';
+            statusEl.className = 'text-accent';
+            tooltip.textContent = `Muxing metadata & chapters (${clamped}%)`;
+        } else {
+            const doneMiB = ((clamped / 100) * totalMiB).toFixed(2);
+            statusEl.textContent = 'Downloading';
+            statusEl.className = 'text-ink-secondary';
+            tooltip.textContent = `Downloading: ${clamped}% - ${doneMiB} MiB / ${totalMiB.toFixed(2)} MiB`;
+        }
+    };
+
+    slider.addEventListener('input', (e) => {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+        }
+        render(e.target.value);
+    });
+
+    btn.addEventListener('click', () => {
+        if (timer) {
+            clearInterval(timer);
+            timer = null;
+            return;
+        }
+        let val = Number(slider.value) >= 100 ? 0 : Number(slider.value);
+        render(val);
+        timer = setInterval(() => {
+            val += 4;
+            if (val >= 100) {
+                render(100);
+                clearInterval(timer);
+                timer = null;
+                return;
+            }
+            render(val);
+        }, 70);
+    });
+}
+
+function initOsTabs() {
+    const osTabButtons = document.querySelectorAll('.os-tab-btn');
+    const osContents = document.querySelectorAll('.os-content');
+
+    if (!osTabButtons.length || !osContents.length) return;
+
+    osTabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const targetOs = btn.getAttribute('data-os');
+
+            osTabButtons.forEach((b) => {
+                const active = b === btn;
+                b.classList.toggle('active', active);
+                b.classList.toggle('bg-raised', active);
+                b.classList.toggle('text-ink', active);
+                b.classList.toggle('text-ink-secondary', !active);
+            });
+
+            osContents.forEach((panel) => {
+                panel.classList.toggle('active', panel.id === `content-${targetOs}`);
+            });
+        });
+    });
+}
+
 function initShortcutsFiltering() {
     const searchInput = document.getElementById('shortcutSearch');
     const table = document.getElementById('shortcutsTable');
     const filterPills = document.querySelectorAll('.filter-pill');
+    const emptyState = document.getElementById('shortcutsEmptyState');
 
     if (!table) return;
 
@@ -135,23 +208,22 @@ function initShortcutsFiltering() {
     let activeCategory = 'all';
     let searchQuery = '';
 
-    function applyFilters() {
-        rows.forEach(row => {
+    const applyFilters = () => {
+        let visibleCount = 0;
+        rows.forEach((row) => {
             const rowText = row.textContent.toLowerCase();
             const rowCategory = row.getAttribute('data-cat') || '';
-
-            const matchesCategory = (activeCategory === 'all') || (rowCategory === activeCategory);
-            const matchesSearch = !searchQuery || rowText.includes(searchQuery);
-
-            if (matchesCategory && matchesSearch) {
-                row.style.display = '';
-            } else {
-                row.style.display = 'none';
-            }
+            const show = (activeCategory === 'all' || rowCategory === activeCategory)
+                && (!searchQuery || rowText.includes(searchQuery));
+            row.style.display = show ? '' : 'none';
+            if (show) visibleCount += 1;
         });
-    }
 
-    // Text search input listener
+        if (emptyState) {
+            emptyState.classList.toggle('hidden', visibleCount > 0);
+        }
+    };
+
     if (searchInput) {
         searchInput.addEventListener('input', (e) => {
             searchQuery = e.target.value.toLowerCase().trim();
@@ -159,156 +231,148 @@ function initShortcutsFiltering() {
         });
     }
 
-    // Category pills filter listener
-    if (filterPills.length) {
-        filterPills.forEach(pill => {
-            pill.addEventListener('click', () => {
-                filterPills.forEach(p => p.classList.remove('active'));
-                pill.classList.add('active');
-                activeCategory = pill.getAttribute('data-category') || 'all';
-                applyFilters();
+    filterPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+            filterPills.forEach((p) => {
+                const active = p === pill;
+                p.classList.toggle('active', active);
+                p.classList.toggle('bg-accent', active);
+                p.classList.toggle('text-canvas', active);
+                p.classList.toggle('bg-surface', !active);
+                p.classList.toggle('border', !active);
+                p.classList.toggle('border-hairline', !active);
+                p.classList.toggle('text-ink-secondary', !active);
             });
+            activeCategory = pill.getAttribute('data-category') || 'all';
+            applyFilters();
         });
-    }
+    });
 }
 
-/**
- * 5. Fullscreen Image Lightbox Modal
- */
 function initLightboxModal() {
     const modal = document.getElementById('lightboxModal');
     const img = document.getElementById('lightboxImg');
     const caption = document.getElementById('lightboxCaption');
     const closeBtn = document.getElementById('lightboxClose');
     const backdrop = document.getElementById('lightboxBackdrop');
+    const prevBtn = document.getElementById('lightboxPrev');
+    const nextBtn = document.getElementById('lightboxNext');
 
     if (!modal || !img) return;
 
-    function openModal(src, titleText) {
+    const triggers = Array.from(document.querySelectorAll('.zoomable-trigger'));
+    let currentIdx = -1;
+
+    const openModal = (src, titleText, idx = -1) => {
+        currentIdx = idx;
         img.src = src;
         if (caption) caption.textContent = titleText || '';
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
         document.body.classList.add('modal-open');
-    }
+    };
 
-    function closeModal() {
+    const closeModal = () => {
         modal.classList.remove('active');
         modal.setAttribute('aria-hidden', 'true');
         document.body.classList.remove('modal-open');
-    }
+    };
 
-    // Gallery cards zoom trigger
-    document.querySelectorAll('.zoomable-trigger').forEach(card => {
+    const step = (delta) => {
+        if (!triggers.length || currentIdx < 0) return;
+        const nextIdx = (currentIdx + delta + triggers.length) % triggers.length;
+        const el = triggers[nextIdx];
+        const src = el.getAttribute('data-img') || el.querySelector('img')?.src || '';
+        const title = el.querySelector('.gallery-title')?.textContent?.trim() || '';
+        openModal(src, title, nextIdx);
+    };
+
+    triggers.forEach((card, idx) => {
         card.addEventListener('click', () => {
-            const src = card.getAttribute('data-img');
-            const title = card.querySelector('.gallery-title')?.textContent || '';
-            openModal(src, title);
+            const src = card.getAttribute('data-img') || card.querySelector('img')?.src || '';
+            const title = card.querySelector('.gallery-title')?.textContent?.trim() || '';
+            openModal(src, title, idx);
         });
     });
 
-    // Hero preview image zoom trigger
-    const heroImg = document.querySelector('.hero-image');
-    if (heroImg) {
+    document.querySelectorAll('.hero-image').forEach((heroImg) => {
         heroImg.addEventListener('click', () => {
-            openModal(heroImg.src, 'ModernZ Fluent OSC Interface & Seekbar Thumbnails');
+            openModal(
+                heroImg.getAttribute('data-img') || heroImg.src,
+                heroImg.getAttribute('data-title') || heroImg.alt || ''
+            );
         });
-    }
+    });
 
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     if (backdrop) backdrop.addEventListener('click', closeModal);
+    if (prevBtn) prevBtn.addEventListener('click', () => step(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => step(1));
 
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
+        if (!modal.classList.contains('active')) return;
+        if (e.key === 'Escape') closeModal();
+        else if (e.key === 'ArrowLeft') step(-1);
+        else if (e.key === 'ArrowRight') step(1);
     });
 }
 
-/**
- * 6. Dynamic ScrollSpy Navigation Indicator
- */
 function initScrollSpy() {
     const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('.nav-link');
+    const navLinks = document.querySelectorAll('header nav .nav-link');
     const header = document.getElementById('header');
 
-    if (!sections.length || !navLinks.length) return;
+    if (!sections.length && !header) return;
 
     window.addEventListener('scroll', () => {
         const scrollY = window.scrollY;
-
-        // Navbar shadow elevation
         if (header) {
-            if (scrollY > 20) {
-                header.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.4)';
-            } else {
-                header.style.boxShadow = 'none';
-            }
+            header.style.boxShadow = scrollY > 16 ? '0 8px 24px rgba(0, 0, 0, 0.45)' : 'none';
         }
-
-        // Active link tracking
-        sections.forEach(sec => {
-            const top = sec.offsetTop - 72;
+        sections.forEach((sec) => {
+            const top = sec.offsetTop - 92;
             const height = sec.offsetHeight;
             const id = sec.getAttribute('id');
-
             if (scrollY >= top && scrollY < top + height) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${id}`) {
-                        link.classList.add('active');
-                    }
+                navLinks.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
                 });
             }
         });
     }, { passive: true });
 }
 
-/**
- * 7. Smooth Theme-Matched Scroll to Top Button
- */
 function initScrollTopButton() {
     const scrollTopBtn = document.getElementById('scrollTopBtn');
     if (!scrollTopBtn) return;
 
-    // Show/hide based on scroll threshold (400px)
     window.addEventListener('scroll', () => {
-        if (window.scrollY > 400) {
-            scrollTopBtn.classList.add('visible');
-        } else {
-            scrollTopBtn.classList.remove('visible');
-        }
+        const show = window.scrollY > 400;
+        scrollTopBtn.classList.toggle('opacity-100', show);
+        scrollTopBtn.classList.toggle('pointer-events-auto', show);
+        scrollTopBtn.classList.toggle('translate-y-0', show);
+        scrollTopBtn.classList.toggle('opacity-0', !show);
+        scrollTopBtn.classList.toggle('pointer-events-none', !show);
+        scrollTopBtn.classList.toggle('translate-y-2', !show);
     }, { passive: true });
 
-    // Smooth fast scroll back to top
     scrollTopBtn.addEventListener('click', () => {
-        window.scrollTo({
-            top: 0,
-            behavior: 'smooth'
-        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
 
-/**
- * Global Copy-to-Clipboard Helper
- * @param {string} elementId - Target code element ID
- * @param {HTMLElement} btn - The clicked button element
- */
 function copyCode(elementId, btn) {
     const target = document.getElementById(elementId);
     if (!target) return;
+    const text = target.innerText || target.textContent || '';
 
-    const text = target.innerText || target.textContent;
+    const markCopied = () => {
+        if (!btn) return;
+        btn.classList.add('copied');
+        setTimeout(() => btn.classList.remove('copied'), 1800);
+    };
 
-    navigator.clipboard.writeText(text).then(() => {
-        if (btn) {
-            btn.classList.add('copied');
-            setTimeout(() => {
-                btn.classList.remove('copied');
-            }, 2000);
-        }
-    }).catch(err => {
-        console.error('Failed to copy to clipboard: ', err);
-    });
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => {});
+    }
 }

@@ -1,0 +1,259 @@
+@import "tailwindcss";
+@source "../../docs/index.html";
+@source "../../docs/extension.html";
+@source "../../docs/script.js";
+
+@theme {
+  --color-canvas: #09090b;
+  --color-surface: #111216;
+  --color-panel: #16181e;
+  --color-raised: #1e2028;
+  --color-hairline: rgba(244, 244, 245, 0.09);
+  --color-hairline-strong: rgba(244, 244, 245, 0.16);
+
+  --color-ink: #f4f4f5;
+  --color-ink-secondary: #a1a1aa;
+  --color-ink-muted: #71717a;
+
+  --color-accent: #f59e0b;
+  --color-accent-hover: #fbbf24;
+  --color-accent-soft: rgba(245, 158, 11, 0.12);
+  --color-emerald: #34d399;
+
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", "JetBrains Mono", Consolas, monospace;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #27272f #09090b;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(245, 158, 11, 0.25);
+    color: #fafafa;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #27272f;
+    border-radius: 999px;
+    border: 2px solid var(--color-canvas);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #3f3f4a;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    padding: 0.125rem 0.425rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-ink);
+    background-color: #191b22;
+    border: 1px solid rgba(244, 244, 245, 0.14);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+
+  code:not(pre code) {
+    font-family: var(--font-mono);
+    font-size: 0.85em;
+    color: #e4e4e7;
+    background-color: rgba(244, 244, 245, 0.06);
+    border: 1px solid rgba(244, 244, 245, 0.08);
+    padding: 0.1rem 0.35rem;
+    border-radius: 4px;
+  }
+}
+
+/* Interactive cursor-tracking spotlight hairline surface (React Bits inspired) */
+@utility spotlight-surface {
+  position: relative;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  transition: border-color 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      rgba(245, 158, 11, 0.07),
+      transparent 70%
+    );
+    transition: opacity 220ms ease;
+  }
+
+  &:hover {
+    border-color: var(--color-hairline-strong);
+  }
+
+  &:hover::before {
+    opacity: 1;
+  }
+}
+
+/* Nav link active underline indicator */
+.nav-link {
+  color: var(--color-ink-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.4rem 0.65rem;
+  border-radius: 6px;
+  transition: color 150ms ease, background-color 150ms ease;
+  white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--color-ink);
+  background-color: rgba(244, 244, 245, 0.06);
+}
+
+.nav-link.active {
+  color: var(--color-accent);
+}
+
+/* Tabular numeric clarity */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Copy confirmation swap */
+.btn-copy .check-icon {
+  display: none;
+}
+
+.btn-copy.copied .copy-icon {
+  display: none;
+}
+
+.btn-copy.copied .check-icon {
+  display: block;
+  color: var(--color-emerald);
+}
+
+/* Lightbox modal state */
+.lightbox-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightbox-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+body.modal-open,
+body.nav-open {
+  overflow: hidden;
+}
+
+/* Viewport hero tab transition */
+.hero-shot-panel {
+  display: none;
+}
+
+.hero-shot-panel.active {
+  display: block;
+}
+
+/* OS Install tab state */
+.os-content {
+  display: none;
+}
+
+.os-content.active {
+  display: block;
+}
+
+/* Mobile drawer active transition */
+@media (max-width: 900px) {
+  .mobile-drawer {
+    transform: translateX(100%);
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .mobile-drawer.open {
+    transform: translateX(0);
+  }
+
+  .nav-backdrop {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease;
+  }
+
+  .nav-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
