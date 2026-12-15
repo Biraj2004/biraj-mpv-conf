@@ -1582,6 +1582,7 @@ local function draw_circular_disc(ass, cx, cy, r, color_hex, alpha_hex, elem_alp
         min_x = math.min(min_x, x)
         min_y = math.min(min_y, y)
     end
+    if ass.text == "" then ass:append("{}") end
     ass:new_event()
     ass:append("{\\rDefault\\bord0\\shad0\\1c&H" .. osc_color_convert(color_hex) .. "&}")
     ass_append_alpha(ass, { [1] = alpha_hex, [2] = 255, [3] = 255, [4] = 255 }, elem_alpha or 0, nil, anim_override)
@@ -1613,6 +1614,7 @@ local function draw_circular_arc(ass, cx, cy, r_outer, r_inner, start_deg, end_d
         min_y = math.min(min_y, oy, iy)
     end
 
+    if ass.text == "" then ass:append("{}") end
     ass:new_event()
     ass:append("{\\rDefault\\bord0\\shad0\\1c&H" .. osc_color_convert(color_hex) .. "&}")
     ass_append_alpha(ass, { [1] = alpha_hex, [2] = 255, [3] = 255, [4] = 255 }, elem_alpha or 0, nil, anim_override)

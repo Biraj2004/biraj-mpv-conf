@@ -24,6 +24,7 @@ local state = {
     is_image = false,
     url_path = "",
     normalized_url = "",
+    preferred_title = nil,
     downloading = false,
     download_url = nil,
     progress = nil,
@@ -435,12 +436,22 @@ local function make_download_done(target_url, target_dir, meta_path)
     end
 end
 
+local function sanitize_filename_stem(name)
+    if not name or name == "" then return nil end
+    local s = name:gsub('[<>:"/\\|%*?%c]', "_")
+    s = s:gsub("%%", "%%%%")
+    s = s:gsub("^%s+", ""):gsub("[%s%.]+$", "")
+    if #s > 160 then s = s:sub(1, 160):gsub("[%s%.]+$", "") end
+    return s ~= "" and s or nil
+end
+
 local function check_path_url()
     local vt = mp.get_property_native("current-tracks/video")
     state.is_image = vt ~= nil and vt.image == true and vt.albumart ~= true
     state.is_url = false
     state.url_path = ""
     state.normalized_url = ""
+    state.preferred_title = nil
     state.downloaded_path = nil
     state.file_size_normalized = nil
     if size_async_token then
@@ -473,6 +484,7 @@ local function check_path_url()
         msg.info("URL detected.")
 
         if user_opts.download_button then
+            local initial_media_title = mp.get_property("media-title") or ""
             state.file_size_normalized = "Approximating file size..."
             publish_state()
             local size_cmd = { "yt-dlp", "--no-playlist" }
@@ -485,7 +497,7 @@ local function check_path_url()
             end
             table.insert(size_cmd, "--no-download")
             table.insert(size_cmd, "-O")
-            table.insert(size_cmd, "%(filesize,filesize_approx)s")
+            table.insert(size_cmd, "%(filesize,filesize_approx)s|%(extractor_key)s|%(ext)s|%(title)s")
             table.insert(size_cmd, path)
             size_async_token = mp.command_native_async({
                 name = "subprocess",
@@ -496,7 +508,9 @@ local function check_path_url()
             }, function(_, result)
                 size_async_token = nil
                 if state.normalized_url ~= norm then return end
-                local bytes = tonumber(result and result.stdout)
+                local raw_out = (result and result.stdout or ""):match("^([^\r\n]+)") or ""
+                local sz_str, ext_key, vid_ext, ytdlp_title = raw_out:match("^([^|]*)|([^|]*)|([^|]*)|(.*)$")
+                local bytes = tonumber(sz_str or raw_out)
                 if bytes then
                     state.file_size_normalized = utils.format_bytes_humanized(bytes)
                     msg.info("Download size: " .. state.file_size_normalized)
@@ -507,6 +521,15 @@ local function check_path_url()
                     else
                         state.file_size_normalized = "Unknown"
                     end
+                end
+                if ext_key == "Generic" and (vid_ext == "unknown_video" or (ytdlp_title or ""):match("^[%x%-]+$")) then
+                    local live_mt = mp.get_property("media-title") or initial_media_title
+                    local chosen = (live_mt ~= "" and not live_mt:match("^https?://")) and live_mt or nil
+                    if not chosen then
+                        local tail = path:match("^.+/([^/?#]+)")
+                        if tail then chosen = tail:gsub("%.[%w]+$", ""):gsub("%.", " ") end
+                    end
+                    state.preferred_title = sanitize_filename_stem(chosen)
                 end
                 publish_state()
             end)
@@ -555,7 +578,7 @@ local function start_download()
         end
         if user_opts.download_format == "auto" or user_opts.download_format == "selective" then
             table.insert(command, "--remux-video")
-            table.insert(command, "ts>mkv")
+            table.insert(command, "ts>mkv/unknown_video>mkv")
         elseif user_opts.download_format and user_opts.download_format ~= "" then
             table.insert(command, "--remux-video")
             table.insert(command, user_opts.download_format)
@@ -603,8 +626,20 @@ local function start_download()
         end
     end
 
+    local out_tmpl = "%(title)s.%(ext)s"
+    if state.preferred_title and state.preferred_title ~= "" then
+        out_tmpl = state.preferred_title .. ".%(ext)s"
+    elseif not target_url:match("youtube%.com") and not target_url:match("youtu%.be") then
+        local mt = mp.get_property("media-title") or ""
+        local url_no_query = target_url:gsub("[?#].*$", "")
+        if mt ~= "" and not mt:match("^https?://") and (url_no_query:lower():match("%.mkv$") or url_no_query:lower():match("%.mp4$") or url_no_query:lower():match("%.webm$") or url_no_query:lower():match("%.ts$") or target_url:match("/dld/")) then
+            local fallback_stem = sanitize_filename_stem(mt)
+            if fallback_stem then out_tmpl = fallback_stem .. ".%(ext)s" end
+        end
+    end
+
     table.insert(command, "-o")
-    table.insert(command, "%(title)s.%(ext)s")
+    table.insert(command, out_tmpl)
     table.insert(command, "-P")
     table.insert(command, localpath)
     table.insert(command, target_url)
