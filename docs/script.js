@@ -136,7 +136,7 @@ function initDownloadRingSimulator() {
         if (clamped >= 100) {
             statusEl.textContent = 'Already Downloaded';
             statusEl.className = 'text-emerald tabular-nums';
-            tooltip.textContent = 'Already downloaded: MPV-Downloads/Episode.mkv';
+            tooltip.textContent = 'Already downloaded: MPV-Downloads';
         } else if (clamped >= 96) {
             statusEl.textContent = 'Post-processing';
             statusEl.className = 'text-accent tabular-nums';
@@ -363,28 +363,39 @@ function initLightboxModal() {
 }
 
 function initScrollSpy() {
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('header nav .nav-link');
+    const sections = Array.from(document.querySelectorAll('section[id]'));
+    const navLinks = Array.from(document.querySelectorAll('header nav .nav-link'));
     const header = document.getElementById('header');
 
     if (!sections.length && !header) return;
 
-    window.addEventListener('scroll', () => {
+    const updateSpy = () => {
         const scrollY = window.scrollY;
         if (header) {
             header.style.boxShadow = scrollY > 16 ? '0 8px 24px rgba(0, 0, 0, 0.45)' : 'none';
         }
-        sections.forEach((sec) => {
-            const top = sec.offsetTop - 92;
-            const height = sec.offsetHeight;
-            const id = sec.getAttribute('id');
-            if (scrollY >= top && scrollY < top + height) {
-                navLinks.forEach((link) => {
-                    link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
-                });
+        if (!sections.length || !navLinks.length) return;
+
+        let activeId = '';
+        const atBottom = (window.innerHeight + scrollY) >= (document.documentElement.scrollHeight - 24);
+        if (atBottom) {
+            activeId = sections[sections.length - 1].getAttribute('id') || '';
+        } else {
+            for (const sec of sections) {
+                const top = sec.getBoundingClientRect().top;
+                if (top <= 110) {
+                    activeId = sec.getAttribute('id') || '';
+                }
             }
+        }
+
+        navLinks.forEach((link) => {
+            link.classList.toggle('active', Boolean(activeId) && link.getAttribute('href') === `#${activeId}`);
         });
-    }, { passive: true });
+    };
+
+    window.addEventListener('scroll', updateSpy, { passive: true });
+    updateSpy();
 }
 
 function initScrollTopButton() {
@@ -419,5 +430,19 @@ function copyCode(elementId, btn) {
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(markCopied).catch(() => {});
+        return;
+    }
+
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    try {
+        if (document.execCommand('copy')) markCopied();
+    } finally {
+        document.body.removeChild(area);
     }
 }
