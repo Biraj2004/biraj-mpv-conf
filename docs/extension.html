@@ -123,7 +123,7 @@
                 <span>Play in MPV</span>
             </a>
 
-            <nav class="hidden min-[901px]:flex items-center gap-1" aria-label="Primary navigation">
+            <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Primary navigation">
                 <a href="#overview" class="nav-link">Overview</a>
                 <a href="#setup" class="nav-link">Setup</a>
                 <a href="#screenshots" class="nav-link">Screenshots</a>
@@ -134,7 +134,7 @@
 
             <div class="flex items-center gap-2 shrink-0">
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener noreferrer"
-                   class="hidden md:inline-flex btn-ui btn-ui-secondary btn-ui-compact text-ink-secondary hover:text-ink">
+                   class="hidden xl:inline-flex btn-ui btn-ui-secondary btn-ui-compact text-ink-secondary hover:text-ink">
                     <span>Source</span>
                 </a>
                 <a href="#setup" class="hidden sm:inline-flex btn-ui btn-ui-secondary btn-ui-compact">
@@ -150,7 +150,7 @@
                     <span>Download Latest</span>
                 </a>
                 <button id="mobileToggle" type="button"
-                        class="min-[901px]:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong active:scale-95 transition-all cursor-pointer"
+                        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong active:scale-95 transition-all cursor-pointer"
                         aria-label="Toggle Navigation" aria-expanded="false" aria-controls="navLinks">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                         <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -163,8 +163,8 @@
     </header>
 
     <!-- Mobile Backdrop & Drawer -->
-    <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-[55] bg-black/70 backdrop-blur-xs min-[901px]:hidden"></div>
-    <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 z-[60] w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1 min-[901px]:hidden overflow-y-auto" aria-label="Mobile navigation">
+    <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-[55] bg-black/70 backdrop-blur-xs lg:hidden"></div>
+    <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 z-[60] w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1 lg:hidden overflow-y-auto" aria-label="Mobile navigation">
         <a href="#overview" class="nav-link min-h-[44px] flex items-center text-base">Overview</a>
         <a href="#setup" class="nav-link min-h-[44px] flex items-center text-base">Setup Guide</a>
         <a href="#screenshots" class="nav-link min-h-[44px] flex items-center text-base">Screenshots</a>
@@ -174,6 +174,8 @@
         <div class="pt-4 mt-auto border-t border-hairline flex flex-col gap-2.5">
             <a href="https://github.com/Biraj2004/biraj-mpv-conf/releases" target="_blank" rel="noopener noreferrer"
                class="btn-mobile-dl btn-ui btn-ui-primary w-full">Download Latest Release</a>
+            <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener noreferrer"
+               class="btn-mobile-dl btn-ui btn-ui-secondary w-full">Extension Source</a>
             <a href="index.html" class="btn-mobile-dl btn-ui btn-ui-secondary w-full">Main mpv Config Docs</a>
         </div>
     </nav>
@@ -435,7 +437,7 @@ mpv_launcher.py (Protocol check + '--' injection guard)
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
-            <img id="lightboxImg" src="" alt="Full resolution preview" class="max-h-[72dvh] w-auto max-w-full rounded-lg border border-hairline-strong object-contain bg-black">
+            <img id="lightboxImg" src="" alt="Full resolution preview" class="max-h-[75svh] w-auto max-w-full rounded-lg border border-hairline-strong object-contain bg-black">
             <div class="mt-3 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
                 <div id="lightboxCaption" class="text-sm text-ink-secondary"></div>
                 <div class="flex items-center gap-2 shrink-0">

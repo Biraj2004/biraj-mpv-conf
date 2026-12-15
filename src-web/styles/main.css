@@ -37,14 +37,30 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
+    width: 100%;
+    overflow-x: clip;
   }
 
   body {
-    min-height: 100dvh;
+    min-height: 100svh;
+    width: 100%;
     background-color: var(--color-canvas);
     color: var(--color-ink);
     line-height: 1.6;
     overflow-x: clip;
+  }
+
+  #header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backdrop-filter: blur(12px);
   }
 
   ::selection {
@@ -134,6 +150,8 @@
     border: 1px solid rgba(244, 244, 245, 0.08);
     padding: 0.1rem 0.35rem;
     border-radius: 4px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 }
 
@@ -224,6 +242,11 @@
     transform: scale(0.98);
   }
 
+  @media (max-width: 390px) {
+    padding: 0.375rem 0.4rem;
+    font-size: 0.7rem;
+  }
+
   &[aria-selected="true"],
   &.is-active {
     color: var(--color-ink);
@@ -303,10 +326,16 @@
   color: var(--color-ink-secondary);
   font-size: 0.875rem;
   font-weight: 500;
-  padding: 0.45rem 0.65rem;
+  padding: 0.45rem 0.5rem;
   border-radius: 6px;
   transition: color 150ms ease, background-color 150ms ease;
   white-space: nowrap;
+}
+
+@media (min-width: 1280px) {
+  .nav-link {
+    padding: 0.45rem 0.65rem;
+  }
 }
 
 .nav-link:hover,
@@ -391,7 +420,7 @@
   display: block;
 }
 
-/* Lightbox modal with dynamic viewport height & safe-area support */
+/* Lightbox modal pinned to fixed viewport with safe-area support (no dynamic dvh reflow) */
 .lightbox-modal {
   position: fixed;
   inset: 0;
@@ -399,7 +428,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 100dvh;
   padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
   opacity: 0;
   pointer-events: none;
@@ -416,11 +444,11 @@ body.nav-open {
   overflow: hidden;
 }
 
-/* Mobile drawer using 100dvh and explicit visibility/transform */
+/* Mobile drawer pinned via top/bottom offsets (avoids URL-bar dvh reflow jitter) */
 .mobile-drawer {
   top: 4rem;
+  bottom: 0;
   right: 0;
-  height: calc(100dvh - 4rem);
   padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
   transform: translate3d(100%, 0, 0);
   visibility: hidden;
@@ -436,7 +464,7 @@ body.nav-open {
 }
 
 .nav-backdrop {
-  height: 100dvh;
+  inset: 0;
   opacity: 0;
   pointer-events: none;
   transition: opacity 200ms ease;

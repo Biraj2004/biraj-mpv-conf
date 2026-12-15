@@ -143,7 +143,7 @@
                 <span>biraj-mpv-conf</span>
             </a>
 
-            <nav class="hidden min-[901px]:flex items-center gap-1" aria-label="Primary navigation">
+            <nav class="hidden lg:flex items-center gap-0.5 xl:gap-1" aria-label="Primary navigation">
                 <a href="#features" class="nav-link">Architecture</a>
                 <a href="#screenshots" class="nav-link">Gallery</a>
                 <a href="#installation" class="nav-link">Install</a>
@@ -175,7 +175,7 @@
                     <span>Get ZIP</span>
                 </a>
                 <button id="mobileToggle" type="button"
-                        class="min-[901px]:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong active:scale-95 transition-all cursor-pointer"
+                        class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong active:scale-95 transition-all cursor-pointer"
                         aria-label="Toggle Navigation" aria-expanded="false" aria-controls="navLinks">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                         <line x1="4" y1="7" x2="20" y2="7"></line>
@@ -187,9 +187,9 @@
         </div>
     </header>
 
-    <!-- Mobile Backdrop & Drawer (uses 100dvh + safe-area padding) -->
-    <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-[55] bg-black/70 backdrop-blur-xs min-[901px]:hidden"></div>
-    <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 z-[60] w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1 min-[901px]:hidden overflow-y-auto" aria-label="Mobile navigation">
+    <!-- Mobile Backdrop & Drawer (fixed inset + safe-area padding) -->
+    <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-[55] bg-black/70 backdrop-blur-xs lg:hidden"></div>
+    <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 z-[60] w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1 lg:hidden overflow-y-auto" aria-label="Mobile navigation">
         <a href="#features" class="nav-link min-h-[44px] flex items-center text-base">Architecture</a>
         <a href="#screenshots" class="nav-link min-h-[44px] flex items-center text-base">Visual Gallery</a>
         <a href="#installation" class="nav-link min-h-[44px] flex items-center text-base">Installation</a>
@@ -214,7 +214,7 @@
     <!-- Main Hero: Asymmetric Product Viewport -->
     <section class="pt-8 pb-14 sm:pt-14 sm:pb-20 border-b border-hairline">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <div class="lg:col-span-5 flex flex-col items-start">
+            <div class="lg:col-span-5 min-w-0 flex flex-col items-start">
                 <div class="mt-4 flex flex-wrap items-center gap-2 text-xs font-mono">
                     <a href="https://mpv.io/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-md bg-surface border border-hairline text-ink-secondary hover:text-ink hover:border-hairline-strong transition-colors">mpv v0.38+</a>
                     <a href="https://mpv.io/manual/master/#options-vo" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-md bg-surface border border-hairline text-ink-secondary hover:text-ink hover:border-hairline-strong transition-colors">gpu-next</a>
@@ -261,7 +261,7 @@
             </div>
 
             <!-- Zero-CLS Interactive Player Viewport -->
-            <div class="lg:col-span-7">
+            <div class="lg:col-span-7 min-w-0">
                 <div class="rounded-xl bg-surface border border-hairline-strong overflow-hidden shadow-[0_24px_64px_rgba(0,0,0,0.55)]">
                     <!-- Fixed single-line status header (never wraps -> 0px vertical shift) -->
                     <div class="h-10 px-3.5 bg-panel border-b border-hairline flex items-center justify-between gap-3">
@@ -338,7 +338,7 @@
 
             <!-- Interactive Spotlight Row 1: Stream Download Engine Showcase -->
             <div class="mt-10 rounded-xl spotlight-surface p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center" data-spotlight>
-                <div class="lg:col-span-7">
+                <div class="lg:col-span-7 min-w-0">
                     <div class="flex flex-wrap items-center gap-2.5">
                         <span class="font-mono text-xs px-2 py-0.5 rounded bg-accent/15 text-accent border border-accent/25">scripts/download_manager.lua</span>
                         <span class="font-mono text-xs text-ink-muted">via user-data IPC</span>
@@ -362,7 +362,7 @@
                 </div>
 
                 <!-- Interactive Circular Ring Simulator (Fixed-height tooltip prevents vertical shifts) -->
-                <div class="lg:col-span-5 rounded-xl bg-canvas border border-hairline p-4 sm:p-5">
+                <div class="lg:col-span-5 min-w-0 rounded-xl bg-canvas border border-hairline p-4 sm:p-5">
                     <div class="flex items-center justify-between text-xs font-mono mb-3">
                         <span class="text-ink-muted">Interactive Ring Preview</span>
                         <span id="dlSimStatus" class="text-ink-secondary tabular-nums">Downloading</span>
@@ -417,7 +417,7 @@
 
             <!-- Asymmetric 2-Column Split: Color Pipeline vs Reference Hardware -->
             <div class="mt-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-7 rounded-xl spotlight-surface p-5 sm:p-7" data-spotlight>
+                <div class="lg:col-span-7 min-w-0 rounded-xl spotlight-surface p-5 sm:p-7" data-spotlight>
                     <h3 class="text-lg font-semibold text-ink">Color Pipeline, Tone-Mapping &amp; Ultra HDR Captures</h3>
                     <div class="mt-4 divide-y divide-hairline text-sm">
                         <div class="py-3 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4">
@@ -439,7 +439,7 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-5 rounded-xl bg-surface border border-hairline p-5 sm:p-7 flex flex-col justify-between">
+                <div class="lg:col-span-5 min-w-0 rounded-xl bg-surface border border-hairline p-5 sm:p-7 flex flex-col justify-between">
                     <div>
                         <h3 class="text-lg font-semibold text-ink">Reference Benchmark System</h3>
                         <p class="mt-1.5 text-sm text-ink-secondary">
@@ -883,9 +883,9 @@
                     <table class="w-full text-left border-collapse text-sm" id="shortcutsTable">
                         <thead>
                             <tr class="bg-panel border-b border-hairline text-xs font-medium text-ink-secondary">
-                                <th class="py-3 px-4 w-56">Shortcut</th>
-                                <th class="py-3 px-4 min-w-[260px]">Action</th>
-                                <th class="py-3 px-4 w-32 text-right">Group</th>
+                                <th class="py-3 px-3 sm:px-4 sm:w-56">Shortcut</th>
+                                <th class="py-3 px-3 sm:px-4 sm:min-w-[260px]">Action</th>
+                                <th class="py-3 px-3 sm:px-4 sm:w-32 text-right">Group</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-hairline">
@@ -1082,7 +1082,7 @@ blend-subtitles=no
 
             <!-- Consolidated Custom Paths, Quoting Rules & Do-Not-Touch Cache Policy -->
             <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch" id="paths-cache">
-                <div class="lg:col-span-7 rounded-xl bg-surface border border-hairline overflow-hidden flex flex-col">
+                <div class="lg:col-span-7 min-w-0 rounded-xl bg-surface border border-hairline overflow-hidden flex flex-col">
                     <div class="px-5 py-3.5 bg-panel border-b border-hairline flex flex-wrap items-center justify-between gap-2">
                         <h3 class="text-sm sm:text-base font-semibold text-ink">All Customizable Paths in One Place</h3>
                         <span class="font-mono text-[11px] uppercase tracking-wider text-ink-muted">Edit Only These</span>
@@ -1146,7 +1146,7 @@ blend-subtitles=no
                     </div>
                 </div>
 
-                <div class="lg:col-span-5 flex flex-col gap-4">
+                <div class="lg:col-span-5 min-w-0 flex flex-col gap-4">
                     <div class="rounded-xl bg-surface border border-hairline p-5">
                         <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accent">
                             <span>Quoting Rule</span>
@@ -1303,7 +1303,7 @@ blend-subtitles=no
         </svg>
     </button>
 
-    <!-- Fullscreen Lightbox Modal (with dynamic dvh bounds + counter telemetry) -->
+    <!-- Fullscreen Lightbox Modal (fixed inset + svh image bound for zero dvh reflow) -->
     <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Screenshot preview">
         <div id="lightboxBackdrop" class="fixed inset-0 bg-black/90 backdrop-blur-sm cursor-pointer"></div>
         <div class="relative z-10 max-w-6xl w-full flex flex-col items-center">
@@ -1317,7 +1317,7 @@ blend-subtitles=no
                     </svg>
                 </button>
             </div>
-            <img id="lightboxImg" src="" alt="Full resolution preview" class="max-h-[72dvh] w-auto max-w-full rounded-lg border border-hairline-strong object-contain bg-black">
+            <img id="lightboxImg" src="" alt="Full resolution preview" class="max-h-[75svh] w-auto max-w-full rounded-lg border border-hairline-strong object-contain bg-black">
             <div class="mt-3 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
                 <div id="lightboxCaption" class="text-sm text-ink-secondary"></div>
                 <div class="flex items-center gap-2 shrink-0">
