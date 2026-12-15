@@ -92,8 +92,20 @@
     cursor: not-allowed;
   }
 
-  section[id] {
+  [id] {
     scroll-margin-top: 84px;
+  }
+
+  /* Full-bleed banded sections carry outer vertical padding (py-14 / sm:py-24);
+     tuck the previous section divider cleanly behind the 64px header so headings land with ~28-32px breathing room. */
+  section[id].py-14 {
+    scroll-margin-top: 28px;
+  }
+
+  @media (min-width: 640px) {
+    section[id].py-14 {
+      scroll-margin-top: 0px;
+    }
   }
 
   kbd {

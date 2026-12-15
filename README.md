@@ -445,7 +445,7 @@ sub-border-color="#000000"
 # Wrap screenshot-directory in double quotes ("...") if your custom path contains spaces
 screenshot-directory=~/Pictures/MPV-Screenshots
 screenshot-format=jpg
-screenshot-jpeg-quality=99
+screenshot-jpeg-quality=100
 screenshot-high-bit-depth=no
 screenshot-tag-colorspace=no
 ```
