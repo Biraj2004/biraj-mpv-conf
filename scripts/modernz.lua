@@ -961,7 +961,7 @@ local function draw_tooltip(ass, tx, ty, width, style, label, alpha)
     local box_w = math.max(width + 2 * ph, min_w)
     -- draw tooltip box
     ass:new_event()
-    ass:append("{\\rDefault\\alpha&H4D&}")
+    ass:append("{\\rDefault\\alpha&H00&}")
     ass:pos(tx - box_w / 2, ty - fs - pv)
     ass:an(7)
     ass:append(osc_styles.tooltip_box)
