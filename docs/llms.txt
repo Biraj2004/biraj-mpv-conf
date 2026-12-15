@@ -29,7 +29,7 @@ git clone https://github.com/biraj2004/biraj-mpv-conf.git ~/.config/mpv
 
 ## Core Configuration Files
 
-- [mpv.conf](https://github.com/biraj2004/biraj-mpv-conf/blob/main/mpv.conf): Core renderer (`gpu-next`), `hwdec=auto-safe`, HDR tone mapping, RAM cache (`150 MiB`/`50 MiB` local, `450 MiB`/`150 MiB` network), WASAPI `90ms` audio buffer, subtitle styling (`sub-font-size=50`), and conditional profiles (`Video`, `Image`, `Window-PiP`, `night-audio`, `q-*`, `protocol.*`).
+- [mpv.conf](https://github.com/biraj2004/biraj-mpv-conf/blob/main/mpv.conf): Core renderer (`gpu-next`), `hwdec=auto-safe`, HDR tone mapping, RAM cache (`150 MiB`/`50 MiB` local, `450 MiB`/`150 MiB` network), WASAPI `90ms` audio buffer, subtitle styling (`sub-font-size=51`), and conditional profiles (`Video`, `Image`, `Window-PiP`, `night-audio`, `q-*`, `protocol.*`).
 - [input.conf](https://github.com/biraj2004/biraj-mpv-conf/blob/main/input.conf): Custom keyboard and mouse bindings.
 - [yt-dlp.conf](https://github.com/biraj2004/biraj-mpv-conf/blob/main/yt-dlp.conf): Stream extraction defaults for web playback and downloads.
 
@@ -46,7 +46,7 @@ git clone https://github.com/biraj2004/biraj-mpv-conf.git ~/.config/mpv
 
 ## Companion Suites
 
-- [Browser-Play-in-MPV](https://github.com/biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV): Manifest V3 Chromium extension (`0 MB` idle Service Worker, OS stdin/stdout Native Messaging IPC, supports YouTube Watch/Shorts, Stremio Web, Nuvio Web Enhanced, context menu).
+- [Browser-Play-in-MPV](https://github.com/biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV): Manifest V3 Chromium extension (`v1.2.0`, `0 MB` idle Service Worker, OS stdin/stdout Native Messaging IPC, supports YouTube Watch/Shorts, Stremio Web, Nuvio Web Enhanced, context menu). Packaged releases: https://github.com/Biraj2004/biraj-mpv-conf/releases
 - [Stremio-Play-in-MPV](https://github.com/biraj2004/biraj-mpv-conf/tree/main/Stremio-Play-in-MPV): Idempotent Stremio Desktop integration for Windows and macOS with automatic `.bak` backups.
 - [Windows-Context-Menu](https://github.com/biraj2004/biraj-mpv-conf/tree/main/Windows-Context-Menu): No-admin `HKCU` Windows Explorer context menu registration.
 - [Win_Set_MPV_As_Default_Video_Player.bat](https://github.com/biraj2004/biraj-mpv-conf/blob/main/Win_Set_MPV_As_Default_Video_Player.bat): Registers 81 media extensions on Windows while keeping `.ts` safe.

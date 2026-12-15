@@ -45,10 +45,10 @@
           "name": "Play in MPV Browser Extension",
           "applicationCategory": "BrowserExtension",
           "operatingSystem": "Windows, Linux, macOS",
-          "softwareVersion": "1.1.0",
+          "softwareVersion": "1.2.0",
           "license": "https://opensource.org/licenses/Apache-2.0",
           "url": "https://biraj2004.github.io/biraj-mpv-conf/extension.html",
-          "downloadUrl": "https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV",
+          "downloadUrl": "https://github.com/Biraj2004/biraj-mpv-conf/releases",
           "author": {
             "@type": "Person",
             "name": "Biraj Sarkar",
@@ -133,12 +133,21 @@
             </nav>
 
             <div class="flex items-center gap-2 shrink-0">
-                <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener"
-                   class="hidden sm:inline-flex btn-ui btn-ui-secondary btn-ui-compact text-ink-secondary hover:text-ink">
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener noreferrer"
+                   class="hidden md:inline-flex btn-ui btn-ui-secondary btn-ui-compact text-ink-secondary hover:text-ink">
                     <span>Source</span>
                 </a>
-                <a href="#setup" class="hidden sm:inline-flex btn-ui btn-ui-primary btn-ui-compact">
+                <a href="#setup" class="hidden sm:inline-flex btn-ui btn-ui-secondary btn-ui-compact">
                     <span>Setup Guide</span>
+                </a>
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf/releases" target="_blank" rel="noopener noreferrer"
+                   class="hidden sm:inline-flex btn-ui btn-ui-primary btn-ui-compact">
+                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Download Latest</span>
                 </a>
                 <button id="mobileToggle" type="button"
                         class="min-[901px]:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong active:scale-95 transition-all cursor-pointer"
@@ -162,7 +171,9 @@
         <a href="#security" class="nav-link min-h-[44px] flex items-center text-base">Security</a>
         <a href="#compatibility" class="nav-link min-h-[44px] flex items-center text-base">Compatibility</a>
         <a href="#faq" class="nav-link min-h-[44px] flex items-center text-base">FAQ</a>
-        <div class="pt-4 mt-auto border-t border-hairline">
+        <div class="pt-4 mt-auto border-t border-hairline flex flex-col gap-2.5">
+            <a href="https://github.com/Biraj2004/biraj-mpv-conf/releases" target="_blank" rel="noopener noreferrer"
+               class="btn-mobile-dl btn-ui btn-ui-primary w-full">Download Latest Release</a>
             <a href="index.html" class="btn-mobile-dl btn-ui btn-ui-secondary w-full">Main mpv Config Docs</a>
         </div>
     </nav>
@@ -173,7 +184,7 @@
             <div class="max-w-2xl">
                 <div class="flex items-center gap-3">
                     <img src="assets/extension/icon128.png" alt="Play in MPV Extension Icon" class="w-11 h-11 rounded-lg border border-hairline">
-                    <span class="font-mono text-xs text-ink-secondary">Manifest V3 &bull; Native Messaging IPC</span>
+                    <span class="font-mono text-xs text-ink-secondary">v1.2.0 &bull; Manifest V3 &bull; Native Messaging IPC</span>
                 </div>
                 <h1 class="mt-4 text-3xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink">
                     Send browser streams straight to local mpv.
@@ -182,7 +193,16 @@
                     Chromium companion for Chrome, Brave, Edge, and Opera. Hand off YouTube timestamps, Stremio Web streams, Nuvio Web Enhanced links, or any context-menu video with zero local background servers.
                 </p>
                 <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="#setup" class="btn-ui btn-ui-primary w-full sm:w-auto">
+                    <a href="https://github.com/Biraj2004/biraj-mpv-conf/releases" target="_blank" rel="noopener noreferrer"
+                       class="btn-ui btn-ui-primary w-full sm:w-auto">
+                        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        <span>Download Latest Release</span>
+                    </a>
+                    <a href="#setup" class="btn-ui btn-ui-secondary w-full sm:w-auto">
                         Install &amp; Register Host
                     </a>
                     <a href="index.html" class="btn-ui btn-ui-secondary w-full sm:w-auto">
@@ -244,10 +264,20 @@
 
             <div class="os-content active mt-6 space-y-4" id="content-windows" role="tabpanel">
                 <div class="p-4 rounded-lg bg-panel border border-hairline">
-                    <div class="font-medium text-sm text-ink">Step 1: Load Unpacked Extension</div>
-                    <p class="mt-1 text-sm text-ink-secondary">Enable Developer mode in <code>chrome://extensions</code> (or Brave / Edge / Opera), choose Load unpacked, and copy the 32-character Extension ID:</p>
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="font-medium text-sm text-ink">Step 1: Download Latest Release from GitHub Releases</div>
+                        <a href="https://github.com/Biraj2004/biraj-mpv-conf/releases" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-accent hover:underline">Open Releases &nearr;</a>
+                    </div>
+                    <p class="mt-1 text-sm text-ink-secondary">
+                        Download the latest <code>play-in-mpv-v*.zip</code> archive (and verify with <code>SHA256SUMS</code> if desired) from <a href="https://github.com/Biraj2004/biraj-mpv-conf/releases" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">GitHub Releases</a>, then extract it to a permanent local folder.
+                    </p>
+                </div>
+
+                <div class="p-4 rounded-lg bg-panel border border-hairline">
+                    <div class="font-medium text-sm text-ink">Step 2: Load Unpacked Extension</div>
+                    <p class="mt-1 text-sm text-ink-secondary">Enable Developer mode in <code>chrome://extensions</code> (or Brave / Edge / Opera), choose Load unpacked on the extracted <code>extension</code> folder, and copy the 32-character Extension ID:</p>
                     <div class="mt-3 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs">
-                        <code id="cmdUnpackedWin" class="truncate text-ink">Browser-Play-in-MPV\extension</code>
+                        <code id="cmdUnpackedWin" class="truncate text-ink">extension</code>
                         <button type="button" class="btn-copy" onclick="copyCode('cmdUnpackedWin', this)" aria-label="Copy extension folder">
                             <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
@@ -256,10 +286,10 @@
                 </div>
 
                 <div class="p-4 rounded-lg bg-panel border border-hairline">
-                    <div class="font-medium text-sm text-ink">Step 2: Register Native Messaging Host (HKCU, No Admin)</div>
-                    <p class="mt-1 text-sm text-ink-secondary">Run the setup batch script, select option 1, and paste your Extension ID:</p>
+                    <div class="font-medium text-sm text-ink">Step 3: Register Native Messaging Host (HKCU, No Admin)</div>
+                    <p class="mt-1 text-sm text-ink-secondary">Run the setup batch script inside the extracted release folder (or repo), select option <code>1</code>, and paste your Extension ID:</p>
                     <div class="mt-3 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs">
-                        <code id="cmdHost" class="truncate text-ink">Browser-Play-in-MPV\mpv_native_host\Install_Native_Host.bat</code>
+                        <code id="cmdHost" class="truncate text-ink">mpv_native_host\Install_Native_Host.bat</code>
                         <button type="button" class="btn-copy" onclick="copyCode('cmdHost', this)" aria-label="Copy host installer path">
                             <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
@@ -268,9 +298,9 @@
                 </div>
 
                 <div class="p-4 rounded-lg bg-panel border border-hairline">
-                    <div class="font-medium text-sm text-ink">Step 3: Verify Self-Test</div>
+                    <div class="font-medium text-sm text-ink">Step 4: Verify Self-Test</div>
                     <div class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs">
-                        <code id="cmdTest" class="overflow-x-auto text-ink">python "Browser-Play-in-MPV\mpv_native_host\mpv_launcher.py" --test</code>
+                        <code id="cmdTest" class="overflow-x-auto text-ink">python "mpv_native_host\mpv_launcher.py" --test</code>
                         <button type="button" class="btn-copy shrink-0" onclick="copyCode('cmdTest', this)" aria-label="Copy test command">
                             <svg class="copy-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                             <svg class="check-icon w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
@@ -281,9 +311,9 @@
 
             <div class="os-content mt-6 space-y-4" id="content-crossplatform" role="tabpanel">
                 <div class="p-4 rounded-lg bg-panel border border-hairline text-sm text-ink-secondary space-y-2">
-                    <p>1. Install <code>mpv</code> and <code>python3</code> onto your system PATH.</p>
-                    <p>2. Load <code>Browser-Play-in-MPV/extension</code> unpacked in Chromium Developer Mode and note your Extension ID.</p>
-                    <p>3. Copy <code>com.biraj.play_in_mpv.json</code> into your browser's NativeMessagingHosts folder:</p>
+                    <p>1. Download the latest <code>play-in-mpv-v*.zip</code> from <a href="https://github.com/Biraj2004/biraj-mpv-conf/releases" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">GitHub Releases</a>, and ensure <code>mpv</code> and <code>python3</code> are installed on <code>PATH</code>.</p>
+                    <p>2. Load the extracted <code>extension/</code> folder unpacked in Chromium Developer Mode and note your Extension ID.</p>
+                    <p>3. Copy and point <code>com.biraj.play_in_mpv.json</code> in your browser's NativeMessagingHosts folder to <code>mpv_launcher.py</code>:</p>
                     <div class="mt-2 flex items-center justify-between gap-2 px-3 py-2 rounded bg-canvas border border-hairline font-mono text-xs text-ink">
                         <code id="cmdLinux" class="truncate">~/.config/google-chrome/NativeMessagingHosts/</code>
                         <button type="button" class="btn-copy" onclick="copyCode('cmdLinux', this)" aria-label="Copy Linux host folder">
@@ -338,15 +368,15 @@ mpv_launcher.py (Protocol check + '--' injection guard)
 
         <!-- Compatibility & FAQ -->
         <section id="compatibility" class="rounded-xl bg-surface border border-hairline p-5 sm:p-8">
-            <h2 class="text-xl font-semibold text-ink">Verified Environments</h2>
+            <h2 class="text-xl font-semibold text-ink">Verified Environments &amp; Test Suite</h2>
             <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm text-ink-secondary">
                 <div class="p-4 rounded-lg bg-panel border border-hairline">
-                    <strong class="text-ink block">Desktop Testbench</strong>
-                    <span class="mt-1 block">Windows 11, Ryzen 7 5800X, RTX 4070 (Vulkan/NVDEC), 4K144 HDR10 — ~0.12s handoff latency, 0 dropped frames.</span>
+                    <strong class="text-ink block">Verified Hardware &amp; Browsers</strong>
+                    <span class="mt-1 block">Windows 11 (Intel Core i5-10300H, GTX 1650 Ti 4GB / Intel UHD 630, 16 GB DDR4) across Chrome, Brave, Edge, and Opera Manifest V3 with <code>0 MB</code> idle worker RAM and HKCU Native Messaging.</span>
                 </div>
                 <div class="p-4 rounded-lg bg-panel border border-hairline">
-                    <strong class="text-ink block">Laptop Testbench</strong>
-                    <span class="mt-1 block">Windows 11 / Ubuntu 24.04, Core i5-1240P (Iris Xe D3D11VA/VAAPI) — ~0.18s handoff latency, 0 MB idle RAM.</span>
+                    <strong class="text-ink block">CI-Tested Packaging &amp; Security</strong>
+                    <span class="mt-1 block">Every release validates 8 Node context-menu/bridge tests (<code>context-menu.test.mjs</code>) and 4 Python privacy/host tests (<code>test_native_privacy.py</code>) before publishing signed archives + <code>SHA256SUMS</code> on <a href="https://github.com/Biraj2004/biraj-mpv-conf/releases" target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">GitHub Releases</a>.</span>
                 </div>
             </div>
         </section>
@@ -368,7 +398,7 @@ mpv_launcher.py (Protocol check + '--' injection guard)
                 </div>
                 <div class="py-3.5 last:pb-0">
                     <dt class="font-medium text-ink">What if clicking Play in MPV does not launch mpv?</dt>
-                    <dd class="mt-1 text-ink-secondary">Run <code>python "Browser-Play-in-MPV\mpv_native_host\mpv_launcher.py" --test</code> in PowerShell to verify your <code>mpv.exe</code> path, confirm your 32-character Extension ID via <code>Install_Native_Host.bat</code>, and reload the extension card in <code>chrome://extensions</code>.</dd>
+                    <dd class="mt-1 text-ink-secondary">Run <code>python "mpv_native_host\mpv_launcher.py" --test</code> inside the extracted release folder (or <code>Browser-Play-in-MPV\</code>) to verify your <code>mpv.exe</code> path, confirm your 32-character Extension ID via <code>Install_Native_Host.bat</code>, and reload the extension card in <code>chrome://extensions</code>.</dd>
                 </div>
             </dl>
         </section>
@@ -379,6 +409,7 @@ mpv_launcher.py (Protocol check + '--' injection guard)
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
             <span>&copy; <span id="currentYear">2026</span> Biraj Sarkar. Apache 2.0 License.</span>
             <div class="flex flex-wrap gap-5 font-medium text-ink-secondary">
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf/releases" target="_blank" rel="noopener noreferrer" class="hover:text-ink">Releases</a>
                 <a href="index.html" class="hover:text-ink">Main mpv Config Docs</a>
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener" class="hover:text-ink">Extension Source</a>
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" class="hover:text-ink">Contributing</a>

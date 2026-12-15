@@ -436,7 +436,7 @@ alang=hi,en,ja
 slang=en,enm
 
 # Subtitle Styling
-sub-font-size=50
+sub-font-size=51
 sub-color="#FFFFFF"
 sub-border-size=1.8
 sub-border-color="#000000"

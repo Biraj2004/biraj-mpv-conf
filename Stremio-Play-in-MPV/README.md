@@ -77,7 +77,7 @@ By default, Stremio only includes an option for *"Play in VLC"*. This integratio
    - Full 450MiB forward RAM cache (150MiB back-buffer) + 16s readahead.
    - Dynamic HDR10+ / Dolby Vision tone-mapping.
    - Anti-spam audio & subtitle track cycling (<kbd>v</kbd> / <kbd>j</kbd> / <kbd>b</kbd>).
-   - High-contrast 50px styled subtitles.
+   - High-contrast 51px styled subtitles.
    - One-click ModernZ circular stream downloading (`download_manager.lua`) with Real-Debrid / `.m3u` `unknown_video>mkv` remux support.
 
 ---

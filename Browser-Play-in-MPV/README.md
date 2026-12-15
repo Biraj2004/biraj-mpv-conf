@@ -11,7 +11,7 @@
 **Open any link, YouTube video, Stremio stream, or Nuvio playback in your local [MPV media player](https://mpv.io/) directly from Brave, Chrome, or Edge.**
 
 [![Part of biraj-mpv-conf](https://img.shields.io/badge/Suite-biraj--mpv--conf-18181b?style=for-the-badge&logo=github&logoColor=f59e0b)](https://github.com/Biraj2004/biraj-mpv-conf)
-[![Version](https://img.shields.io/badge/Version-1.1.0-f59e0b?style=for-the-badge)](extension/manifest.json)
+[![Version](https://img.shields.io/badge/Version-1.2.0-f59e0b?style=for-the-badge)](https://github.com/Biraj2004/biraj-mpv-conf/releases)
 [![Browser](https://img.shields.io/badge/Browser-Chrome%20%7C%20Brave%20%7C%20Edge-2563eb?style=for-the-badge&logo=googlechrome&logoColor=white)](#installation--setup)
 [![Manifest](https://img.shields.io/badge/Manifest-V3-16a34a?style=for-the-badge)](extension/manifest.json)
 [![Security](https://img.shields.io/badge/Security-Native%20IPC-10b981?style=for-the-badge&logo=shieldsdotio&logoColor=white)](../SECURITY.md)
@@ -19,7 +19,7 @@
 
 *Seamlessly launch MPV from YouTube, Stremio Web, Nuvio Web Enhanced, or any browser link with one click.*
 
-[Extension Docs](https://biraj2004.github.io/biraj-mpv-conf/extension.html) • [Parent Suite](https://github.com/Biraj2004/biraj-mpv-conf) • [Setup Guide](#installation--setup) • [Usage](#usage-guide) • [Security &amp; Permissions](#privacy-and-permissions) • [Contributing](../CONTRIBUTING.md)
+[Extension Docs](https://biraj2004.github.io/biraj-mpv-conf/extension.html) • [Download Latest Release](https://github.com/Biraj2004/biraj-mpv-conf/releases) • [Parent Suite](https://github.com/Biraj2004/biraj-mpv-conf) • [Setup Guide](#installation--setup) • [Usage](#usage-guide) • [Security &amp; Permissions](#privacy-and-permissions) • [Contributing](../CONTRIBUTING.md)
 
 </div>
 
@@ -88,18 +88,15 @@ git clone https://github.com/Biraj2004/biraj-mpv-conf.git "$env:APPDATA\mpv"
 
 ## Installation & Setup
 
-### Step 1: Load the Extension into Your Browser
+### Step 1: Download & Load the Extension into Your Browser
 
-1. Open **Chrome**, **Brave**, or **Edge** and navigate to:
+1. Download the latest `play-in-mpv-v*.zip` package from [**GitHub Releases**](https://github.com/Biraj2004/biraj-mpv-conf/releases) and extract it (or use `Browser-Play-in-MPV\` from a cloned repository).
+2. Open **Chrome**, **Brave**, or **Edge** and navigate to:
    - Chrome: `chrome://extensions`
    - Brave: `brave://extensions`
    - Edge: `edge://extensions`
-2. Enable **Developer mode** using the toggle switch in the top-right corner.
-3. Click **Load unpacked** (top-left).
-4. Select the `extension/` folder inside `Browser-Play-in-MPV/`:
-   ```
-   Browser-Play-in-MPV\extension
-   ```
+3. Enable **Developer mode** using the toggle switch in the top-right corner.
+4. Click **Load unpacked** (top-left) and select the `extension\` folder inside your extracted release directory (`play-in-mpv-v*\extension` or `Browser-Play-in-MPV\extension`).
 5. Note down the 32-character **Extension ID** displayed on the extension card (for example: `abcdefghijklmnopqrstuvwxyzabcdef`).
 
 ### Step 2: Register the Native Host
