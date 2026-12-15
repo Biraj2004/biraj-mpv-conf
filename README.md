@@ -360,7 +360,7 @@ Measured architectural budgets and verified runtime behavior across the suite:
 | Subsystem | Verified Metric / Behavior | Source |
 | :--- | :--- | :--- |
 | **Playback Pipeline** | `0` dropped frames (`23.976 fps`) on 1080p SDR &amp; 4K HDR reference clips | [`mpv.conf`](mpv.conf) |
-| **Zero-Wear RAM Cache** | `250 MiB` local / `425 MiB` network forward buffer (`175 MiB` back-buffer), `0` SSD cache writes | [`mpv.conf`](mpv.conf) |
+| **Zero-Wear RAM Cache** | `150 MiB` local / `450 MiB` network forward buffer (`50 MiB` / `150 MiB` back-buffer), `0` SSD cache writes | [`mpv.conf`](mpv.conf) |
 | **Stream Downloader** | `0.25s` progress poll, single-stream `--no-playlist`, `unknown_video>mkv` remux, `0` orphan processes on exit | [`download_manager.lua`](scripts/download_manager.lua) |
 | **Ultra HDR Captures** | ≈95% file-size reduction (≈1.8 MB ISO 21496-1 JPEG vs 41 MB PNG) with zero GPS EXIF | [`screenshot_metadata.lua`](scripts/screenshot_metadata.lua) |
 | **Browser Extension IPC** | ≈0.12s desktop / ≈0.18s laptop cold handoff over `stdin`/`stdout` pipes (`0 MB` idle worker RAM) | [`Browser-Play-in-MPV/`](Browser-Play-in-MPV/) |
@@ -393,7 +393,7 @@ graph TD
     A[Open Media in mpv] --> B{Media Type / State}
     B -->|Playing Video| C[Profile: Video<br/>Enables Windows Taskbar Progress]
     B -->|Opening Image| D[Profile: Image<br/>Cursor Zoom, Aspect Ignore, Infinite Display]
-    B -->|Online Stream HTTP/YTDL| E[Profile: protocol.http / https / ytdl<br/>425 MiB Network Cache + 20s Readahead]
+    B -->|Online Stream HTTP/YTDL| E[Profile: protocol.http / https / ytdl<br/>450 MiB Network Cache + 16s Readahead]
     B -->|Pinned On Top & Windowed| F[Profile: Window-PiP<br/>Borderless, 1.8x Scaled OSC, Progress Bar]
 ```
 
@@ -420,7 +420,7 @@ Change personal folders strictly inside these exact configuration keys:
 > [!NOTE]
 > **Cache Policy — Only Modify Cache Settings If You Know What You Are Doing:**
 > All `cache*`, `demuxer-cache-dir`, `gpu-shader-cache-dir`, `icc-cache-dir`, `watch-later-directory`, `thumbfast`, and `~~cache/` options are pre-tuned and self-managed. Keep them as-is unless you specifically know what you are changing (for example, adjusting RAM buffer limits in `mpv.conf` `[protocol.https]` for 24GB+ RAM machines).
-> - **How Cache Is Handled:** [`mpv.conf`](mpv.conf) streams media strictly in system RAM (`cache-on-disk=no`, `135MiB`/`45MiB` local and `400MiB`/`125MiB` network `protocol.https` buffers) so zero large media buffers hit your SSD. Meanwhile, [`scripts/cache_manager.lua`](scripts/cache_manager.lua) automatically initializes and isolates persistent helper subdirectories inside `~~cache/` (`%LOCALAPPDATA%\mpv\cache\` on Windows: `shaders/`, `icc/`, `watch_later/`, `thumbnails/`, `demuxer/`), tracks completed downloads in `~~cache/modernz_downloads.json`, and purges stale orphaned temp files older than `30` minutes (`1800s`).
+> - **How Cache Is Handled:** [`mpv.conf`](mpv.conf) streams media strictly in system RAM (`cache-on-disk=no`, `150MiB`/`50MiB` local and `450MiB`/`150MiB` network `protocol.https` buffers) so zero large media buffers hit your SSD. Meanwhile, [`scripts/cache_manager.lua`](scripts/cache_manager.lua) automatically initializes and isolates persistent helper subdirectories inside `~~cache/` (`%LOCALAPPDATA%\mpv\cache\` on Windows: `shaders/`, `icc/`, `watch_later/`, `thumbnails/`, `demuxer/`), tracks completed downloads in `~~cache/modernz_downloads.json`, and purges stale orphaned temp files older than `30` minutes (`1800s`).
 > - Blindly altering cache paths or flags can introduce SSD wear, shader/ICC cache misses, lost resume positions, broken seekbar thumbnails, or broken duplicate-download detection.
 
 ### General Playback & Capture Tweaks

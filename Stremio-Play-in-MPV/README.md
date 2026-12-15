@@ -26,7 +26,7 @@
 
 ## Overview
 
-Stremio's built-in web player is convenient, but lacks advanced features like GPU tone-mapping, HDR10+/Dolby Vision passthrough, 400MB demuxer caching, and custom subtitle rendering. 
+Stremio's built-in web player is convenient, but lacks advanced features like GPU tone-mapping, HDR10+/Dolby Vision passthrough, 450MiB demuxer caching, and custom subtitle rendering. 
 
 By default, Stremio only includes an option for *"Play in VLC"*. This integration patches Stremio's local server engine to add **"Play in MPV"**, seamlessly forwarding streams, torrents, and subtitles directly to your custom `biraj-mpv-conf` setup with zero quality loss.
 
@@ -74,7 +74,7 @@ By default, Stremio only includes an option for *"Play in VLC"*. This integratio
 2. Click the **Player Settings (gear / 3-dots icon)** in the bottom right corner (or right-click the video).
 3. Select **"Play in MPV"** (listed next to *"Play in VLC"*).
 4. MPV will immediately launch the stream with:
-   - Full 425MB forward RAM cache + 20s readahead.
+   - Full 450MiB forward RAM cache (150MiB back-buffer) + 16s readahead.
    - Dynamic HDR10+ / Dolby Vision tone-mapping.
    - Anti-spam audio & subtitle track cycling (<kbd>v</kbd> / <kbd>j</kbd> / <kbd>b</kbd>).
    - High-contrast 50px styled subtitles.
