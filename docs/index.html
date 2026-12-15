@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>biraj-mpv-conf — GPU-Next &amp; HDR Media Player Configuration</title>
+    <title>biraj-mpv-conf: GPU-Next HDR &amp; ModernZ Config for mpv</title>
 
-    <meta name="title" content="biraj-mpv-conf — GPU-Next &amp; HDR Media Player Configuration">
-    <meta name="description" content="Production-grade mpv configuration with gpu-next rendering, HDR10/Dolby Vision tone-mapping, ModernZ OSC, circular download progress, and cross-platform Lua automation.">
-    <meta name="keywords" content="mpv, mpv-conf, mpv configuration, gpu-next, libplacebo, ModernZ, thumbfast, yt-dlp, hdr10, dolby vision, anime player, download_manager">
+    <meta name="title" content="biraj-mpv-conf: GPU-Next HDR &amp; ModernZ Config for mpv">
+    <meta name="description" content="Production mpv config with gpu-next HDR10/Dolby Vision tone-mapping, zero-wear RAM cache, ModernZ OSC, circular yt-dlp downloader, and browser bridges.">
+    <meta name="keywords" content="mpv, mpv-conf, mpv configuration, gpu-next, libplacebo, ModernZ, thumbfast, yt-dlp, hdr10, dolby vision, anime player, download_manager, biraj-mpv-conf">
     <meta name="author" content="Biraj Sarkar">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://biraj2004.github.io/biraj-mpv-conf/">
+    <link rel="alternate" type="text/plain" href="llms.txt" title="AI Agent Documentation">
 
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://biraj2004.github.io/biraj-mpv-conf/">
@@ -36,6 +37,94 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "biraj-mpv-conf",
+          "applicationCategory": "MultimediaApplication",
+          "operatingSystem": "Windows, Linux, macOS",
+          "license": "https://opensource.org/licenses/Apache-2.0",
+          "url": "https://biraj2004.github.io/biraj-mpv-conf/",
+          "downloadUrl": "https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip",
+          "codeRepository": "https://github.com/Biraj2004/biraj-mpv-conf",
+          "author": {
+            "@type": "Person",
+            "name": "Biraj Sarkar",
+            "url": "https://github.com/Biraj2004"
+          },
+          "description": "High-performance mpv configuration suite pairing gpu-next and libplacebo HDR tone-mapping with zero-wear RAM caching, ModernZ OSC, circular stream download progress, and native Chromium, Stremio, and Windows Explorer bridges."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "biraj-mpv-conf Documentation",
+              "item": "https://biraj2004.github.io/biraj-mpv-conf/"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What problems does biraj-mpv-conf solve compared to stock mpv or VLC?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Stock mpv requires manual tuning for HDR tone-mapping, UI controls, thumbnail scrubbing, playlist ordering, and safe stream downloads. biraj-mpv-conf configures gpu-next and libplacebo out of the box with a 250-425 MiB pure RAM cache (zero SSD cache writes), ModernZ OSC, thumbfast seekbar previews, natural ascending episode sorting, decoupled yt-dlp stream downloading, and 81 Windows video format associations."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does gpu-next tone-map HDR10 and Dolby Vision on standard SDR monitors?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Using vo=gpu-next, target-colorspace-hint=auto, target-contrast=auto, tone-mapping=auto, and hdr-compute-peak=auto, bright HDR10, HLG, and Dolby Vision (Profiles 5 and 8) streams map dynamically into standard sRGB/BT.709 displays without washed-out colors while passing native HDR metadata when connected to an HDR display."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does ModernZ stream downloading handle duplicate files, m3u playlists, and cancelling downloads?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "download_manager.lua downloads single items (--no-playlist), displays an opaque white circular progress ring from 0% to 100% inside the ModernZ Download button, and saves history in cache so reopening a downloaded URL warns Already downloaded instead of duplicating files. For Real-Debrid and .m3u links, it remuxes generic unknown_video streams to MKV and uses sanitized media titles. Minimizing or switching files does not stop downloads; closing mpv terminates the child process tree and cleans partial .part files."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does setting mpv as the default Windows player require admin rights or hijack TypeScript (.ts) files?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Win_Set_MPV_As_Default_Video_Player.bat registers 81 video-only formats strictly in HKCU user scope without administrator privileges and explicitly skips .ts extensions so TypeScript code files remain bound to your editor."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do Ultra HDR screenshots (s, Shift+s, Ctrl+s) prevent washed-out colors and protect privacy?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "screenshot_metadata.lua and process_capture.py capture frames straight from the video pipeline and inject ISO 21496-1 Ultra HDR Gain Maps (~1.8 MB vs ~41 MB PNG) so images look accurate on SDR viewers while keeping dynamic range on Apple Photos and Google Photos. All GPS location metadata is strictly stripped."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is biraj-mpv-conf free of telemetry, tracking, and background daemons?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. All .conf, .lua, and .py files are open-source under Apache 2.0 and execute locally with zero telemetry, zero remote analytics, and zero background servers."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body class="pt-16">
     <!-- Header -->
@@ -53,6 +142,7 @@
                 <a href="#shortcuts" class="nav-link">Shortcuts</a>
                 <a href="#config" class="nav-link">Config</a>
                 <a href="extension.html" class="nav-link">Extension</a>
+                <a href="#faq" class="nav-link">FAQ</a>
                 <a href="#credits" class="nav-link">Credits</a>
             </nav>
 
@@ -97,6 +187,7 @@
         <a href="#shortcuts" class="nav-link min-h-[44px] flex items-center text-base">Shortcuts</a>
         <a href="#config" class="nav-link min-h-[44px] flex items-center text-base">Configuration</a>
         <a href="extension.html" class="nav-link min-h-[44px] flex items-center text-base">Browser Extension</a>
+        <a href="#faq" class="nav-link min-h-[44px] flex items-center text-base">FAQ</a>
         <a href="#credits" class="nav-link min-h-[44px] flex items-center text-base">Credits</a>
         <div class="pt-4 mt-auto border-t border-hairline flex flex-col gap-2.5">
             <a href="https://github.com/Biraj2004/biraj-mpv-conf/archive/refs/heads/main.zip"
@@ -980,6 +1071,60 @@ blend-subtitles=no
         </div>
     </section>
 
+    <!-- Answers & Frequent Questions (AEO / Search Engine Optimization) -->
+    <section class="py-14 sm:py-24 border-b border-hairline" id="faq">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Questions &amp; Engineering Answers</h2>
+            <p class="mt-2 text-sm sm:text-base text-ink-secondary">
+                Direct answers on what problems this suite solves, how HDR tone-mapping and stream downloads work, and how your privacy is preserved.
+            </p>
+
+            <dl class="mt-8 divide-y divide-hairline rounded-xl bg-surface border border-hairline px-5 sm:px-7">
+                <div class="py-5">
+                    <dt class="text-base font-medium text-ink">What problems does biraj-mpv-conf solve compared to stock mpv or VLC?</dt>
+                    <dd class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
+                        Stock <code>mpv</code> requires manual setup for tone-mapping, UI controls, thumbnail previews, natural episode sorting, and safe stream downloads. <code>biraj-mpv-conf</code> delivers calibrated <code>gpu-next</code> rendering, zero-wear RAM caching (<code>250 MiB</code> local / <code>425 MiB</code> streaming), ModernZ OSC with live circular download progress, <code>thumbfast</code> seekbar scrubbing, alphanumeric playlist ordering, and 81 Windows video format associations out of the box.
+                    </dd>
+                </div>
+
+                <div class="py-5">
+                    <dt class="text-base font-medium text-ink">How does gpu-next tone-map HDR10 and Dolby Vision on standard SDR monitors?</dt>
+                    <dd class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
+                        Configured via <code>vo=gpu-next</code>, <code>target-colorspace-hint=auto</code>, <code>target-contrast=auto</code>, and <code>hdr-compute-peak=auto</code>, wide-gamut HDR10, HLG, and Dolby Vision (Profiles 5 &amp; 8) signals map into sRGB/BT.709 displays without washed-out highlights, while passing true HDR metadata through on HDR displays.
+                    </dd>
+                </div>
+
+                <div class="py-5">
+                    <dt class="text-base font-medium text-ink">How does ModernZ stream downloading handle duplicate files, .m3u links, and cancelling?</dt>
+                    <dd class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
+                        <a href="#features" class="text-accent hover:underline">download_manager.lua</a> downloads single items (<code>--no-playlist</code>), draws an opaque white circular progress ring inside the ModernZ Download button, and checks on-disk history so reopening a saved stream displays <code>Already downloaded: &lt;path&gt;</code> cleanly. Real-Debrid and <code>.m3u</code> redirects remux cleanly via <code>ts&gt;mkv/unknown_video&gt;mkv</code> with sanitized <code>#EXTINF</code> titles. Minimizing or switching files keeps downloads active; closing <code>mpv</code> terminates the child process tree and removes partial <code>.part</code>/<code>.ytdl</code> files.
+                    </dd>
+                </div>
+
+                <div class="py-5">
+                    <dt class="text-base font-medium text-ink">Does setting mpv as the default Windows player require admin rights or hijack .ts code files?</dt>
+                    <dd class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
+                        No. <code>Win_Set_MPV_As_Default_Video_Player.bat</code> writes cleanly to user scope (<code>HKCU</code>) without UAC prompts and intentionally excludes <code>.ts</code> extensions so TypeScript development files remain associated with your editor.
+                    </dd>
+                </div>
+
+                <div class="py-5">
+                    <dt class="text-base font-medium text-ink">How do Ultra HDR screenshots (s, Shift+s, Ctrl+s) avoid washed-out captures and GPS leaks?</dt>
+                    <dd class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
+                        Unlike desktop PrintScreen tools, <code>screenshot_metadata.lua</code> and <code>process_capture.py</code> read directly from the decoded video frame and embed ISO 21496-1 Ultra HDR Gain Maps (~<code>1.8 MB</code> vs <code>41 MB</code> PNG) for accurate rendering on both SDR and HDR displays while strictly stripping all GPS coordinates.
+                    </dd>
+                </div>
+
+                <div class="py-5">
+                    <dt class="text-base font-medium text-ink">Is biraj-mpv-conf safe, offline-first, and free of telemetry?</dt>
+                    <dd class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
+                        Yes. All scripts are readable plain-text source under the Apache 2.0 License, execute purely on your local machine with zero analytics or background daemons, and follow the <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/SECURITY.md" target="_blank" rel="noopener" class="text-accent hover:underline">Security &amp; Privacy Policy</a>.
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </section>
+
     <!-- Credits & Privacy -->
     <section class="py-14 sm:py-24" id="credits">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
@@ -1028,6 +1173,7 @@ blend-subtitles=no
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" class="hover:text-ink transition-colors">Contributing</a>
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/SECURITY.md" target="_blank" rel="noopener" class="hover:text-ink transition-colors">Security Policy</a>
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/LICENSE" target="_blank" rel="noopener" class="hover:text-ink transition-colors">Apache 2.0 License</a>
+                <a href="llms.txt" class="hover:text-ink transition-colors">llms.txt</a>
             </div>
         </div>
     </footer>

@@ -3,14 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Play in MPV — Browser Extension Guide &amp; Documentation</title>
+    <title>Play in MPV Extension: YouTube &amp; Stremio to mpv Setup</title>
 
-    <meta name="title" content="Play in MPV — Browser Extension Guide &amp; Documentation">
-    <meta name="description" content="Setup guide and security architecture for the Play in MPV Chromium extension. Launch YouTube, Stremio Web, Nuvio Web Enhanced, and web video links directly into mpv.">
-    <meta name="keywords" content="play in mpv, mpv browser extension, chrome mpv, youtube to mpv, stremio web mpv, nuvio web enhanced, native messaging">
+    <meta name="title" content="Play in MPV Extension: YouTube &amp; Stremio to mpv Setup">
+    <meta name="description" content="Manifest V3 Chrome, Brave, and Edge extension launching YouTube, Stremio Web, Nuvio, and web videos into local mpv via sandboxed Native Messaging IPC.">
+    <meta name="keywords" content="play in mpv, mpv browser extension, chrome mpv, youtube to mpv, stremio web mpv, nuvio web enhanced, native messaging, biraj-mpv-conf">
     <meta name="author" content="Biraj Sarkar">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://biraj2004.github.io/biraj-mpv-conf/extension.html">
+    <link rel="alternate" type="text/plain" href="llms.txt" title="AI Agent Documentation">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://biraj2004.github.io/biraj-mpv-conf/extension.html">
+    <meta property="og:title" content="Play in MPV Extension: YouTube &amp; Stremio to mpv">
+    <meta property="og:description" content="Launch YouTube timestamps, Stremio Web streams, Nuvio Web Enhanced, and any web video directly into local mpv over Native Messaging IPC.">
+    <meta property="og:image" content="https://biraj2004.github.io/biraj-mpv-conf/assets/extension/promotional_tile_1280x800.jpg">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://biraj2004.github.io/biraj-mpv-conf/extension.html">
+    <meta name="twitter:title" content="Play in MPV Extension: YouTube &amp; Stremio to mpv">
+    <meta name="twitter:description" content="Launch YouTube timestamps, Stremio Web streams, and Nuvio Web Enhanced directly into local mpv with zero background servers.">
+    <meta name="twitter:image" content="https://biraj2004.github.io/biraj-mpv-conf/assets/extension/promotional_tile_1280x800.jpg">
 
     <meta name="theme-color" content="#09090b">
     <meta name="color-scheme" content="dark">
@@ -22,6 +35,84 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Play in MPV Browser Extension",
+          "applicationCategory": "BrowserExtension",
+          "operatingSystem": "Windows, Linux, macOS",
+          "softwareVersion": "1.1.0",
+          "license": "https://opensource.org/licenses/Apache-2.0",
+          "url": "https://biraj2004.github.io/biraj-mpv-conf/extension.html",
+          "downloadUrl": "https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV",
+          "author": {
+            "@type": "Person",
+            "name": "Biraj Sarkar",
+            "url": "https://github.com/Biraj2004"
+          },
+          "description": "Manifest V3 Chromium extension for Chrome, Brave, Edge, and Opera that dispatches YouTube, Stremio Web, Nuvio Web Enhanced, and web video streams to local mpv over OS stdin/stdout Native Messaging."
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "biraj-mpv-conf",
+              "item": "https://biraj2004.github.io/biraj-mpv-conf/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Play in MPV Extension",
+              "item": "https://biraj2004.github.io/biraj-mpv-conf/extension.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does the Play in MPV extension collect telemetry or access browser cookies?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Play in MPV performs zero telemetry, zero remote requests, and never reads browser cookies or passwords. Authenticated streams use your local yt-dlp.conf inside mpv."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does Play in MPV use Native Messaging instead of a local HTTP server?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Using Chrome's Native Messaging API communicates over OS stdin/stdout pipes rather than opening an unauthenticated localhost port, eliminating cross-origin port-scanning exposure and keeping idle service-worker RAM at 0 MB."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Which websites and Chromium browsers are supported?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Supports Chrome, Brave, Edge, Opera, and Chromium Manifest V3 browsers, with dedicated controls for YouTube Watch and Shorts (preserving exact timestamp), Stremio Web, Nuvio Web Enhanced, plus a universal right-click context menu for web links and video elements."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What should I do if clicking Play in MPV does not launch mpv?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Run python Browser-Play-in-MPV/mpv_native_host/mpv_launcher.py --test in PowerShell to confirm mpv detection, ensure your 32-character Extension ID is registered via Install_Native_Host.bat, and reload the extension card."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body class="pt-16">
     <!-- Header -->
@@ -33,7 +124,6 @@
             </a>
 
             <nav class="hidden min-[901px]:flex items-center gap-1" aria-label="Primary navigation">
-                <a href="index.html" class="nav-link">&larr; Main Suite</a>
                 <a href="#overview" class="nav-link">Overview</a>
                 <a href="#setup" class="nav-link">Setup</a>
                 <a href="#screenshots" class="nav-link">Screenshots</a>
@@ -66,13 +156,15 @@
     <!-- Mobile Backdrop & Drawer -->
     <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-[55] bg-black/70 backdrop-blur-xs min-[901px]:hidden"></div>
     <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 z-[60] w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1 min-[901px]:hidden overflow-y-auto" aria-label="Mobile navigation">
-        <a href="index.html" class="nav-link min-h-[44px] flex items-center text-base">&larr; Main Suite Docs</a>
         <a href="#overview" class="nav-link min-h-[44px] flex items-center text-base">Overview</a>
         <a href="#setup" class="nav-link min-h-[44px] flex items-center text-base">Setup Guide</a>
         <a href="#screenshots" class="nav-link min-h-[44px] flex items-center text-base">Screenshots</a>
         <a href="#security" class="nav-link min-h-[44px] flex items-center text-base">Security</a>
         <a href="#compatibility" class="nav-link min-h-[44px] flex items-center text-base">Compatibility</a>
         <a href="#faq" class="nav-link min-h-[44px] flex items-center text-base">FAQ</a>
+        <div class="pt-4 mt-auto border-t border-hairline">
+            <a href="index.html" class="btn-mobile-dl btn-ui btn-ui-secondary w-full">Main mpv Config Docs</a>
+        </div>
     </nav>
 
     <!-- Hero -->
@@ -260,15 +352,23 @@ mpv_launcher.py (Protocol check + '--' injection guard)
         </section>
 
         <section id="faq" class="rounded-xl bg-surface border border-hairline p-5 sm:p-8">
-            <h2 class="text-xl font-semibold text-ink">FAQ</h2>
+            <h2 class="text-xl font-semibold text-ink">Frequently Asked Questions</h2>
             <dl class="mt-4 divide-y divide-hairline text-sm">
-                <div class="py-3">
-                    <dt class="font-medium text-ink">Does the extension collect telemetry or browser cookies?</dt>
-                    <dd class="mt-1 text-ink-secondary">No. Zero telemetry or remote calls occur. Authenticated streams use your private on-disk <code>yt-dlp.conf</code> inside mpv.</dd>
+                <div class="py-3.5 first:pt-0">
+                    <dt class="font-medium text-ink">Does the Play in MPV extension collect telemetry or access browser cookies?</dt>
+                    <dd class="mt-1 text-ink-secondary">No. Zero telemetry or remote calls occur, and the extension never reads browser cookies or account passwords. Authenticated streams are resolved locally by <code>mpv</code> using your private on-disk <code>yt-dlp.conf</code>.</dd>
                 </div>
-                <div class="py-3">
+                <div class="py-3.5">
+                    <dt class="font-medium text-ink">Why use Native Messaging instead of a local HTTP server?</dt>
+                    <dd class="mt-1 text-ink-secondary">Chrome's Native Messaging API sends messages over sandboxed OS <code>stdin</code>/<code>stdout</code> pipes without opening an unauthenticated localhost network port. The Manifest V3 service worker starts only on click and consumes <code>0 MB</code> idle RAM.</dd>
+                </div>
+                <div class="py-3.5">
+                    <dt class="font-medium text-ink">Which websites and Chromium browsers are supported?</dt>
+                    <dd class="mt-1 text-ink-secondary">Verified on Chrome, Brave, Edge, and Opera for YouTube Watch and Shorts (preserving exact playback seconds), Stremio Web, Nuvio Web Enhanced (with signed query parameters intact), plus a universal right-click context menu for web links and HTML5 media.</dd>
+                </div>
+                <div class="py-3.5 last:pb-0">
                     <dt class="font-medium text-ink">What if clicking Play in MPV does not launch mpv?</dt>
-                    <dd class="mt-1 text-ink-secondary">Run <code>python "Browser-Play-in-MPV\mpv_native_host\mpv_launcher.py" --test</code> in PowerShell to verify your <code>mpv.exe</code> path and HKCU host manifest.</dd>
+                    <dd class="mt-1 text-ink-secondary">Run <code>python "Browser-Play-in-MPV\mpv_native_host\mpv_launcher.py" --test</code> in PowerShell to verify your <code>mpv.exe</code> path, confirm your 32-character Extension ID via <code>Install_Native_Host.bat</code>, and reload the extension card in <code>chrome://extensions</code>.</dd>
                 </div>
             </dl>
         </section>
@@ -279,10 +379,11 @@ mpv_launcher.py (Protocol check + '--' injection guard)
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-ink-muted">
             <span>&copy; <span id="currentYear">2026</span> Biraj Sarkar. Apache 2.0 License.</span>
             <div class="flex flex-wrap gap-5 font-medium text-ink-secondary">
-                <a href="index.html" class="hover:text-ink">Main Suite Docs</a>
+                <a href="index.html" class="hover:text-ink">Main mpv Config Docs</a>
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/tree/main/Browser-Play-in-MPV" target="_blank" rel="noopener" class="hover:text-ink">Extension Source</a>
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" class="hover:text-ink">Contributing</a>
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/SECURITY.md" target="_blank" rel="noopener" class="hover:text-ink">Security Policy</a>
+                <a href="llms.txt" class="hover:text-ink">llms.txt</a>
             </div>
         </div>
     </footer>
