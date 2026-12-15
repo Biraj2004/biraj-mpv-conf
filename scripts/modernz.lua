@@ -3207,6 +3207,7 @@ local function osc_init()
     -- Close: 🗙
     ne = new_element("close", "button")
     ne.hover_color = user_opts.windowcontrols_close_hover
+    ne.hover_alpha = 0xBF
     ne.hover_radius = 0
     ne.hover_pad = 0
     ne.content = icons.window.close
@@ -3215,6 +3216,7 @@ local function osc_init()
     -- Minimize: 🗕
     ne = new_element("minimize", "button")
     ne.hover_color = user_opts.windowcontrols_min_hover
+    ne.hover_alpha = 0xBF
     ne.hover_radius = 0
     ne.hover_pad = 0
     ne.content = icons.window.minimize
@@ -3223,6 +3225,7 @@ local function osc_init()
     -- Maximize: 🗖 /🗗
     ne = new_element("maximize", "button")
     ne.hover_color = user_opts.windowcontrols_max_hover
+    ne.hover_alpha = 0xBF
     ne.hover_radius = 0
     ne.hover_pad = 0
     ne.content = (state.window_maximized or state.fullscreen) and icons.window.unmaximize or icons.window.maximize
