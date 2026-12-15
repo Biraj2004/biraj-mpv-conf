@@ -56,6 +56,10 @@ This repository consists of mpv configuration files, Lua scripts, and script opt
    - All geolocation data (GPS coordinates, altitude, location tags) is strictly stripped and omitted from frame captures to protect personal privacy.
    - Only technical stream properties present within the local video container (camera make/model, timestamps, colorimetry, codec, resolution) are embedded.
 
+5. **User-Initiated Stream Downloader (`scripts/download_manager.lua`)**:
+   - Invokes `yt-dlp --no-playlist --no-overwrites` only when triggered explicitly by the user for HTTP/HTTPS/RTSP/FTP media streams, remuxing generic streams safely (`ts>mkv/unknown_video>mkv`).
+   - Maintains a local history map in `~~cache/modernz_downloads.json` and terminates its child process tree (`yt-dlp` / `ffmpeg`) plus partial `.part`/`.ytdl` files when `mpv` exits.
+
 ---
 
 ## Reporting a Vulnerability

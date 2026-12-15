@@ -1,14 +1,22 @@
-# Stremio Desktop MPV Integration — "Play in MPV"
-
 <div align="center">
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](../LICENSE)
-[![Platform: Windows & macOS](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-0078D6.svg?logo=windows&logoColor=white)](https://stremio.com)
-[![Author: Biraj Sarkar](https://img.shields.io/badge/Developer-Biraj%20Sarkar%20(@Biraj2004)-ff69b4.svg)](https://github.com/Biraj2004)
+<a href="https://biraj2004.github.io/biraj-mpv-conf/">
+  <img src="../docs/favicon-192.png" alt="biraj-mpv-conf Logo" width="80" height="80">
+</a>
+
+# Stremio Desktop MPV Integration — "Play in MPV"
 
 **Automated 1-click installer suite to integrate MPV as a native external media player ("Play in MPV") directly inside the Stremio desktop application alongside VLC.**
 
-[Overview](#overview) • [Prerequisites](#prerequisites) • [Quick Installation](#quick-installation) • [How to Use](#how-to-use) • [Safety & Backup Architecture](#safety--backup-architecture) • [How It Works](#how-it-works)
+[![Parent Suite](https://img.shields.io/badge/Suite-biraj--mpv--conf-18181b?style=for-the-badge&logo=github&logoColor=f59e0b)](https://github.com/Biraj2004/biraj-mpv-conf)
+[![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20macOS-0284c7?style=for-the-badge&logo=windows&logoColor=white)](#quick-installation)
+[![Live Docs](https://img.shields.io/badge/Live%20Docs-GitHub%20Pages-f59e0b?style=for-the-badge)](https://biraj2004.github.io/biraj-mpv-conf/)
+[![Author](https://img.shields.io/badge/Developer-@Biraj2004-27272a?style=for-the-badge&logo=github)](https://github.com/Biraj2004)
+[![License](https://img.shields.io/badge/License-Apache_2.0-6366f1?style=for-the-badge)](../LICENSE)
+
+<br/>
+
+[Overview](#overview) • [Prerequisites](#prerequisites) • [Quick Installation](#quick-installation) • [How to Use](#how-to-use) • [Safety &amp; Backup Architecture](#safety--backup-architecture) • [How It Works](#how-it-works) • [Main Docs](https://biraj2004.github.io/biraj-mpv-conf/)
 
 </div>
 
@@ -68,6 +76,7 @@ By default, Stremio only includes an option for *"Play in VLC"*. This integratio
    - Dynamic HDR10+ / Dolby Vision tone-mapping.
    - Anti-spam audio & subtitle track cycling (<kbd>v</kbd> / <kbd>j</kbd> / <kbd>b</kbd>).
    - High-contrast 50px styled subtitles.
+   - One-click ModernZ circular stream downloading (`download_manager.lua`) with Real-Debrid / `.m3u` `unknown_video>mkv` remux support.
 
 ---
 

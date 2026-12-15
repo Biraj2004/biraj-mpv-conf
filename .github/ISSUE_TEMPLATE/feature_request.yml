@@ -1,0 +1,17 @@
+name: Feature Request
+description: Suggest an enhancement to mpv configuration, Lua scripts, or companion bridges
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Improvement
+      description: Describe the feature or configuration improvement clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: Performance & Compatibility Impact
+      description: Note any expected hardware, shader, or platform impact.

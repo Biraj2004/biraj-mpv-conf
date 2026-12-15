@@ -1,14 +1,22 @@
-# Windows File Explorer Context Menu Integration — "Play with MPV as a Playlist"
-
 <div align="center">
 
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](../LICENSE)
-[![Platform: Windows 10 / 11](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6.svg?logo=windows)](https://microsoft.com/windows)
-[![Author: Biraj Sarkar](https://img.shields.io/badge/Developer-Biraj%20Sarkar%20(@Biraj2004)-ff69b4.svg)](https://github.com/Biraj2004)
+<a href="https://biraj2004.github.io/biraj-mpv-conf/">
+  <img src="../docs/favicon-192.png" alt="biraj-mpv-conf Logo" width="80" height="80">
+</a>
+
+# Windows File Explorer Context Menu Integration — "Play with MPV as a Playlist"
 
 **Pure native Windows File Explorer context menu integration to launch folders, desktop folder shortcuts, drives, or multi-selected video files directly into an automated natural ascending MPV playlist with the official MPV icon.**
 
-[Overview](#overview) • [Prerequisites](#prerequisites) • [Quick Installation](#quick-installation) • [How to Use](#how-to-use) • [Behavior Matrix](#behavior-matrix) • [Uninstallation](#uninstallation) • [How It Works](#how-it-works)
+[![Parent Suite](https://img.shields.io/badge/Suite-biraj--mpv--conf-18181b?style=for-the-badge&logo=github&logoColor=f59e0b)](https://github.com/Biraj2004/biraj-mpv-conf)
+[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0284c7?style=for-the-badge&logo=windows)](#quick-installation)
+[![Scope](https://img.shields.io/badge/Scope-HKCU%20Zero%20Admin-16a34a?style=for-the-badge)](#behavior-matrix)
+[![Author](https://img.shields.io/badge/Developer-@Biraj2004-27272a?style=for-the-badge&logo=github)](https://github.com/Biraj2004)
+[![License](https://img.shields.io/badge/License-Apache_2.0-6366f1?style=for-the-badge)](../LICENSE)
+
+<br/>
+
+[Overview](#overview) • [Prerequisites](#prerequisites) • [Quick Installation](#quick-installation) • [How to Use](#how-to-use) • [Behavior Matrix](#behavior-matrix) • [Uninstallation](#uninstallation) • [How It Works](#how-it-works) • [Main Docs](https://biraj2004.github.io/biraj-mpv-conf/)
 
 </div>
 
@@ -109,3 +117,11 @@ If you ever wish to remove the context menu entry:
 
 3. **Smart In-Memory Deduplication & Natural Sorting ([`sort_playlist.lua`](../scripts/sort_playlist.lua))**:
    The master player listens for playlist events, strips any duplicate entries, and sorts items in natural alphanumeric order (`1` &rarr; `2` &rarr; `10`).
+
+---
+
+## Author & License
+
+- **Developer**: [Biraj Sarkar](https://github.com/Biraj2004) ([@Biraj2004](https://github.com/Biraj2004))
+- **Parent Suite**: [biraj-mpv-conf](https://github.com/Biraj2004/biraj-mpv-conf) • [Live Documentation](https://biraj2004.github.io/biraj-mpv-conf/)
+- **License**: [Apache-2.0 License](../LICENSE)

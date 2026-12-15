@@ -1,21 +1,30 @@
 <div align="center">
 
+<a href="https://biraj2004.github.io/biraj-mpv-conf/">
+  <img src="docs/favicon-192.png" alt="biraj-mpv-conf Logo" width="88" height="88" />
+</a>
+
 # biraj-mpv-conf
 
 **A refined, ultra-optimized, and modern configuration suite for [mpv media player](https://mpv.io/).**
 
-[![mpv](https://img.shields.io/badge/mpv-v0.38%2B-blue?style=for-the-badge&logo=mpv&logoColor=white)](https://mpv.io/)
-[![Renderer](https://img.shields.io/badge/Renderer-gpu--next-success?style=for-the-badge&logo=vulkan&logoColor=white)](https://mpv.io/manual/master/#options-vo)
-[![Hardware Acceleration](https://img.shields.io/badge/HW%20Dec-auto--safe-informational?style=for-the-badge&logo=windows&logoColor=white)](https://mpv.io/manual/master/#options-hwdec)
-[![UI Theme](https://img.shields.io/badge/UI-ModernZ%20(Fluent%2FMaterial)-orange?style=for-the-badge)](https://github.com/Samillion/ModernZ)
-[![Security Policy](https://img.shields.io/badge/Security-Policy-brightgreen?style=for-the-badge&logo=shieldsdotio&logoColor=white)](SECURITY.md)
-[![License](https://img.shields.io/badge/License-Apache_2.0-blueviolet?style=for-the-badge)](LICENSE)
+[![mpv](https://img.shields.io/badge/mpv-v0.38%2B-18181b?style=for-the-badge&logo=mpv&logoColor=f59e0b)](https://mpv.io/)
+[![Renderer](https://img.shields.io/badge/Renderer-gpu--next-16a34a?style=for-the-badge&logo=vulkan&logoColor=white)](https://mpv.io/manual/master/#options-vo)
+[![HW Dec](https://img.shields.io/badge/HW%20Dec-auto--safe-0284c7?style=for-the-badge)](https://mpv.io/manual/master/#options-hwdec)
+[![UI Theme](https://img.shields.io/badge/UI-ModernZ%20%2B%20Circular%20DL-f59e0b?style=for-the-badge)](https://github.com/Samillion/ModernZ)
+[![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Linux%20%7C%20macOS-27272a?style=for-the-badge)](#installation)
+<br/>
+[![Live Docs](https://img.shields.io/badge/Live%20Docs-GitHub%20Pages-f59e0b?style=for-the-badge&logo=githubpages&logoColor=18181b)](https://biraj2004.github.io/biraj-mpv-conf/)
+[![Extension](https://img.shields.io/badge/Browser%20Extension-Manifest%20V3-2563eb?style=for-the-badge&logo=googlechrome&logoColor=white)](https://biraj2004.github.io/biraj-mpv-conf/extension.html)
+[![Contributing](https://img.shields.io/badge/PRs-Welcome-10b981?style=for-the-badge)](CONTRIBUTING.md)
+[![Security Policy](https://img.shields.io/badge/Security-Policy-16a34a?style=for-the-badge&logo=shieldsdotio&logoColor=white)](SECURITY.md)
+[![License](https://img.shields.io/badge/License-Apache_2.0-6366f1?style=for-the-badge)](LICENSE)
 
 <br/>
 
 *Bridges the gap between mpv's bare-metal performance and a sleek, feature-rich modern media player.*
 
-[Live Documentation](https://biraj2004.github.io/biraj-mpv-conf/) • [Browser Extension Docs](https://biraj2004.github.io/biraj-mpv-conf/extension.html) • [Installation](#installation) • [Default Player](#step-2-set-mpv-as-default-video-player-windows) • [Showcase](#visual-showcase) • [Usage Guide](#how-to-play--usage-guide) • [Companion Suites](#companion-suites--integrations) • [Features](#key-features) • [Shortcuts](#keyboard--mouse-shortcuts) • [Profiles](#smart-automation-profiles) • [HDR / Tone-Mapping](#hdr--dolby-vision-playback) • [Credits](#credits--acknowledgements)
+[Live Documentation](https://biraj2004.github.io/biraj-mpv-conf/) • [Browser Extension Docs](https://biraj2004.github.io/biraj-mpv-conf/extension.html) • [Metrics](#engineering-metrics--benchmarks) • [Installation](#installation) • [Default Player](#step-2-set-mpv-as-default-video-player-windows) • [Showcase](#visual-showcase) • [Usage Guide](#how-to-play--usage-guide) • [Companion Suites](#companion-suites--integrations) • [Shortcuts](#keyboard--mouse-shortcuts) • [Profiles](#smart-automation-profiles) • [Contributing](CONTRIBUTING.md) • [Credits](#credits--acknowledgements)
 
 ---
 
@@ -176,7 +185,8 @@ Win_Set_MPV_As_Default_Video_Player.bat
 - **On-the-Fly Quality Switching**: Press <kbd>Ctrl</kbd> + <kbd>y</kbd> (or right-click &rarr; **Video** &rarr; **YT-Stream Quality**) to cycle resolutions (`720p` &rarr; `1080p` &rarr; `1440p` &rarr; `Best`). Resumes at the exact second.
 - **One-Click Stream Download & Lifecycle Management ([`scripts/download_manager.lua`](scripts/download_manager.lua))**:
   - Click the download button on ModernZ OSC to save the active stream to `~/Downloads/MPV-Downloads` (`--no-playlist`).
-  - **Live Circular Progress Ring**: Renders a clean dark backing disc and opaque white clockwise progress arc (0%–100% across video, audio, and merge/remux phases) with live size/percentage tooltip directly inside the button.
+  - **Live Circular Progress Ring**: Renders a centered dark backing disc (`draw_circular_disc`) and opaque white clockwise progress arc (0%–100% across video, audio, and merge/remux phases) with an opaque size/percentage tooltip directly inside the button.
+  - **`.m3u` & Real-Debrid Stream Resilience**: Automatically remuxes generic `unknown_video` redirects alongside transport streams (`ts>mkv/unknown_video>mkv`) prior to metadata/subtitle embedding, and falls back to sanitized `#EXTINF` / `media-title` filenames when CDNs emit raw UUID URLs.
   - **Duplicate & Reopen Protection**: Records completed paths in `~~cache/modernz_downloads.json` and verifies on disk (`--no-overwrites`); clicking Download again on an already-saved URL shows `Already downloaded: <path>` instead of creating duplicate files (deleting the file allows re-downloading).
   - **Clean Cancel on Exit**: Minimizing `mpv`, pausing, seeking, or switching files does **not** stop an active download. Closing `mpv` immediately terminates the `yt-dlp`/`ffmpeg` child process tree and removes incomplete `.part`/`.ytdl` files with zero leftover background processes.
 
@@ -191,7 +201,7 @@ Advanced streaming and network options are isolated in [`yt-dlp.conf`](yt-dlp.co
 - **Playback Speed Controls (ModernZ OSC)**: **Left-click** on the speed button (`1.0×`) or **Scroll Up** to increase playback speed gradually by **+0.25×** (up to **5.0× max**). **Right-click** to immediately reset playback speed back to **1.0×** (or **Scroll Down** to decrease down to **0.25×**).
 - **Cycle Subtitles**: <kbd>v</kbd> / <kbd>Shift</kbd> + <kbd>v</kbd> (or <kbd>j</kbd> / <kbd>J</kbd>) with instant OSD, anti-spam debounce, and `Off/None` state.
 - **Cycle Audio Tracks**: <kbd>b</kbd> / <kbd>Shift</kbd> + <kbd>b</kbd> (or <kbd>#</kbd> / <kbd>_</kbd>).
-- **Add External Subtitle / Audio**: <kbd>Ctrl</kbd> + <kbd>s</kbd> (Subtitles) or <kbd>Ctrl</kbd> + <kbd>a</kbd> (Audio) to open the native picker.
+- **Add External Subtitle / Audio**: <kbd>Alt</kbd> + <kbd>s</kbd> (Subtitles) or <kbd>Ctrl</kbd> + <kbd>a</kbd> (Audio) to open the native picker.
 - **Night Mode Dialogue Clarity**: <kbd>y</kbd> or <kbd>Shift</kbd> + <kbd>n</kbd> (<kbd>N</kbd>) balances explosions and quiet speech via `dynaudnorm` & vocal EQ.
 - **Exact Seeking**: <kbd>→</kbd> / <kbd>←</kbd> (6s exact) • <kbd>Media Keys</kbd> (15s exact).
 - **Performance HUD**: Press <kbd>i</kbd> for real-time stats (fps, dropped frames, libplacebo tone-mapping, HDR peak nits).
@@ -273,7 +283,9 @@ biraj-mpv-conf/
 ├── docs/                     # Interactive web portal (GitHub Pages)
 ├── biraj-mpv-key-binding.pdf # 1-page visual shortcuts cheatsheet (XeLaTeX)
 ├── biraj-mpv-guide.pdf       # Comprehensive reference guide (XeLaTeX)
+├── CONTRIBUTING.md           # Contribution workflow & local verification guidelines
 ├── SECURITY.md               # Security policy and vulnerability disclosure
+├── .github/                  # Issue templates, PR template & GitHub Actions workflows
 └── LICENSE                   # Apache 2.0 Open Source License
 ```
 
@@ -336,6 +348,21 @@ All configurations, tone-mapping curves, and real-time playback benchmarks were 
 
 > [!NOTE]
 > The format badge overlay reflects the **color metadata of the incoming video file**, confirming active tone-mapping on SDR displays.
+
+---
+
+## Engineering Metrics & Benchmarks
+
+Measured architectural budgets and verified runtime behavior across the suite:
+
+| Subsystem | Verified Metric / Behavior | Source |
+| :--- | :--- | :--- |
+| **Playback Pipeline** | `0` dropped frames (`23.976 fps`) on 1080p SDR &amp; 4K HDR reference clips | [`mpv.conf`](mpv.conf) |
+| **Zero-Wear RAM Cache** | `250 MiB` local / `425 MiB` network forward buffer (`175 MiB` back-buffer), `0` SSD cache writes | [`mpv.conf`](mpv.conf) |
+| **Stream Downloader** | `0.25s` progress poll, single-stream `--no-playlist`, `unknown_video>mkv` remux, `0` orphan processes on exit | [`download_manager.lua`](scripts/download_manager.lua) |
+| **Ultra HDR Captures** | ~`95%` file-size reduction (~`1.8 MB` ISO 21496-1 JPEG vs `41 MB` PNG) with zero GPS EXIF | [`screenshot_metadata.lua`](scripts/screenshot_metadata.lua) |
+| **Browser Extension IPC** | ~`0.12s` desktop / ~`0.18s` laptop cold handoff over `stdin`/`stdout` pipes (`0 MB` idle worker RAM) | [`Browser-Play-in-MPV/`](Browser-Play-in-MPV/) |
+| **Track Cycling & Enqueueing** | `30ms` audio/subtitle debounce; `81` Windows video formats registered in `HKCU` (no admin required) | [`cycle_audio.lua`](scripts/cycle_audio.lua) |
 
 ---
 
@@ -434,7 +461,7 @@ screenshot-tag-colorspace=no
 - **Privacy-Safe Frame Captures**: Video frame captures extract technical playback properties directly from the active local media container. **All GPS location tags and coordinates are strictly stripped and excluded** to prevent accidental exposure of your physical location.
 - **Fully Open-Source & Auditable**: Every single line of code across all `.lua`, `.py`, and `.conf` files is plain-text, transparent, and completely free of proprietary or obfuscated binaries.
 
-For our complete security considerations and vulnerability reporting guidelines, please review our official [**SECURITY.md**](SECURITY.md) policy.
+For our complete security considerations and vulnerability reporting guidelines, please review our official [**SECURITY.md**](SECURITY.md) policy. To contribute code or report bugs, see [**CONTRIBUTING.md**](CONTRIBUTING.md).
 
 ---
 

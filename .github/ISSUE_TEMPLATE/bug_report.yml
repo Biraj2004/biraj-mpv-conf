@@ -1,0 +1,34 @@
+name: Bug Report
+description: Report a playback, script, installer, or documentation bug in biraj-mpv-conf
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for reporting an issue. Please fill out your environment details below so we can reproduce cleanly."
+  - type: input
+    id: os
+    attributes:
+      label: Operating System
+      placeholder: "e.g., Windows 11 24H2 / Ubuntu 24.04 / macOS 15"
+    validations:
+      required: true
+  - type: input
+    id: mpv_version
+    attributes:
+      label: mpv & yt-dlp Versions
+      placeholder: "Output of mpv --version and yt-dlp --version"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce & Expected Behavior
+      description: Include the file type or stream source (e.g. local MKV, YouTube URL, Stremio .m3u) and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Log Output
+      render: text

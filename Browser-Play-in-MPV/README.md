@@ -1,20 +1,23 @@
 <div align="center">
 
-<img src="images/icon128.png" alt="Play in MPV Extension Icon" width="96">
+<a href="https://biraj2004.github.io/biraj-mpv-conf/extension.html">
+  <img src="images/icon128.png" alt="Play in MPV Extension Icon" width="96" height="96">
+</a>
 
 # Browser-Play-in-MPV
 
 **Open any link, YouTube video, Stremio stream, or Nuvio playback in your local [MPV media player](https://mpv.io/) directly from Brave, Chrome, or Edge.**
 
-[![Part of biraj-mpv-conf](https://img.shields.io/badge/Part%20of-biraj--mpv--conf-blue?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Biraj2004/biraj-mpv-conf)
-[![Version](https://img.shields.io/badge/Version-1.1.0-orange?style=for-the-badge)]()
-[![Browser](https://img.shields.io/badge/Browser-Chrome%20%2F%20Brave%20%2F%20Edge-informational?style=for-the-badge&logo=googlechrome&logoColor=white)]()
-[![Manifest](https://img.shields.io/badge/Manifest-V3-success?style=for-the-badge)]()
-[![License](https://img.shields.io/badge/License-Apache_2.0-blueviolet?style=for-the-badge)](../LICENSE)
+[![Part of biraj-mpv-conf](https://img.shields.io/badge/Suite-biraj--mpv--conf-18181b?style=for-the-badge&logo=github&logoColor=f59e0b)](https://github.com/Biraj2004/biraj-mpv-conf)
+[![Version](https://img.shields.io/badge/Version-1.1.0-f59e0b?style=for-the-badge)](extension/manifest.json)
+[![Browser](https://img.shields.io/badge/Browser-Chrome%20%7C%20Brave%20%7C%20Edge-2563eb?style=for-the-badge&logo=googlechrome&logoColor=white)](#installation--setup)
+[![Manifest](https://img.shields.io/badge/Manifest-V3-16a34a?style=for-the-badge)](extension/manifest.json)
+[![Security](https://img.shields.io/badge/Security-Native%20IPC-10b981?style=for-the-badge&logo=shieldsdotio&logoColor=white)](../SECURITY.md)
+[![License](https://img.shields.io/badge/License-Apache_2.0-6366f1?style=for-the-badge)](../LICENSE)
 
 *Seamlessly launch MPV from YouTube, Stremio Web, Nuvio Web Enhanced, or any browser link with one click.*
 
-[Official Documentation](https://biraj2004.github.io/biraj-mpv-conf/extension.html) • [Parent Suite](https://github.com/Biraj2004/biraj-mpv-conf) • [Setup Guide](https://biraj2004.github.io/biraj-mpv-conf/extension.html#setup)
+[Extension Docs](https://biraj2004.github.io/biraj-mpv-conf/extension.html) • [Parent Suite](https://github.com/Biraj2004/biraj-mpv-conf) • [Setup Guide](#installation--setup) • [Usage](#usage-guide) • [Security &amp; Permissions](#privacy-and-permissions) • [Contributing](../CONTRIBUTING.md)
 
 </div>
 

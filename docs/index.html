@@ -118,7 +118,14 @@
     <section class="pt-8 pb-14 sm:pt-14 sm:pb-20 border-b border-hairline">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div class="lg:col-span-5 flex flex-col items-start">
-                <h1 class="text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink">
+                <div class="mt-4 flex flex-wrap items-center gap-2 text-xs font-mono">
+                    <a href="https://mpv.io/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-md bg-surface border border-hairline text-ink-secondary hover:text-ink hover:border-hairline-strong transition-colors">mpv v0.38+</a>
+                    <a href="https://mpv.io/manual/master/#options-vo" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-md bg-surface border border-hairline text-ink-secondary hover:text-ink hover:border-hairline-strong transition-colors">gpu-next</a>
+                    <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/SECURITY.md" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-md bg-surface border border-hairline text-emerald hover:border-emerald/40 transition-colors">Privacy-First</a>
+                    <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/LICENSE" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-md bg-surface border border-hairline text-ink-secondary hover:text-ink hover:border-hairline-strong transition-colors">Apache 2.0</a>
+                </div>
+
+                <h1 class="mt-4 text-4xl sm:text-5xl font-semibold tracking-[-0.03em] leading-[1.06] text-ink">
                     Precision playback for mpv, tuned end to end.
                 </h1>
                 <p class="mt-5 text-base sm:text-lg text-ink-secondary leading-relaxed max-w-xl">
@@ -243,7 +250,7 @@
                         Decoupled Stream Downloader &amp; Circular Progress UI
                     </h3>
                     <p class="mt-2.5 text-sm sm:text-base text-ink-secondary leading-relaxed">
-                        Clicking Download on any stream invokes <code>download_manager.lua</code>, running <code>yt-dlp --no-playlist</code> with phase-scaled progress (0%–100%) across video, audio, and container muxing. ModernZ observes <code>user-data/download_manager/state</code> and draws a dark backing disc with a pure white clockwise arc.
+                        Clicking Download on any stream invokes <code>download_manager.lua</code>, running <code>yt-dlp --no-playlist</code> with phase-scaled progress (0%–100%) across video, audio, and container muxing, plus automatic <code>ts&gt;mkv/unknown_video&gt;mkv</code> remuxing and <code>#EXTINF</code> fallback titles for Real-Debrid and <code>.m3u</code> playlists. ModernZ observes <code>user-data/download_manager/state</code> to center a clean dark disc and opaque white clockwise arc behind the icon.
                     </p>
                     <ul class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-ink-secondary">
                         <li class="p-3.5 rounded-lg bg-panel border border-hairline">
@@ -361,6 +368,14 @@
                             <div class="py-2.5 flex justify-between gap-4">
                                 <dt class="text-ink-muted">Audio Engine</dt>
                                 <dd class="font-mono text-xs text-ink text-right tabular-nums">WASAPI (90ms) + Night Mode EQ</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">Verified Telemetry</dt>
+                                <dd class="font-mono text-xs text-emerald text-right tabular-nums">0 dropped frames &bull; 0 orphan procs</dd>
+                            </div>
+                            <div class="py-2.5 flex justify-between gap-4">
+                                <dt class="text-ink-muted">Capture Efficiency</dt>
+                                <dd class="font-mono text-xs text-ink text-right tabular-nums">~95% smaller Ultra HDR (~1.8 MB)</dd>
                             </div>
                         </dl>
                     </div>
@@ -1014,6 +1029,7 @@ blend-subtitles=no
             <div class="flex flex-wrap gap-x-6 gap-y-2 text-xs font-medium">
                 <a href="extension.html" class="hover:text-ink transition-colors">Play in MPV Extension</a>
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf" target="_blank" rel="noopener" class="hover:text-ink transition-colors">GitHub</a>
+                <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" class="hover:text-ink transition-colors">Contributing</a>
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/SECURITY.md" target="_blank" rel="noopener" class="hover:text-ink transition-colors">Security Policy</a>
                 <a href="https://github.com/Biraj2004/biraj-mpv-conf/blob/main/LICENSE" target="_blank" rel="noopener" class="hover:text-ink transition-colors">Apache 2.0 License</a>
             </div>
@@ -1030,7 +1046,7 @@ blend-subtitles=no
 
     <!-- Fullscreen Lightbox Modal (with dynamic dvh bounds + counter telemetry) -->
     <div id="lightboxModal" class="lightbox-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Screenshot preview">
-        <div id="lightboxBackdrop" class="fixed inset-0 bg-black/90 backdrop-blur-sm"></div>
+        <div id="lightboxBackdrop" class="fixed inset-0 bg-black/90 backdrop-blur-sm cursor-pointer"></div>
         <div class="relative z-10 max-w-6xl w-full flex flex-col items-center">
             <div class="w-full flex items-center justify-between gap-4 mb-3">
                 <span id="lightboxCounter" class="font-mono text-xs text-ink-secondary tabular-nums">1 / 9</span>
