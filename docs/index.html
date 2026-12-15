@@ -344,7 +344,7 @@
                     <ul class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-ink-secondary">
                         <li class="p-3.5 rounded-lg bg-panel border border-hairline">
                             <strong class="block text-ink font-medium">Reopen Deduplication</strong>
-                            <span class="mt-1 block text-xs leading-relaxed">Checks <code>~~cache/modernz_downloads.json</code> and on-disk files; clicking Download again alerts <code>Already downloaded: &lt;path&gt;</code> with zero duplicate transfers.</span>
+                            <span class="mt-1 block text-xs leading-relaxed">Checks <code>~~cache/modernz_downloads.json</code> and on-disk files; clicking Download again alerts <code>Already downloaded: &lt;folder&gt;</code> as a concise 1-line notice with zero duplicate transfers.</span>
                         </li>
                         <li class="p-3.5 rounded-lg bg-panel border border-hairline">
                             <strong class="block text-ink font-medium">Minimize vs. Close Lifecycle</strong>
@@ -1099,7 +1099,7 @@ blend-subtitles=no
                 <div class="py-5">
                     <dt class="text-base font-medium text-ink">How does ModernZ stream downloading handle duplicate files, .m3u links, and cancelling?</dt>
                     <dd class="mt-1.5 text-sm text-ink-secondary leading-relaxed">
-                        <a href="#features" class="text-accent hover:underline">download_manager.lua</a> downloads single items (<code>--no-playlist</code>), draws an opaque white circular progress ring inside the ModernZ Download button, and checks on-disk history so reopening a saved stream displays <code>Already downloaded: &lt;path&gt;</code> cleanly. Real-Debrid and <code>.m3u</code> redirects remux cleanly via <code>ts&gt;mkv/unknown_video&gt;mkv</code> with sanitized <code>#EXTINF</code> titles. Minimizing or switching files keeps downloads active; closing <code>mpv</code> terminates the child process tree and removes partial <code>.part</code>/<code>.ytdl</code> files.
+                        <a href="#features" class="text-accent hover:underline">download_manager.lua</a> downloads single items (<code>--no-playlist</code>), draws an opaque white circular progress ring inside the ModernZ Download button, and checks on-disk history so reopening a saved stream displays <code>Already downloaded: &lt;folder&gt;</code> cleanly. Real-Debrid and <code>.m3u</code> redirects remux cleanly via <code>ts&gt;mkv/unknown_video&gt;mkv</code> with sanitized <code>#EXTINF</code> titles. Minimizing or switching files keeps downloads active; closing <code>mpv</code> terminates the child process tree and removes partial <code>.part</code>/<code>.ytdl</code> files.
                     </dd>
                 </div>
 

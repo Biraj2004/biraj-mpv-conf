@@ -189,7 +189,7 @@ Win_Set_MPV_As_Default_Video_Player.bat
   - Click the download button on ModernZ OSC to save the active stream to `~/Downloads/MPV-Downloads` (`--no-playlist`).
   - **Live Circular Progress Ring**: Renders a centered dark backing disc (`draw_circular_disc`) and opaque white clockwise progress arc (0%–100% across video, audio, and merge/remux phases) with an opaque size/percentage tooltip directly inside the button.
   - **`.m3u` & Real-Debrid Stream Resilience**: Automatically remuxes generic `unknown_video` redirects alongside transport streams (`ts>mkv/unknown_video>mkv`) prior to metadata/subtitle embedding, and falls back to sanitized `#EXTINF` / `media-title` filenames when CDNs emit raw UUID URLs.
-  - **Duplicate & Reopen Protection**: Records completed paths in `~~cache/modernz_downloads.json` and verifies on disk (`--no-overwrites`); clicking Download again on an already-saved URL shows `Already downloaded: <path>` instead of creating duplicate files (deleting the file allows re-downloading).
+  - **Duplicate & Reopen Protection**: Records completed paths in `~~cache/modernz_downloads.json` and verifies on disk (`--no-overwrites`); clicking Download again on an already-saved URL shows `Already downloaded: <folder>` instead of creating duplicate files (deleting the file allows re-downloading).
   - **Clean Cancel on Exit**: Minimizing `mpv`, pausing, seeking, or switching files does **not** stop an active download. Closing `mpv` immediately terminates the `yt-dlp`/`ffmpeg` child process tree and removes incomplete `.part`/`.ytdl` files with zero leftover background processes.
 
 ### 3. Streaming Authentication & `yt-dlp.conf`

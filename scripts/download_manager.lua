@@ -61,6 +61,19 @@ local function normalize_url(url)
     return clean
 end
 
+local function get_display_folder(filepath, fallback_dir)
+    local dir = nil
+    if filepath and filepath ~= "" then
+        dir = utils.split_path(filepath)
+    end
+    dir = (dir and dir ~= "") and dir or fallback_dir or ""
+    local clean = dir:gsub("[/\\]+$", "")
+    if clean:match("^[A-Za-z]:$") then
+        clean = clean .. dir:sub(#clean + 1, #clean + 1)
+    end
+    return clean ~= "" and clean or dir
+end
+
 local function ensure_dir(dir)
     if not dir or dir == "" then return end
     local finfo = utils.file_info(dir)
@@ -417,10 +430,11 @@ local function make_download_done(target_url, target_dir, meta_path)
             if state.normalized_url == normalize_url(target_url) then
                 state.downloaded_path = saved_path or get_existing_download_path(target_url)
             end
+            local folder_label = get_display_folder(saved_path, target_dir)
             if already_existed and saved_path then
-                show_osd_msg("Already downloaded: " .. saved_path, 3000)
+                show_osd_msg("Already downloaded: " .. folder_label, 3000)
             else
-                show_osd_msg("Download saved to " .. (saved_path or target_dir), 2500)
+                show_osd_msg("Download saved to " .. folder_label, 2500)
             end
             msg.info("Download completed: " .. (saved_path or target_dir))
         else
@@ -547,7 +561,7 @@ local function start_download()
     local existing = get_existing_download_path(target_url)
     if existing then
         state.downloaded_path = existing
-        show_osd_msg("Already downloaded: " .. existing, 3000)
+        show_osd_msg("Already downloaded: " .. get_display_folder(existing), 3000)
         publish_state()
         return
     end
