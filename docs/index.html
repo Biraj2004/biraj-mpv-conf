@@ -144,8 +144,8 @@
     </script>
 </head>
 <body class="pt-16">
-    <!-- Header -->
-    <header id="header" class="fixed top-0 inset-x-0 z-50 h-16 bg-canvas/90 backdrop-blur-md border-b border-hairline transition-shadow duration-200">
+    <!-- Header (always stays pinned above drawer & backdrop) -->
+    <header id="header" class="fixed top-0 inset-x-0 z-[70] h-16 bg-canvas/92 backdrop-blur-md border-b border-hairline transition-shadow duration-200">
         <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
             <a href="#" class="inline-flex items-center gap-2.5 text-ink font-semibold tracking-tight text-base shrink-0">
                 <img src="favicon-192.png" alt="biraj-mpv-conf Logo" class="w-7 h-7 rounded-md">
@@ -186,19 +186,23 @@
                 <button id="mobileToggle" type="button"
                         class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg bg-surface border border-hairline text-ink hover:border-hairline-strong active:scale-95 transition-all cursor-pointer"
                         aria-label="Toggle Navigation" aria-expanded="false" aria-controls="navLinks">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <svg class="icon-menu w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
                         <line x1="4" y1="7" x2="20" y2="7"></line>
                         <line x1="4" y1="12" x2="20" y2="12"></line>
                         <line x1="4" y1="17" x2="20" y2="17"></line>
+                    </svg>
+                    <svg class="icon-close w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
                     </svg>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Mobile Backdrop & Drawer (fixed inset + safe-area padding) -->
-    <div id="navBackdrop" class="nav-backdrop fixed inset-0 z-[55] bg-black/70 backdrop-blur-xs lg:hidden"></div>
-    <nav id="navLinks" class="mobile-drawer fixed top-16 right-0 z-[60] w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1 lg:hidden overflow-y-auto" aria-label="Mobile navigation">
+    <!-- Mobile Backdrop & Drawer (fixed below header + safe-area padding) -->
+    <div id="navBackdrop" class="nav-backdrop fixed z-[55] bg-black/70 backdrop-blur-xs lg:hidden"></div>
+    <nav id="navLinks" class="mobile-drawer fixed z-[60] w-72 max-w-[85vw] bg-surface border-l border-hairline p-5 flex flex-col gap-1 lg:hidden overflow-y-auto" aria-label="Mobile navigation" aria-hidden="true">
         <a href="#features" class="nav-link min-h-[44px] flex items-center text-base">Architecture</a>
         <a href="#screenshots" class="nav-link min-h-[44px] flex items-center text-base">Visual Gallery</a>
         <a href="#installation" class="nav-link min-h-[44px] flex items-center text-base">Installation</a>
@@ -1306,7 +1310,7 @@ blend-subtitles=no
 
     <!-- Scroll To Top Button -->
     <button type="button" id="scrollTopBtn" aria-label="Scroll to top" title="Scroll to top"
-            class="fixed bottom-6 right-6 z-40 w-11 h-11 rounded-full bg-surface border border-hairline-strong text-ink flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-all hover:border-accent hover:text-accent active:scale-95 shadow-lg cursor-pointer">
+            class="fixed bottom-[max(1.5rem,env(safe-area-inset-bottom))] right-[max(1.5rem,env(safe-area-inset-right))] z-40 w-11 h-11 rounded-full bg-surface border border-hairline-strong text-ink flex items-center justify-center opacity-0 pointer-events-none translate-y-2 transition-[opacity,transform,border-color,color] duration-200 hover:border-accent hover:text-accent active:scale-95 shadow-lg cursor-pointer">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polyline points="18 15 12 9 6 15"></polyline>
         </svg>

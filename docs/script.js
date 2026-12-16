@@ -16,6 +16,42 @@ document.addEventListener('DOMContentLoaded', () => {
     initScrollTopButton();
 });
 
+const scrollLock = (() => {
+    const owners = new Set();
+    let lockedY = 0;
+
+    const apply = (owner) => {
+        const alreadyLocked = owners.size > 0;
+        owners.add(owner);
+        if (alreadyLocked) return;
+
+        lockedY = window.scrollY || window.pageYOffset || 0;
+        document.documentElement.classList.add('scroll-locked');
+        document.body.classList.add('scroll-locked');
+        document.body.style.top = `-${lockedY}px`;
+    };
+
+    const release = (owner) => {
+        if (!owners.has(owner)) return;
+        owners.delete(owner);
+        if (owners.size > 0) return;
+
+        const y = lockedY;
+        const root = document.documentElement;
+        const prevBehavior = root.style.scrollBehavior;
+        root.style.scrollBehavior = 'auto';
+        root.classList.remove('scroll-locked');
+        document.body.classList.remove('scroll-locked');
+        document.body.style.top = '';
+        window.scrollTo(0, y);
+        root.style.scrollBehavior = prevBehavior;
+    };
+
+    const isLocked = () => owners.size > 0;
+
+    return { apply, release, isLocked };
+})();
+
 function initDynamicYear() {
     const yearEl = document.getElementById('currentYear');
     if (yearEl) {
@@ -31,10 +67,20 @@ function initMobileNavigation() {
     if (!mobileToggle || !navLinks || !navBackdrop) return;
 
     const setMenuState = (open) => {
+        const wasOpen = navLinks.classList.contains('open');
+        if (open === wasOpen) return;
+
         navLinks.classList.toggle('open', open);
         navBackdrop.classList.toggle('active', open);
-        document.body.classList.toggle('nav-open', open);
         mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        navLinks.setAttribute('aria-hidden', open ? 'false' : 'true');
+
+        if (open) {
+            navLinks.scrollTop = 0;
+            scrollLock.apply('nav');
+        } else {
+            scrollLock.release('nav');
+        }
     };
 
     mobileToggle.addEventListener('click', (e) => {
@@ -43,9 +89,32 @@ function initMobileNavigation() {
     });
 
     navBackdrop.addEventListener('click', () => setMenuState(false));
+    navBackdrop.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
 
     navLinks.querySelectorAll('.nav-link, .btn-mobile-dl').forEach((link) => {
-        link.addEventListener('click', () => setMenuState(false));
+        link.addEventListener('click', (e) => {
+            const href = link.getAttribute('href') || '';
+            if (href.startsWith('#')) {
+                e.preventDefault();
+                setMenuState(false);
+                const targetId = href.slice(1);
+                requestAnimationFrame(() => {
+                    if (!targetId) {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                        const targetEl = document.getElementById(targetId);
+                        if (targetEl) {
+                            targetEl.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                    if (window.history && window.history.replaceState) {
+                        window.history.replaceState(null, '', href);
+                    }
+                });
+                return;
+            }
+            setMenuState(false);
+        });
     });
 
     document.addEventListener('keydown', (e) => {
@@ -308,13 +377,13 @@ function initLightboxModal() {
         }
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('modal-open');
+        scrollLock.apply('lightbox');
     };
 
     const closeModal = () => {
         modal.classList.remove('active');
         modal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('modal-open');
+        scrollLock.release('lightbox');
     };
 
     const step = (delta) => {
@@ -370,6 +439,7 @@ function initScrollSpy() {
     if (!sections.length && !header) return;
 
     const updateSpy = () => {
+        if (scrollLock.isLocked()) return;
         const scrollY = window.scrollY;
         if (header) {
             header.style.boxShadow = scrollY > 16 ? '0 8px 24px rgba(0, 0, 0, 0.45)' : 'none';
@@ -403,6 +473,7 @@ function initScrollTopButton() {
     if (!scrollTopBtn) return;
 
     window.addEventListener('scroll', () => {
+        if (scrollLock.isLocked()) return;
         const show = window.scrollY > 400;
         scrollTopBtn.classList.toggle('opacity-100', show);
         scrollTopBtn.classList.toggle('pointer-events-auto', show);

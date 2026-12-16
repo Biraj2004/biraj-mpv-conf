@@ -28,7 +28,6 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
-    scrollbar-gutter: stable;
     scrollbar-width: thin;
     scrollbar-color: #27272f #09090b;
     background-color: var(--color-canvas);
@@ -37,17 +36,36 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-tap-highlight-color: transparent;
-    width: 100%;
     overflow-x: clip;
+    touch-action: pan-y;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    html {
+      scrollbar-gutter: stable;
+    }
   }
 
   body {
-    min-height: 100svh;
     width: 100%;
+    padding-top: calc(4rem + env(safe-area-inset-top));
     background-color: var(--color-canvas);
     color: var(--color-ink);
     line-height: 1.6;
-    overflow-x: clip;
+  }
+
+  html.scroll-locked {
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+
+  body.scroll-locked {
+    position: fixed;
+    left: 0;
+    right: 0;
+    width: 100%;
+    overflow: hidden !important;
+    overscroll-behavior: none;
   }
 
   #header {
@@ -56,11 +74,24 @@
     left: 0;
     right: 0;
     width: 100%;
+    height: calc(4rem + env(safe-area-inset-top));
+    padding-top: env(safe-area-inset-top);
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
-    -webkit-transform: translateZ(0);
-    transform: translateZ(0);
     -webkit-backdrop-filter: blur(12px);
+    backface-visibility: hidden;
+  }
+
+  #mobileToggle[aria-expanded="true"] .icon-menu {
+    display: none;
+  }
+
+  #mobileToggle[aria-expanded="true"] .icon-close {
+    display: block;
+  }
+
+  #mobileToggle:not([aria-expanded="true"]) .icon-close {
+    display: none;
   }
 
   ::selection {
@@ -431,6 +462,8 @@
   padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
   opacity: 0;
   pointer-events: none;
+  touch-action: none;
+  overscroll-behavior: none;
   transition: opacity 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -439,34 +472,43 @@
   pointer-events: auto;
 }
 
-body.modal-open,
-body.nav-open {
-  overflow: hidden;
-}
-
-/* Mobile drawer pinned via top/bottom offsets (avoids URL-bar dvh reflow jitter) */
+/* Mobile drawer pinned cleanly below fixed header (never hides topbar, zero off-screen geometry) */
 .mobile-drawer {
-  top: 4rem;
+  top: calc(4rem + env(safe-area-inset-top));
   bottom: 0;
   right: 0;
   padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-  transform: translate3d(100%, 0, 0);
+  overscroll-behavior-y: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  clip-path: inset(0 0 0 100%);
+  opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 220ms;
+  transition: clip-path 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 180ms ease,
+              visibility 0s linear 220ms;
 }
 
 .mobile-drawer.open {
-  transform: translate3d(0, 0, 0);
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0s;
+  transition: clip-path 220ms cubic-bezier(0.16, 1, 0.3, 1),
+              opacity 180ms ease,
+              visibility 0s linear 0s;
 }
 
 .nav-backdrop {
-  inset: 0;
+  top: calc(4rem + env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  bottom: 0;
   opacity: 0;
   pointer-events: none;
+  touch-action: none;
+  overscroll-behavior: none;
   transition: opacity 200ms ease;
 }
 
