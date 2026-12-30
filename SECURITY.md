@@ -58,7 +58,7 @@ This repository consists of mpv configuration files, Lua scripts, and script opt
 
 5. **User-Initiated Stream Downloader (`scripts/download_manager.lua`)**:
    - Invokes `yt-dlp --no-playlist --no-overwrites` only when triggered explicitly by the user for HTTP/HTTPS/RTSP/FTP media streams, remuxing generic streams safely (`ts>mkv/unknown_video>mkv`).
-   - Maintains a local history map in `~~cache/modernz_downloads.json` and terminates its child process tree (`yt-dlp` / `ffmpeg`) plus partial `.part`/`.ytdl` files when `mpv` exits.
+   - Maintains a bounded local history registry (`200` entries max) in `~~cache/downloads/history.json` with per-process isolated job state (`~~cache/downloads/jobs/`), and terminates its child process tree (`yt-dlp` / `ffmpeg`) plus partial `.part`/`.ytdl`/`.temp.*` files when `mpv` exits.
 
 ---
 

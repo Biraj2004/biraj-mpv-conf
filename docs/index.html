@@ -365,7 +365,7 @@
                     <ul class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-ink-secondary">
                         <li class="p-3.5 rounded-lg bg-panel border border-hairline">
                             <strong class="block text-ink font-medium">Reopen Deduplication</strong>
-                            <span class="mt-1 block text-xs leading-relaxed">Checks <code>~~cache/modernz_downloads.json</code> and on-disk files; clicking Download again alerts <code>Already downloaded: &lt;folder&gt;</code> as a concise 1-line notice with zero duplicate transfers.</span>
+                            <span class="mt-1 block text-xs leading-relaxed">Checks <code>~~cache/downloads/history.json</code> (bounded 200-entry registry) and on-disk files; clicking Download again alerts <code>Already downloaded: &lt;folder&gt;</code> as a concise 1-line notice with zero duplicate transfers.</span>
                         </li>
                         <li class="p-3.5 rounded-lg bg-panel border border-hairline">
                             <strong class="block text-ink font-medium">Minimize vs. Close Lifecycle</strong>
@@ -1186,7 +1186,7 @@ blend-subtitles=no
                             <span>Modify Only If Experienced</span>
                         </div>
                         <p class="mt-2 text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                            Keep cache options and <code>~~cache/</code> paths as-is unless you know what you are doing. Playback buffering stays strictly in RAM (<code>cache-on-disk=no</code>: <code>150MiB</code>/<code>50MiB</code> local, <code>450MiB</code>/<code>150MiB</code> HTTPS) while <code>cache_manager.lua</code> isolates <code>shaders/</code>, <code>icc/</code>, <code>watch_later/</code>, <code>thumbnails/</code>, and <code>demuxer/</code> under <code>%LOCALAPPDATA%\mpv\cache\</code> with automatic 30-minute cleanup and <code>modernz_downloads.json</code> tracking.
+                            Keep cache options and <code>~~cache/</code> paths as-is unless you know what you are doing. Playback buffering stays strictly in RAM (<code>cache-on-disk=no</code>: <code>150MiB</code>/<code>50MiB</code> local, <code>450MiB</code>/<code>150MiB</code> HTTPS) while <code>cache_manager.lua</code> isolates <code>shaders/</code>, <code>icc/</code>, <code>watch_later/</code>, <code>thumbnails/</code>, <code>demuxer/</code>, and <code>downloads/</code> under <code>%LOCALAPPDATA%\mpv\cache\</code> with automatic 30-minute cleanup and bounded <code>downloads/history.json</code> tracking.
                         </p>
                     </div>
                 </div>

@@ -22,7 +22,9 @@ local function init_cache_dirs()
         "watch_later",
         "thumbnails",
         "icc",
-        "demuxer"
+        "demuxer",
+        "downloads",
+        "downloads" .. sep .. "jobs"
     }
 
     for _, sub in ipairs(subdirs) do
@@ -96,17 +98,36 @@ local function init_cache_dirs()
         end
     end
 
-    -- 3. Clean legacy unsegregated shader files in cache root
+    -- 3. Clean orphaned download job scratch files older than 30 mins
+    local dl_jobs_dir = cache_root .. "downloads" .. sep .. "jobs" .. sep
+    local dl_job_files = utils.readdir(dl_jobs_dir, "files")
+    if dl_job_files then
+        for _, fname in ipairs(dl_job_files) do
+            local fpath = dl_jobs_dir .. fname
+            local finfo = utils.file_info(fpath)
+            if finfo and finfo.mtime and (now - finfo.mtime > 1800) then
+                os.remove(fpath)
+            end
+        end
+    end
+
+    -- 4. Clean legacy unsegregated shader & download scratch files in cache root
     local root_files = utils.readdir(cache_root, "files")
     if root_files then
         for _, fname in ipairs(root_files) do
             if fname:match("^shader_") then
                 os.remove(cache_root .. fname)
+            elseif fname:match("^modernz_dl_") then
+                local fpath = cache_root .. fname
+                local finfo = utils.file_info(fpath)
+                if finfo and finfo.mtime and (now - finfo.mtime > 1800) then
+                    os.remove(fpath)
+                end
             end
         end
     end
 
-    -- 4. Clean watch_later resume state files older than 90 days (7,776,000s)
+    -- 5. Clean watch_later resume state files older than 90 days (7,776,000s)
     local wl_prop = mp.get_property("watch-later-directory")
     local wl_dir = (wl_prop and wl_prop ~= "") and mp.command_native({"expand-path", wl_prop}) or (cache_root .. "watch_later")
     if wl_dir:sub(-1) ~= "/" and wl_dir:sub(-1) ~= "\\" then
